@@ -60,13 +60,13 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
 
     saveAttempt({
       id: attemptId,
-      testId: test.id,
-      testName: test.name,
-      level: test.level,
+      testId: test!.id,
+      testName: test!.name,
+      level: test!.level,
       score,
       correctCount: correct,
       totalQuestions,
-      passed: score >= test.passingRate,
+      passed: score >= test!.passingRate,
       date: new Date().toISOString(),
     });
 
