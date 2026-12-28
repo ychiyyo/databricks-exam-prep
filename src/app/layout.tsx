@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "Databricks Exam Prep",
-  description: "Practice mock exams for Databricks Data Engineer Associate & Professional certifications",
+  description: "Practice mock exams for the Databricks Data Engineer Associate certification",
 };
 
 export default function RootLayout({

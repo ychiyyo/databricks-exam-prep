@@ -1,11 +1,15 @@
+import { questionsAug2026 } from "./questions-aug-2026";
+
 export type Question = {
   id: number;
   text: string;
   domain: string;
-  level: "associate" | "professional";
+  level: "associate";
   options: { letter: string; text: string }[];
   correctAnswer: string;
   explanation: string;
+  objective?: string; // exam guide objective, such as "3.5"; missing when outside the current guide
+  source?: string; // official docs page
 };
 
 export const questions: Question[] = [
@@ -17,23 +21,24 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Improved cluster performance"
+        "text": "Support for working with complex nested data from JSON files"
       },
       {
         "letter": "B",
-        "text": "Enhanced network throughput"
+        "text": "Improved cluster performance"
       },
       {
         "letter": "C",
-        "text": "Reduced memory footprint"
+        "text": "Enhanced network throughput"
       },
       {
         "letter": "D",
-        "text": "Support for working with complex nested data from JSON files"
+        "text": "Reduced memory footprint"
       }
     ],
-    "correctAnswer": "D",
-    "explanation": "Array functions in Spark SQL (like explode, map_keys, etc.) are specifically designed to handle complex nested data structures common in JSON and other semi-structured data formats."
+    "correctAnswer": "A",
+    "explanation": "Array functions in Spark SQL (like explode, map_keys, etc.) are specifically designed to handle complex nested data structures common in JSON and other semi-structured data formats.",
+    "objective": "2.7"
   },
   {
     "id": 2,
@@ -51,15 +56,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Databricks web application and workspace"
+        "text": "Worker node operating systems"
       },
       {
         "letter": "D",
-        "text": "Worker node operating systems"
+        "text": "Databricks web application and workspace"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "The Databricks web application, workspace UI, and control plane services are all hosted in the control plane managed by Databricks. Data and compute remain in the customer's cloud account."
+    "correctAnswer": "D",
+    "explanation": "The Databricks web application, workspace UI, and control plane services are all hosted in the control plane managed by Databricks. Data and compute remain in the customer's cloud account.",
+    "objective": "1.1"
   },
   {
     "id": 3,
@@ -77,15 +83,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Integrated machine learning feature store"
+        "text": "Support for both batch and streaming workloads"
       },
       {
         "letter": "D",
-        "text": "Support for both batch and streaming workloads"
+        "text": "Integrated machine learning feature store"
       }
     ],
-    "correctAnswer": "D",
-    "explanation": "Delta Lake provides ACID-compliant transactions, schema enforcement, and the ability to handle both batch and streaming data in the same table, bridging data lake and data warehouse capabilities."
+    "correctAnswer": "C",
+    "explanation": "Delta Lake provides ACID-compliant transactions, schema enforcement, and the ability to handle both batch and streaming data in the same table, bridging data lake and data warehouse capabilities.",
+    "objective": "1.1"
   },
   {
     "id": 4,
@@ -103,15 +110,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "By providing a unified platform with shared governance and data access"
+        "text": "By requiring all teams to use the same notebook format"
       },
       {
         "letter": "D",
-        "text": "By requiring all teams to use the same notebook format"
+        "text": "By providing a unified platform with shared governance and data access"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Databricks provides unified governance, shared metastores, and collaborative notebooks that enable teams to work together while maintaining security through access controls."
+    "correctAnswer": "D",
+    "explanation": "Databricks provides unified governance, shared metastores, and collaborative notebooks that enable teams to work together while maintaining security through access controls.",
+    "objective": "1.1"
   },
   {
     "id": 5,
@@ -137,7 +145,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "The Databricks Jobs dashboard and run history provide comprehensive visibility into job execution, logs, and metrics for troubleshooting."
+    "explanation": "The Databricks Jobs dashboard and run history provide comprehensive visibility into job execution, logs, and metrics for troubleshooting.",
+    "objective": "6.2"
   },
   {
     "id": 6,
@@ -151,23 +160,24 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Provide centralized governance and fine-grained access control"
+        "text": "Replace Apache Spark"
       },
       {
         "letter": "C",
-        "text": "Replace Apache Spark"
+        "text": "Provide centralized governance and fine-grained access control"
       },
       {
         "letter": "D",
         "text": "Simplify cluster management"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Unity Catalog offers a three-level namespace (catalog.schema.object), role-based access, row/column-level masking, and centralized metadata governance."
+    "correctAnswer": "C",
+    "explanation": "Unity Catalog offers a three-level namespace (catalog.schema.object), role-based access, row/column-level masking, and centralized metadata governance.",
+    "objective": "1.1"
   },
   {
     "id": 7,
-    "text": "Which Databricks Repos feature enables version control and collaborative development?",
+    "text": "Which Databricks Git folders feature enables version control and collaborative development?",
     "domain": "Domain 1: Databricks Intelligence Platform",
     "level": "associate",
     "options": [
@@ -189,7 +199,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Databricks Repos integrates with Git platforms to support branching, merging (via external Git), and collaborative notebook development."
+    "explanation": "Git folders (formerly Databricks Repos) connect to a Git provider and support branching, merging, committing and pushing.",
+    "objective": "5.1"
   },
   {
     "id": 8,
@@ -199,23 +210,24 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Only data warehousing"
+        "text": "Data lakes and data warehouses in a single platform"
       },
       {
         "letter": "B",
-        "text": "Only data lakes"
+        "text": "Only data warehousing"
       },
       {
         "letter": "C",
-        "text": "Data lakes and data warehouses in a single platform"
+        "text": "Only data lakes"
       },
       {
         "letter": "D",
         "text": "File storage systems only"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "The lakehouse combines the scalability and flexibility of data lakes with the governance and performance of data warehouses using Delta Lake as the storage layer."
+    "correctAnswer": "A",
+    "explanation": "The lakehouse combines the scalability and flexibility of data lakes with the governance and performance of data warehouses using Delta Lake as the storage layer.",
+    "objective": "1.1"
   },
   {
     "id": 9,
@@ -233,15 +245,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Hosts workspace UI, orchestration, and metadata services"
+        "text": "Executes user queries"
       },
       {
         "letter": "D",
-        "text": "Executes user queries"
+        "text": "Hosts workspace UI, orchestration, and metadata services"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "The control plane provides the web interface, job orchestration, metadata management, and security services while customer data remains in the data plane."
+    "correctAnswer": "D",
+    "explanation": "The control plane provides the web interface, job orchestration, metadata management, and security services while customer data remains in the data plane.",
+    "objective": "1.1"
   },
   {
     "id": 10,
@@ -255,19 +268,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "They use serverless compute with automatic scaling"
-      },
-      {
-        "letter": "C",
         "text": "They cannot support BI tools"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "They eliminate the need for data modeling"
+      },
+      {
+        "letter": "D",
+        "text": "They use serverless compute with automatic scaling"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Databricks SQL Warehouses provide serverless compute with automatic scaling, separation of compute and storage, and built-in optimization without manual management."
+    "correctAnswer": "D",
+    "explanation": "Databricks SQL Warehouses provide serverless compute with automatic scaling, separation of compute and storage, and built-in optimization without manual management.",
+    "objective": "1.2"
   },
   {
     "id": 11,
@@ -281,19 +295,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Parquet with Delta Lake transaction log"
-      },
-      {
-        "letter": "C",
         "text": "JSON without schema"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Uncompressed text files"
+      },
+      {
+        "letter": "D",
+        "text": "Parquet with Delta Lake transaction log"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Delta Lake on top of Parquet provides ACID transactions, schema enforcement, time travel, and optimized performance for lakehouse workloads."
+    "correctAnswer": "D",
+    "explanation": "Delta Lake on top of Parquet provides ACID transactions, schema enforcement, time travel, and optimized performance for lakehouse workloads.",
+    "objective": "1.1"
   },
   {
     "id": 12,
@@ -307,18 +322,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Delta Sharing protocol for secure, controlled data sharing"
-      },
-      {
-        "letter": "C",
         "text": "Copying entire datasets"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Using external FTP servers"
+      },
+      {
+        "letter": "D",
+        "text": "Delta Sharing protocol for secure, controlled data sharing"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Delta Sharing provides a secure, standardized protocol for sharing Delta tables with external organizations without moving data or managing credentials."
   },
   {
@@ -337,15 +352,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Unity Catalog with dynamic access rules"
+        "text": "Cluster manager"
       },
       {
         "letter": "D",
-        "text": "Cluster manager"
+        "text": "Unity Catalog with dynamic access rules"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Unity Catalog provides fine-grained access control including row filters and column masks to restrict data visibility at query time."
+    "correctAnswer": "D",
+    "explanation": "Unity Catalog provides fine-grained access control including row filters and column masks to restrict data visibility at query time.",
+    "objective": "7.3"
   },
   {
     "id": 14,
@@ -371,7 +387,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "C",
-    "explanation": "Delta tables are organized as Parquet files in a directory with a _delta_log subdirectory containing transaction metadata and history."
+    "explanation": "Delta tables are organized as Parquet files in a directory with a _delta_log subdirectory containing transaction metadata and history.",
+    "objective": "1.1"
   },
   {
     "id": 15,
@@ -385,18 +402,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "TRUNCATE TABLE my_table WHERE age > 25"
+        "text": "DELETE FROM my_table WHERE age > 25"
       },
       {
         "letter": "C",
-        "text": "DELETE FROM my_table WHERE age > 25"
+        "text": "TRUNCATE TABLE my_table WHERE age > 25"
       },
       {
         "letter": "D",
         "text": "REMOVE my_table ROWS WHERE age > 25"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "explanation": "The DELETE FROM statement is used to remove specific rows from a Delta table based on a WHERE condition."
   },
   {
@@ -423,7 +440,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Auto Loader uses Spark Structured Streaming to incrementally detect new files in cloud storage and process them in micro-batches."
+    "explanation": "Auto Loader uses Spark Structured Streaming to incrementally detect new files in cloud storage and process them in micro-batches.",
+    "objective": "2.3"
   },
   {
     "id": 17,
@@ -449,7 +467,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Auto Loader monitors cloud storage locations and automatically detects new files, enabling incremental ingestion without manual file tracking."
+    "explanation": "Auto Loader monitors cloud storage locations and automatically detects new files, enabling incremental ingestion without manual file tracking.",
+    "objective": "2.3"
   },
   {
     "id": 18,
@@ -463,45 +482,47 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "schemaEvolution=true with cloudFiles.schemaLocation"
+        "text": "autoInfer=false"
       },
       {
         "letter": "C",
-        "text": "autoInfer=false"
+        "text": "cloudFiles.schemaLocation, with cloudFiles.schemaEvolutionMode"
       },
       {
         "letter": "D",
         "text": "schemaMode=STRICT"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Auto Loader tracks schema evolution by storing schema history at cloudFiles.schemaLocation, allowing automatic inference of new columns."
+    "correctAnswer": "C",
+    "explanation": "Setting cloudFiles.schemaLocation enables schema inference and evolution. cloudFiles.schemaEvolutionMode controls what happens when a new column appears.",
+    "objective": "2.3"
   },
   {
     "id": 19,
-    "text": "How can you configure Auto Loader to handle corrupt records?",
+    "text": "How does Auto Loader keep values that do not match the expected schema?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Skip processing entirely"
+        "text": "It deletes them"
       },
       {
         "letter": "B",
-        "text": "Use cloudFiles.validateOptions to fail fast"
+        "text": "It converts them to null and records nothing"
       },
       {
         "letter": "C",
-        "text": "Use cloudFiles.rescuePath to quarantine problematic records"
+        "text": "It moves the source file to an archive folder"
       },
       {
         "letter": "D",
-        "text": "Manually delete corrupt files"
+        "text": "It stores them in the rescued data column, _rescued_data"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "The cloudFiles.rescuePath option allows Auto Loader to save records that don't match the schema to a separate location for later analysis."
+    "correctAnswer": "D",
+    "explanation": "The rescued data column holds values with a missing column, a type mismatch or a case mismatch, along with the source file path.",
+    "objective": "2.3"
   },
   {
     "id": 20,
@@ -519,15 +540,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "MERGE (SCD Type 2)"
+        "text": "UPDATE"
       },
       {
         "letter": "D",
-        "text": "UPDATE"
+        "text": "MERGE INTO"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "The MERGE operation (similar to SQL UPSERT) matches rows based on a condition and updates, inserts, or deletes records atomically."
+    "correctAnswer": "D",
+    "explanation": "MERGE INTO matches rows on a condition, then updates, inserts or deletes them in one transaction.",
+    "objective": "3.1"
   },
   {
     "id": 21,
@@ -537,11 +559,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Faster execution always"
+        "text": "Atomic operation with no intermediate inconsistent state"
       },
       {
         "letter": "B",
-        "text": "Atomic operation with no intermediate inconsistent state"
+        "text": "Faster execution always"
       },
       {
         "letter": "C",
@@ -552,8 +574,9 @@ export const questions: Question[] = [
         "text": "Automatic index creation"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "MERGE provides atomicity—all matching rows are updated, inserted, or deleted in a single transaction, preventing inconsistencies."
+    "correctAnswer": "A",
+    "explanation": "MERGE provides atomicity—all matching rows are updated, inserted, or deleted in a single transaction, preventing inconsistencies.",
+    "objective": "3.1"
   },
   {
     "id": 22,
@@ -579,11 +602,12 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Directory listing mode polls the cloud storage directory using list object API calls to detect new files."
+    "explanation": "Directory listing mode polls the cloud storage directory using list object API calls to detect new files.",
+    "objective": "2.3"
   },
   {
     "id": 23,
-    "text": "What is the benefit of using SQS/SNS notification mode in Auto Loader over directory listing?",
+    "text": "What is the benefit of file notification mode in Auto Loader over directory listing?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
@@ -593,19 +617,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Faster detection of new files with fewer API calls"
+        "text": "No schema inference needed"
       },
       {
         "letter": "C",
-        "text": "No schema inference needed"
+        "text": "Faster detection of new files with fewer API calls"
       },
       {
         "letter": "D",
         "text": "Automatic deduplication"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Event notifications are pushed to SQS/SNS as files arrive, enabling faster detection with minimal polling overhead compared to directory listing."
+    "correctAnswer": "C",
+    "explanation": "Notifications avoid repeated list calls. Databricks now recommends file events, which need less setup than classic file notification.",
+    "objective": "2.3"
   },
   {
     "id": 24,
@@ -615,11 +640,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "It rejects all new columns automatically"
+        "text": "With mergeSchema=true to incorporate new columns"
       },
       {
         "letter": "B",
-        "text": "With mergeSchema=true to incorporate new columns"
+        "text": "It rejects all new columns automatically"
       },
       {
         "letter": "C",
@@ -630,8 +655,9 @@ export const questions: Question[] = [
         "text": "It requires recreating the table"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "The mergeSchema=true option allows Delta Lake to accept new columns from incoming data and add them to the table schema automatically."
+    "correctAnswer": "A",
+    "explanation": "The mergeSchema=true option allows Delta Lake to accept new columns from incoming data and add them to the table schema automatically.",
+    "objective": "2.2"
   },
   {
     "id": 25,
@@ -645,45 +671,47 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Loading data from cloud object storage into tables"
+        "text": "Reading messages from Kafka"
       },
       {
         "letter": "C",
-        "text": "Incremental file detection"
+        "text": "Loading data from cloud object storage into tables"
       },
       {
         "letter": "D",
         "text": "Schema inference only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "COPY INTO efficiently loads data from external locations (S3, Azure Blob, GCS) into Delta tables with support for transformations and deduplication."
+    "correctAnswer": "C",
+    "explanation": "COPY INTO loads files from cloud storage into Delta tables. It is idempotent, so loaded files are skipped on later runs.",
+    "objective": "2.2"
   },
   {
     "id": 26,
-    "text": "What does the cloudFiles.validateOptions parameter do in Auto Loader?",
+    "text": "What does the Auto Loader schema evolution mode failOnNewColumns do when a new column appears?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Enables schema validation only"
+        "text": "Adds the column and continues"
       },
       {
         "letter": "B",
-        "text": "Fails the entire batch if any record has validation errors"
+        "text": "Fails the stream until the schema is updated or the file is removed"
       },
       {
         "letter": "C",
-        "text": "Skips validation checks"
+        "text": "Ignores the column"
       },
       {
         "letter": "D",
-        "text": "Automatically fixes schema mismatches"
+        "text": "Stores the column in _rescued_data"
       }
     ],
     "correctAnswer": "B",
-    "explanation": "When set, validateOptions causes Auto Loader to fail the entire batch if validation errors are encountered, ensuring data quality."
+    "explanation": "failOnNewColumns enforces a strict schema contract. The schema is not updated automatically.",
+    "objective": "2.3"
   },
   {
     "id": 27,
@@ -697,45 +725,47 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Data Lineage and Lineage API"
+        "text": "Spark UI metrics"
       },
       {
         "letter": "C",
-        "text": "Spark UI metrics"
+        "text": "Unity Catalog data lineage"
       },
       {
         "letter": "D",
         "text": "Auto Loader only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Lineage API provides visibility into how data flows through your pipelines, showing upstream and downstream dependencies."
+    "correctAnswer": "C",
+    "explanation": "Unity Catalog captures lineage and shows upstream and downstream dependencies.",
+    "objective": "1.1"
   },
   {
     "id": 28,
-    "text": "When configuring Auto Loader for production use, which parameter ensures exactly-once semantics?",
+    "text": "When configuring Auto Loader for production, which setting lets the stream resume without reprocessing files?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "checkpointLocation for stateful processing"
+        "text": "checkpointLocation"
       },
       {
         "letter": "B",
-        "text": "deduplicateOnFileNames only"
+        "text": "cloudFiles.schemaHints"
       },
       {
         "letter": "C",
-        "text": "Both checkpointLocation and Structured Streaming checkpoints"
+        "text": "cloudFiles.format"
       },
       {
         "letter": "D",
-        "text": "Auto Loader has no exactly-once guarantee"
+        "text": "spark.driver.memory"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Exactly-once semantics require checkpoints to track processed files and Structured Streaming's built-in deduplication and state management."
+    "correctAnswer": "A",
+    "explanation": "The checkpoint stores stream progress and file state. Use a separate checkpoint for each stream.",
+    "objective": "2.3"
   },
   {
     "id": 29,
@@ -745,11 +775,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Window functions only"
+        "text": "Column selection, type casting, and filtering"
       },
       {
         "letter": "B",
-        "text": "Column selection, type casting, and filtering"
+        "text": "Window functions only"
       },
       {
         "letter": "C",
@@ -760,8 +790,9 @@ export const questions: Question[] = [
         "text": "Nested JSON parsing only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "COPY INTO supports SELECT transformations allowing column selection, casting, and WHERE filtering during the load."
+    "correctAnswer": "A",
+    "explanation": "COPY INTO supports SELECT transformations allowing column selection, casting, and WHERE filtering during the load.",
+    "objective": "2.2"
   },
   {
     "id": 30,
@@ -787,7 +818,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "A",
-    "explanation": "The checkpoint directory stores offset information and processing state, enabling resumption from the last processed file without reprocessing."
+    "explanation": "The checkpoint directory stores offset information and processing state, enabling resumption from the last processed file without reprocessing.",
+    "objective": "2.3"
   },
   {
     "id": 31,
@@ -801,19 +833,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Configure schemaLocation for schema tracking and evolution"
-      },
-      {
-        "letter": "C",
         "text": "Disable schema inference"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Manually validate schema before loading"
+      },
+      {
+        "letter": "D",
+        "text": "Configure schemaLocation for schema tracking and evolution"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Setting cloudFiles.schemaLocation enables Auto Loader to track and evolve schemas automatically as files with new columns arrive."
+    "correctAnswer": "D",
+    "explanation": "Setting cloudFiles.schemaLocation enables Auto Loader to track and evolve schemas automatically as files with new columns arrive.",
+    "objective": "2.3"
   },
   {
     "id": 32,
@@ -827,19 +860,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Bulk COPY INTO from cloud storage"
+        "text": "MERGE statements only"
       },
       {
         "letter": "C",
-        "text": "MERGE statements only"
+        "text": "Bulk COPY INTO from cloud storage"
       },
       {
         "letter": "D",
         "text": "Manual file uploads"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "COPY INTO is optimized for bulk loading from cloud storage and provides the highest throughput for large data volumes."
+    "correctAnswer": "C",
+    "explanation": "COPY INTO is optimized for bulk loading from cloud storage and provides the highest throughput for large data volumes.",
+    "objective": "2.2"
   },
   {
     "id": 33,
@@ -849,11 +883,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Data is not persisted"
+        "text": "Error is thrown requiring checkpoint specification"
       },
       {
         "letter": "B",
-        "text": "Error is thrown requiring checkpoint specification"
+        "text": "Data is not persisted"
       },
       {
         "letter": "C",
@@ -864,8 +898,9 @@ export const questions: Question[] = [
         "text": "Stream runs without recovery capability"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Checkpoint location is mandatory for streaming writes to enable recovery and exactly-once semantics. Omitting it causes an error."
+    "correctAnswer": "A",
+    "explanation": "Checkpoint location is mandatory for streaming writes to enable recovery and exactly-once semantics. Omitting it causes an error.",
+    "objective": "2.3"
   },
   {
     "id": 34,
@@ -891,33 +926,35 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Delta Time Travel allows querying data at any point in history using AS OF TIMESTAMP or AS OF VERSION syntax."
+    "explanation": "Delta Time Travel allows querying data at any point in history using AS OF TIMESTAMP or AS OF VERSION syntax.",
+    "objective": "1.1"
   },
   {
     "id": 35,
-    "text": "How long are Delta table transactions retained by default before VACUUM removes them?",
+    "text": "By default, how long are unreferenced Delta data files kept before VACUUM can remove them?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "7 days"
+        "text": "30 days"
       },
       {
         "letter": "B",
-        "text": "30 days (configurable)"
-      },
-      {
-        "letter": "C",
         "text": "1 day"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Indefinitely"
+      },
+      {
+        "letter": "D",
+        "text": "7 days"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "By default, Delta retains 30 days of history for Time Travel and recovery. This can be configured via delta.logRetentionDuration."
+    "correctAnswer": "D",
+    "explanation": "The default for deletedFileRetentionDuration is 7 days. Transaction log files are kept 30 days by default, and VACUUM does not remove them.",
+    "objective": "6.4"
   },
   {
     "id": 36,
@@ -931,23 +968,24 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Coalesce small files into fewer, larger files for better query performance"
-      },
-      {
-        "letter": "C",
         "text": "Shrink table size automatically"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Enable time travel"
+      },
+      {
+        "letter": "D",
+        "text": "Coalesce small files into fewer, larger files for better query performance"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "OPTIMIZE consolidates small files into larger ones, reducing the number of files scanned during queries and improving performance."
+    "correctAnswer": "D",
+    "explanation": "OPTIMIZE consolidates small files into larger ones, reducing the number of files scanned during queries and improving performance.",
+    "objective": "6.4"
   },
   {
     "id": 37,
-    "text": "Which command removes old transaction logs and unreferenced files from Delta Lake storage?",
+    "text": "Which command removes data files that a Delta table no longer references?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
@@ -961,93 +999,97 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "VACUUM"
+        "text": "TRUNCATE"
       },
       {
         "letter": "D",
-        "text": "TRUNCATE"
+        "text": "VACUUM"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "VACUUM deletes unreferenced data files and old transaction logs to reduce storage costs, though it removes time travel history."
+    "correctAnswer": "D",
+    "explanation": "VACUUM deletes unreferenced data files older than the retention period. Log files are cleaned up separately. Older versions can no longer be queried.",
+    "objective": "6.4"
   },
   {
     "id": 38,
-    "text": "When using VACUUM on a Delta table, what is the minimum retention period to preserve time travel?",
+    "text": "You run VACUUM with default settings. What happens to time travel?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Must always be at least 7 days to preserve time travel"
+        "text": "Nothing changes for 30 days"
       },
       {
         "letter": "B",
-        "text": "Configurable but minimum 1 hour if retention is needed"
+        "text": "Retention has no effect on time travel"
       },
       {
         "letter": "C",
-        "text": "No retention period affects time travel"
+        "text": "Versions older than the 7-day retention period can no longer be queried"
       },
       {
         "letter": "D",
-        "text": "Time travel is always lost after VACUUM"
-      }
-    ],
-    "correctAnswer": "A",
-    "explanation": "By default, VACUUM retains files from the last 7 days even with aggressive settings, though delta.deletedFileRetentionDuration controls this."
-  },
-  {
-    "id": 39,
-    "text": "Which scenario requires using the COPY INTO command instead of Auto Loader?",
-    "domain": "Domain 2: Development & Ingestion",
-    "level": "associate",
-    "options": [
-      {
-        "letter": "A",
-        "text": "One-time bulk load of static data files"
-      },
-      {
-        "letter": "B",
-        "text": "Continuous incremental ingestion"
-      },
-      {
-        "letter": "C",
-        "text": "Streaming from message queues"
-      },
-      {
-        "letter": "D",
-        "text": "All scenarios require Auto Loader"
-      }
-    ],
-    "correctAnswer": "A",
-    "explanation": "COPY INTO is ideal for one-time or infrequent bulk loads, while Auto Loader is designed for continuous incremental ingestion."
-  },
-  {
-    "id": 40,
-    "text": "What does the inferSchema parameter do in Auto Loader?",
-    "domain": "Domain 2: Development & Ingestion",
-    "level": "associate",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Disables schema inference entirely"
-      },
-      {
-        "letter": "B",
-        "text": "Forces strict schema validation"
-      },
-      {
-        "letter": "C",
-        "text": "Allows Auto Loader to sample files and infer schema automatically"
-      },
-      {
-        "letter": "D",
-        "text": "Requires manual schema specification"
+        "text": "All earlier versions are lost at once"
       }
     ],
     "correctAnswer": "C",
-    "explanation": "When enabled (default), inferSchema examines sample files to automatically detect and apply the appropriate schema."
+    "explanation": "Time travel needs both the log and the data files. VACUUM removes data files past the 7-day default.",
+    "objective": "6.4"
+  },
+  {
+    "id": 39,
+    "text": "Which scenario best suits COPY INTO rather than Auto Loader?",
+    "domain": "Domain 2: Development & Ingestion",
+    "level": "associate",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Continuous incremental ingestion"
+      },
+      {
+        "letter": "B",
+        "text": "Streaming from message queues"
+      },
+      {
+        "letter": "C",
+        "text": "One-time bulk load of static data files"
+      },
+      {
+        "letter": "D",
+        "text": "Millions of files with frequent schema changes"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "COPY INTO suits occasional loads of thousands of files in SQL. Auto Loader suits continuous loads, millions of files and changing schemas.",
+    "objective": "2.6"
+  },
+  {
+    "id": 40,
+    "text": "What does cloudFiles.inferColumnTypes do in Auto Loader?",
+    "domain": "Domain 2: Development & Ingestion",
+    "level": "associate",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Disables schema inference"
+      },
+      {
+        "letter": "B",
+        "text": "Rejects files with new columns"
+      },
+      {
+        "letter": "C",
+        "text": "Infers exact types for JSON, CSV and XML instead of treating every column as a string"
+      },
+      {
+        "letter": "D",
+        "text": "Requires a manual schema"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "By default, JSON, CSV and XML columns are inferred as strings. This option infers types from sample data.",
+    "objective": "2.3"
   },
   {
     "id": 41,
@@ -1057,23 +1099,24 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "schemaCatalog"
+        "text": "cloudFiles.schemaLocation"
       },
       {
         "letter": "B",
-        "text": "schemaMetadata"
+        "text": "schemaCatalog"
       },
       {
         "letter": "C",
-        "text": "cloudFiles.schemaLocation"
+        "text": "schemaMetadata"
       },
       {
         "letter": "D",
         "text": "schemaPath"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "cloudFiles.schemaLocation defines the directory where Auto Loader stores schema history to track and apply schema evolution."
+    "correctAnswer": "A",
+    "explanation": "cloudFiles.schemaLocation defines the directory where Auto Loader stores schema history to track and apply schema evolution.",
+    "objective": "2.3"
   },
   {
     "id": 42,
@@ -1099,7 +1142,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Delta Lake's mergeSchema and schema evolution capabilities allow adding columns and handling changes without recreating tables."
+    "explanation": "Delta Lake's mergeSchema and schema evolution capabilities allow adding columns and handling changes without recreating tables.",
+    "objective": "1.1"
   },
   {
     "id": 43,
@@ -1113,23 +1157,23 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Reduce storage overhead of DELETE operations on large tables"
+        "text": "Replace UPDATE operations"
       },
       {
         "letter": "C",
-        "text": "Replace UPDATE operations"
+        "text": "Reduce storage overhead of DELETE operations on large tables"
       },
       {
         "letter": "D",
         "text": "Enable data compression only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Deletion Vectors mark rows as deleted in metadata without rewriting entire files, reducing I/O and storage overhead for DELETE operations."
   },
   {
     "id": 44,
-    "text": "When should you use partitioning in Delta tables?",
+    "text": "When does traditional partitioning help a Delta table?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
@@ -1143,15 +1187,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "When frequent filters are applied on specific columns to improve query performance"
+        "text": "Only for streaming tables"
       },
       {
         "letter": "D",
-        "text": "Only for streaming tables"
+        "text": "When frequent filters are applied on specific columns to improve query performance"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Partitioning improves performance when queries frequently filter on specific columns, reducing files scanned via predicate pushdown."
+    "correctAnswer": "D",
+    "explanation": "Partitioning can help filters on a low-cardinality column. Databricks recommends liquid clustering instead for most tables.",
+    "objective": "6.4"
   },
   {
     "id": 45,
@@ -1165,18 +1210,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Change Data Feed (CDF)"
+        "text": "OPTIMIZE"
       },
       {
         "letter": "C",
-        "text": "OPTIMIZE"
+        "text": "Change Data Feed (CDF)"
       },
       {
         "letter": "D",
         "text": "Time Travel alone"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Change Data Feed enables tracking INSERT, UPDATE, and DELETE operations on tables, allowing downstream systems to sync changes incrementally."
   },
   {
@@ -1229,7 +1274,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "C",
-    "explanation": "COUNT_IF(column IS NULL) counts rows where the specified column is null, useful for data quality checks."
+    "explanation": "COUNT_IF(column IS NULL) counts rows where the specified column is null, useful for data quality checks.",
+    "objective": "3.7"
   },
   {
     "id": 48,
@@ -1243,19 +1289,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Dynamic, continuous clustering without manual optimization"
+        "text": "Requires partitioning setup"
       },
       {
         "letter": "C",
-        "text": "Requires partitioning setup"
+        "text": "Clustering keys can change without rewriting existing data at once"
       },
       {
         "letter": "D",
         "text": "Prevents all updates"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Liquid clustering automatically organizes data during writes without requiring explicit partitioning, improving query performance dynamically."
+    "correctAnswer": "C",
+    "explanation": "Liquid clustering replaces partitioning and ZORDER. New data uses the new keys, and OPTIMIZE FULL reclusters the rest.",
+    "objective": "6.4"
   },
   {
     "id": 49,
@@ -1265,11 +1312,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "For high-cardinality columns"
+        "text": "When multiple columns are frequently used in range filters together"
       },
       {
         "letter": "B",
-        "text": "When multiple columns are frequently used in range filters together"
+        "text": "For columns that queries never filter on"
       },
       {
         "letter": "C",
@@ -1280,34 +1327,36 @@ export const questions: Question[] = [
         "text": "Never in production"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "ZORDER optimizes filter performance for queries that use multiple columns by reordering files based on Z-order curve to group related data."
+    "correctAnswer": "A",
+    "explanation": "ZORDER groups related data so filters read fewer files. For new tables, Databricks recommends liquid clustering, which cannot be combined with ZORDER.",
+    "objective": "6.4"
   },
   {
     "id": 50,
-    "text": "Which parameter ensures Auto Loader deduplicates files by name during ingestion?",
+    "text": "How does Auto Loader avoid loading the same file twice?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "deduplicateOnFileNames=true"
+        "text": "It deletes each file after reading it"
       },
       {
         "letter": "B",
-        "text": "dedup=true"
+        "text": "It records processed files in the stream checkpoint"
       },
       {
         "letter": "C",
-        "text": "cloudFiles.dedup"
+        "text": "It compares every row with the target table"
       },
       {
         "letter": "D",
-        "text": "Auto Loader never deduplicates"
+        "text": "It cannot avoid it"
       }
     ],
-    "correctAnswer": "A",
-    "explanation": "The deduplicateOnFileNames parameter enables Auto Loader to skip files already processed by comparing filenames against the checkpoint."
+    "correctAnswer": "B",
+    "explanation": "File state is kept in the checkpoint, so a restarted stream continues where it stopped.",
+    "objective": "2.3"
   },
   {
     "id": 51,
@@ -1321,19 +1370,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Supports complex ON conditions including multiple columns and functions"
+        "text": "Requires table joins first"
       },
       {
         "letter": "C",
-        "text": "Requires table joins first"
+        "text": "Supports complex ON conditions including multiple columns and functions"
       },
       {
         "letter": "D",
         "text": "Cannot handle conditionals"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "MERGE's ON clause supports complex conditions with multiple columns, expressions, and functions for flexible matching logic."
+    "correctAnswer": "C",
+    "explanation": "MERGE's ON clause supports complex conditions with multiple columns, expressions, and functions for flexible matching logic.",
+    "objective": "3.1"
   },
   {
     "id": 52,
@@ -1359,7 +1409,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "C",
-    "explanation": "Without checkpoints, Auto Loader cannot track processed files, leading to duplicates and loss of exactly-once semantics on resume."
+    "explanation": "Without checkpoints, Auto Loader cannot track processed files, leading to duplicates and loss of exactly-once semantics on resume.",
+    "objective": "2.3"
   },
   {
     "id": 53,
@@ -1373,19 +1424,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "SUM(NULL)"
+        "text": "COUNT_IF(member_id IS NULL)"
       },
       {
         "letter": "C",
-        "text": "COUNT_IF(member_id IS NULL)"
+        "text": "SUM(NULL)"
       },
       {
         "letter": "D",
         "text": "COUNT_MISSING(member_id)"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "COUNT_IF with the IS NULL predicate counts rows where member_id is null, returning the total count of missing values."
+    "correctAnswer": "B",
+    "explanation": "COUNT_IF with the IS NULL predicate counts rows where member_id is null, returning the total count of missing values.",
+    "objective": "3.4"
   },
   {
     "id": 54,
@@ -1399,19 +1451,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Flattens arrays into separate rows"
+        "text": "Compresses data"
       },
       {
         "letter": "C",
-        "text": "Compresses data"
+        "text": "Flattens arrays into separate rows"
       },
       {
         "letter": "D",
         "text": "Encrypts columns"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "The explode function transforms an array column into separate rows, one element per row, useful for unnesting complex data structures."
+    "correctAnswer": "C",
+    "explanation": "The explode function transforms an array column into separate rows, one element per row, useful for unnesting complex data structures.",
+    "objective": "3.3"
   },
   {
     "id": 55,
@@ -1429,14 +1482,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "DENSE_RANK()"
+        "text": "NTILE()"
       },
       {
         "letter": "D",
-        "text": "NTILE()"
+        "text": "DENSE_RANK()"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "explanation": "DENSE_RANK() assigns ranks without gaps, so if two rows tie for rank 1, the next rank is 2. ROW_NUMBER() always increments."
   },
   {
@@ -1477,19 +1530,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "array[index] with getitem(array, index)"
+        "text": "ARRAY_FETCH(array, index)"
       },
       {
         "letter": "C",
-        "text": "ELEMENT_AT(array, index)"
+        "text": "FETCH_ARRAY()"
       },
       {
         "letter": "D",
-        "text": "FETCH_ARRAY()"
+        "text": "ELEMENT_AT(array, index)"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "ELEMENT_AT extracts values from arrays or maps at specified indices or keys, returning the element or null if index is out of bounds."
+    "correctAnswer": "D",
+    "explanation": "element_at uses 1-based positions for arrays, and keys for maps. With ANSI mode on, an array index out of range raises an error. try_element_at returns null.",
+    "objective": "3.3"
   },
   {
     "id": 58,
@@ -1507,15 +1561,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "No rows produced"
+        "text": "Error is thrown"
       },
       {
         "letter": "D",
-        "text": "Error is thrown"
+        "text": "No rows produced"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Explode produces no rows for empty arrays, effectively filtering them out during unnesting operations."
+    "correctAnswer": "D",
+    "explanation": "Explode produces no rows for empty arrays, effectively filtering them out during unnesting operations.",
+    "objective": "3.3"
   },
   {
     "id": 59,
@@ -1525,22 +1580,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "TRANSFORM()"
-      },
-      {
-        "letter": "B",
         "text": "MAP()"
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "APPLY()"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "FOREACH()"
+      },
+      {
+        "letter": "D",
+        "text": "TRANSFORM()"
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "D",
     "explanation": "The TRANSFORM() function applies a given expression to each element in an array, returning a new array with transformed values."
   },
   {
@@ -1581,18 +1636,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "WITH"
+        "text": "CREATE TEMP"
       },
       {
         "letter": "C",
-        "text": "CREATE TEMP"
+        "text": "WITH"
       },
       {
         "letter": "D",
         "text": "DECLARE"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "The WITH clause defines CTEs, allowing you to define reusable subqueries within a query for better readability and reusability."
   },
   {
@@ -1603,11 +1658,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Improves query execution speed always"
+        "text": "Improves readability and allows reusing subqueries without duplication"
       },
       {
         "letter": "B",
-        "text": "Improves readability and allows reusing subqueries without duplication"
+        "text": "Improves query execution speed always"
       },
       {
         "letter": "C",
@@ -1618,7 +1673,7 @@ export const questions: Question[] = [
         "text": "Eliminates joins"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "CTEs improve code clarity by giving names to subqueries and enabling their reuse multiple times in the same query."
   },
   {
@@ -1629,22 +1684,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "ARRAY_JOIN()"
+        "text": "CONCAT(array1, array2)"
       },
       {
         "letter": "B",
-        "text": "CONCAT_WS()"
+        "text": "ARRAY_JOIN()"
       },
       {
         "letter": "C",
-        "text": "CONCAT(array1, array2)"
+        "text": "CONCAT_WS()"
       },
       {
         "letter": "D",
         "text": "APPEND()"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "explanation": "The CONCAT() function merges arrays together, combining all elements into a single array."
   },
   {
@@ -1659,19 +1714,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "JOIN"
+        "text": "MERGE"
       },
       {
         "letter": "C",
-        "text": "MERGE"
+        "text": "JOIN"
       },
       {
         "letter": "D",
         "text": "APPEND"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "JOIN combines rows from multiple tables based on matching conditions, while UNION stacks results vertically."
+    "correctAnswer": "C",
+    "explanation": "JOIN combines rows from multiple tables based on matching conditions, while UNION stacks results vertically.",
+    "objective": "3.2"
   },
   {
     "id": 65,
@@ -1685,19 +1741,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "INNER returns only matching rows; LEFT returns all from left table plus matches from right"
+        "text": "No functional difference"
       },
       {
         "letter": "C",
-        "text": "No functional difference"
+        "text": "INNER returns only matching rows; LEFT returns all from left table plus matches from right"
       },
       {
         "letter": "D",
         "text": "LEFT is deprecated"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "INNER JOIN returns rows where both tables match. LEFT JOIN returns all left table rows plus matching right rows (nulls for non-matches)."
+    "correctAnswer": "C",
+    "explanation": "INNER JOIN returns rows where both tables match. LEFT JOIN returns all left table rows plus matching right rows (nulls for non-matches).",
+    "objective": "3.2"
   },
   {
     "id": 66,
@@ -1723,7 +1780,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "DISTINCT removes duplicate rows based on all columns, or you can use dropDuplicates() in DataFrame API for specific columns."
+    "explanation": "DISTINCT removes duplicate rows based on all columns, or you can use dropDuplicates() in DataFrame API for specific columns.",
+    "objective": "3.4"
   },
   {
     "id": 67,
@@ -1737,19 +1795,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "UPDATE to overwrite old values with new"
+        "text": "MERGE with matched update clause"
       },
       {
         "letter": "C",
-        "text": "MERGE with matched update clause"
+        "text": "UPDATE to overwrite old values with new"
       },
       {
         "letter": "D",
         "text": "REPLACE entire table"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "MERGE with an UPDATE clause in the MATCHED condition allows SCD Type 1 implementation, overwriting old values with new ones."
+    "correctAnswer": "B",
+    "explanation": "MERGE with an UPDATE clause in the MATCHED condition allows SCD Type 1 implementation, overwriting old values with new ones.",
+    "objective": "3.1"
   },
   {
     "id": 68,
@@ -1789,18 +1848,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "MATCHED UPDATE old rows with is_current=false and INSERT new row with is_current=true"
-      },
-      {
-        "letter": "C",
         "text": "DELETE and INSERT"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "REPLACE table"
+      },
+      {
+        "letter": "D",
+        "text": "MATCHED UPDATE old rows with is_current=false and INSERT new row with is_current=true"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "SCD Type 2 MERGE logic marks existing rows as historical (is_current=false) and inserts new rows, creating a full audit trail."
   },
   {
@@ -1815,19 +1874,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "PARTITION BY within OVER clause"
-      },
-      {
-        "letter": "C",
         "text": "ORDER BY"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "ROWS BETWEEN"
+      },
+      {
+        "letter": "D",
+        "text": "PARTITION BY within OVER clause"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "PARTITION BY in the OVER clause defines logical groups for window calculations, while ORDER BY sorts within the window."
+    "correctAnswer": "D",
+    "explanation": "PARTITION BY in the OVER clause defines logical groups for window calculations, while ORDER BY sorts within the window.",
+    "objective": "3.4"
   },
   {
     "id": 71,
@@ -1841,18 +1901,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "The physical range of rows to include in the window calculation"
-      },
-      {
-        "letter": "C",
         "text": "Sort order only"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Partition boundaries"
+      },
+      {
+        "letter": "D",
+        "text": "The physical range of rows to include in the window calculation"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "ROWS BETWEEN specifies the frame size, determining which rows are included relative to the current row (e.g., UNBOUNDED PRECEDING to CURRENT ROW)."
   },
   {
@@ -1867,7 +1927,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "AGGREGATE()"
+        "text": "EXPLODE()"
       },
       {
         "letter": "C",
@@ -1875,11 +1935,11 @@ export const questions: Question[] = [
       },
       {
         "letter": "D",
-        "text": "All of the above"
+        "text": "SPLIT()"
       }
     ],
     "correctAnswer": "A",
-    "explanation": "The REDUCE() function in Spark SQL applies an aggregation function across array elements to produce a single result."
+    "explanation": "reduce combines the elements of an array into one value. aggregate is a synonym for it."
   },
   {
     "id": 73,
@@ -1889,11 +1949,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "STRING_TO_ARRAY()"
+        "text": "SPLIT(string, delimiter)"
       },
       {
         "letter": "B",
-        "text": "SPLIT(string, delimiter)"
+        "text": "STRING_TO_ARRAY()"
       },
       {
         "letter": "C",
@@ -1904,8 +1964,9 @@ export const questions: Question[] = [
         "text": "TOKENIZE()"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "The SPLIT() function separates a string by a delimiter (regex), returning an array of substrings."
+    "correctAnswer": "A",
+    "explanation": "The SPLIT() function separates a string by a delimiter (regex), returning an array of substrings.",
+    "objective": "3.3"
   },
   {
     "id": 74,
@@ -1931,7 +1992,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "CAST converts values between data types, e.g., CAST(age AS STRING) or CAST(\"123\" AS INT)."
+    "explanation": "CAST converts values between data types, e.g., CAST(age AS STRING) or CAST(\"123\" AS INT).",
+    "objective": "3.1"
   },
   {
     "id": 75,
@@ -1945,19 +2007,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "COALESCE() or ISNULL()"
+        "text": "DROP_NULL"
       },
       {
         "letter": "C",
-        "text": "DROP_NULL"
+        "text": "COALESCE() or IFNULL()"
       },
       {
         "letter": "D",
         "text": "NULLIFY()"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "COALESCE returns the first non-null value from a list, and ISNULL/IFNULL provide replacements for nulls."
+    "correctAnswer": "C",
+    "explanation": "COALESCE returns the first non-null value. IFNULL replaces a null with a second value.",
+    "objective": "3.1"
   },
   {
     "id": 76,
@@ -1971,19 +2034,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Provides organized hierarchy for related fields and enables easy access"
-      },
-      {
-        "letter": "C",
         "text": "Speeds up all queries"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Replaces joins"
+      },
+      {
+        "letter": "D",
+        "text": "Provides organized hierarchy for related fields and enables easy access"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Struct columns group related fields together, improving code organization and enabling dot-notation access (e.g., address.city)."
+    "correctAnswer": "D",
+    "explanation": "Struct columns group related fields together, improving code organization and enabling dot-notation access (e.g., address.city).",
+    "objective": "3.3"
   },
   {
     "id": 77,
@@ -1997,7 +2061,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "struct_name.field_name or GET_JSON_OBJECT()"
+        "text": "struct_name.field_name"
       },
       {
         "letter": "C",
@@ -2009,7 +2073,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Struct fields are accessed using dot notation (e.g., address.city) or functions like GET_JSON_OBJECT()."
+    "explanation": "Struct fields use dot notation, such as address.city. For a JSON string column, use the colon syntax or get_json_object.",
+    "objective": "3.3"
   },
   {
     "id": 78,
@@ -2023,18 +2088,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "CONCAT_WS(separator, col1, col2, ...)"
+        "text": "MERGE_STRINGS()"
       },
       {
         "letter": "C",
-        "text": "MERGE_STRINGS()"
+        "text": "CONCAT_WS(separator, col1, col2, ...)"
       },
       {
         "letter": "D",
         "text": "CONCAT()"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "CONCAT_WS (concatenate with separator) joins strings with a specified delimiter, skipping nulls by default."
   },
   {
@@ -2049,19 +2114,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "UNION removes duplicates; UNION ALL keeps all rows including duplicates"
-      },
-      {
-        "letter": "C",
         "text": "UNION ALL is faster always"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "UNION handles nulls differently"
+      },
+      {
+        "letter": "D",
+        "text": "UNION removes duplicates; UNION ALL keeps all rows including duplicates"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "UNION applies DISTINCT to remove duplicate rows, while UNION ALL keeps all rows including exact duplicates."
+    "correctAnswer": "D",
+    "explanation": "UNION applies DISTINCT to remove duplicate rows, while UNION ALL keeps all rows including exact duplicates.",
+    "objective": "3.2"
   },
   {
     "id": 80,
@@ -2071,11 +2137,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "SELECT * FROM table"
+        "text": "JOIN a table to itself using aliases and matching conditions"
       },
       {
         "letter": "B",
-        "text": "JOIN a table to itself using aliases and matching conditions"
+        "text": "SELECT * FROM table"
       },
       {
         "letter": "C",
@@ -2086,8 +2152,9 @@ export const questions: Question[] = [
         "text": "CROSS JOIN only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "A self-join uses aliases (e.g., t1, t2) for the same table with conditions to relate rows within that table."
+    "correctAnswer": "A",
+    "explanation": "A self-join uses aliases (e.g., t1, t2) for the same table with conditions to relate rows within that table.",
+    "objective": "3.2"
   },
   {
     "id": 81,
@@ -2113,7 +2180,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Pre-aggregation cleansing removes bad data, duplicates, and nulls to ensure accurate aggregate results."
+    "explanation": "Pre-aggregation cleansing removes bad data, duplicates, and nulls to ensure accurate aggregate results.",
+    "objective": "3.1"
   },
   {
     "id": 82,
@@ -2127,19 +2195,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Filters groups after aggregation"
-      },
-      {
-        "letter": "C",
         "text": "Replaces WHERE"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Sorts results"
+      },
+      {
+        "letter": "D",
+        "text": "Filters groups after aggregation"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "HAVING filters aggregated results (groups), while WHERE filters individual rows before aggregation."
+    "correctAnswer": "D",
+    "explanation": "HAVING filters aggregated results (groups), while WHERE filters individual rows before aggregation.",
+    "objective": "3.4"
   },
   {
     "id": 83,
@@ -2149,11 +2218,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "SUM() with window function and ROWS BETWEEN"
+        "text": "Multiple self-joins"
       },
       {
         "letter": "B",
-        "text": "Multiple self-joins"
+        "text": "SUM() with window function and ROWS BETWEEN"
       },
       {
         "letter": "C",
@@ -2164,7 +2233,7 @@ export const questions: Question[] = [
         "text": "Cannot calculate running totals"
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "explanation": "Window functions with SUM() and ROWS BETWEEN (e.g., UNBOUNDED PRECEDING TO CURRENT ROW) compute running totals efficiently."
   },
   {
@@ -2205,33 +2274,33 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Divides rows into n buckets and assigns bucket numbers"
+        "text": "Calculates percentiles"
       },
       {
         "letter": "C",
-        "text": "Calculates percentiles"
+        "text": "Divides rows into n buckets and assigns bucket numbers"
       },
       {
         "letter": "D",
         "text": "Removes nulls"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "NTILE(n) distributes rows into n equal-sized buckets (or as close as possible), useful for quartiles or percentiles."
   },
   {
     "id": 86,
-    "text": "How would you calculate the median value using window functions?",
+    "text": "How would you calculate the median value in Spark SQL?",
     "domain": "Domain 3: Data Processing & Transformations",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "MEDIAN() window function"
+        "text": "MODE()"
       },
       {
         "letter": "B",
-        "text": "PERCENTILE_CONT(0.5) or PERCENTILE_DISC(0.5)"
+        "text": "MEDIAN() or PERCENTILE_CONT(0.5)"
       },
       {
         "letter": "C",
@@ -2243,7 +2312,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "PERCENTILE_CONT(0.5) returns the exact 50th percentile (median), while PERCENTILE_DISC uses discrete values."
+    "explanation": "MEDIAN is equivalent to the 50th percentile and interpolates between the two middle values when needed."
   },
   {
     "id": 87,
@@ -2253,11 +2322,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "FLATTEN() only"
+        "text": "explode() function on array or map columns"
       },
       {
         "letter": "B",
-        "text": "explode() function on array or map columns"
+        "text": "FLATTEN() only"
       },
       {
         "letter": "C",
@@ -2268,8 +2337,9 @@ export const questions: Question[] = [
         "text": "No transformation possible"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "The explode() function unnests arrays and maps into separate rows, flattening nested JSON structures."
+    "correctAnswer": "A",
+    "explanation": "The explode() function unnests arrays and maps into separate rows, flattening nested JSON structures.",
+    "objective": "3.3"
   },
   {
     "id": 88,
@@ -2279,11 +2349,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "EXPLODE()"
+        "text": "EXPLODE(map_column)"
       },
       {
         "letter": "B",
-        "text": "EXPLODE(map_column) or EXPLODE(struct_column)"
+        "text": "ELEMENT_AT()"
       },
       {
         "letter": "C",
@@ -2294,8 +2364,9 @@ export const questions: Question[] = [
         "text": "UNNEST()"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Exploding a map column produces one row per key-value pair with separate columns for key and value."
+    "correctAnswer": "A",
+    "explanation": "Exploding a map gives one row per entry, with a key column and a value column. Structs cannot be exploded.",
+    "objective": "3.3"
   },
   {
     "id": 89,
@@ -2321,7 +2392,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "LEFT ANTI JOIN returns only left table rows with no corresponding match in the right table, useful for finding missing data."
+    "explanation": "LEFT ANTI JOIN returns only left table rows with no corresponding match in the right table, useful for finding missing data.",
+    "objective": "3.2"
   },
   {
     "id": 90,
@@ -2335,19 +2407,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "To create Cartesian product of all row combinations"
-      },
-      {
-        "letter": "C",
         "text": "For most queries"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Never in production"
+      },
+      {
+        "letter": "D",
+        "text": "To create Cartesian product of all row combinations"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "CROSS JOIN produces a Cartesian product, matching every row from the left table with every row from the right, typically used for generating combinations."
+    "correctAnswer": "D",
+    "explanation": "CROSS JOIN produces a Cartesian product, matching every row from the left table with every row from the right, typically used for generating combinations.",
+    "objective": "3.2"
   },
   {
     "id": 91,
@@ -2387,19 +2460,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Cleansing and normalization (lowercase, trim, date formatting)"
-      },
-      {
-        "letter": "C",
         "text": "Sampling"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Compression"
+      },
+      {
+        "letter": "D",
+        "text": "Cleansing and normalization (lowercase, trim, date formatting)"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Standardization transformations ensure consistent formatting across data sources for comparison and joins."
+    "correctAnswer": "D",
+    "explanation": "Standardization transformations ensure consistent formatting across data sources for comparison and joins.",
+    "objective": "3.1"
   },
   {
     "id": 93,
@@ -2425,7 +2499,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "D",
-    "explanation": "Temporary views exist only for the session duration and are defined as queries without creating physical copies of data."
+    "explanation": "Temporary views exist only for the session duration and are defined as queries without creating physical copies of data.",
+    "objective": "3.6"
   },
   {
     "id": 94,
@@ -2451,7 +2526,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "A",
-    "explanation": "Cluster pools pre-provision clusters for faster attachment, ideal for recurring automated jobs that need low latency."
+    "explanation": "Pools keep idle instances ready, so clusters start faster. Serverless compute is now the usual choice when fast startup matters.",
+    "objective": "1.2"
   },
   {
     "id": 95,
@@ -2461,7 +2537,7 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "VACUUM was run, removing old transaction logs"
+        "text": "VACUUM removed the old data files"
       },
       {
         "letter": "B",
@@ -2477,7 +2553,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "A",
-    "explanation": "VACUUM removes unreferenced files and old transaction logs, making historical data inaccessible for time travel queries."
+    "explanation": "Time travel needs the data files for a version. VACUUM removes files past the retention period, 7 days by default.",
+    "objective": "6.4"
   },
   {
     "id": 96,
@@ -2491,23 +2568,24 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Try-catch blocks with logging, alerting, and graceful failure modes"
-      },
-      {
-        "letter": "C",
         "text": "Fail fast without notification"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Manual intervention always"
+      },
+      {
+        "letter": "D",
+        "text": "Try-catch blocks with logging, alerting, and graceful failure modes"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Production pipelines require comprehensive error handling with logging, monitoring, and alerts to enable quick resolution."
+    "correctAnswer": "D",
+    "explanation": "Production pipelines require comprehensive error handling with logging, monitoring, and alerts to enable quick resolution.",
+    "objective": "4.1"
   },
   {
     "id": 97,
-    "text": "Which Databricks Jobs feature enables automated retry on failure?",
+    "text": "Which Lakeflow Jobs feature reruns a task automatically when it fails?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2517,19 +2595,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Max retries configuration with exponential backoff"
-      },
-      {
-        "letter": "C",
         "text": "Cluster pools"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "No retry capability"
+      },
+      {
+        "letter": "D",
+        "text": "Retries configured on the task"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Jobs support configurable max retries with exponential backoff, automatically re-running failed tasks until success or max attempts."
+    "correctAnswer": "D",
+    "explanation": "You set how many times a task is retried. Many errors are temporary and clear on a retry.",
+    "objective": "4.1"
   },
   {
     "id": 98,
@@ -2555,7 +2634,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Multi-task jobs enable complex workflows with task dependencies, allowing partial retries and better error isolation."
+    "explanation": "Multi-task jobs enable complex workflows with task dependencies, allowing partial retries and better error isolation.",
+    "objective": "4.2"
   },
   {
     "id": 99,
@@ -2565,11 +2645,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Manual checks only"
+        "text": "Metrics API, alerts on failure/timeout, and execution logs"
       },
       {
         "letter": "B",
-        "text": "Metrics API, alerts on failure/timeout, and execution logs"
+        "text": "Manual checks only"
       },
       {
         "letter": "C",
@@ -2580,8 +2660,9 @@ export const questions: Question[] = [
         "text": "Email notifications only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Production monitoring uses Databricks Metrics API, configured alerts for failures and timeouts, and detailed execution logs."
+    "correctAnswer": "A",
+    "explanation": "Production monitoring uses Databricks Metrics API, configured alerts for failures and timeouts, and detailed execution logs.",
+    "objective": "6.2"
   },
   {
     "id": 100,
@@ -2595,7 +2676,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Cron schedule (0 9 * * * for 9 AM daily)"
+        "text": "A scheduled trigger, such as Quartz cron 0 0 9 * * ? for 9 AM daily"
       },
       {
         "letter": "C",
@@ -2607,7 +2688,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Cron schedules specify recurrence patterns; \"0 9 * * *\" runs every day at 9 AM in the workspace timezone."
+    "explanation": "Databricks schedules use Quartz cron syntax, which starts with a seconds field. A five-field Unix expression is not valid.",
+    "objective": "4.3"
   },
   {
     "id": 101,
@@ -2617,11 +2699,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "File size only"
+        "text": "Row counts, null percentages, schema validation, and outlier detection"
       },
       {
         "letter": "B",
-        "text": "Row counts, null percentages, schema validation, and outlier detection"
+        "text": "File size only"
       },
       {
         "letter": "C",
@@ -2632,34 +2714,36 @@ export const questions: Question[] = [
         "text": "File naming only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Production data quality gates validate schema, row counts, nulls, and outliers to catch issues before downstream consumption."
+    "correctAnswer": "A",
+    "explanation": "Production data quality gates validate schema, row counts, nulls, and outliers to catch issues before downstream consumption.",
+    "objective": "3.7"
   },
   {
     "id": 102,
-    "text": "How are Databricks Workflows different from standard SQL jobs?",
+    "text": "How do Lakeflow Jobs differ from running a single SQL query on a schedule?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "No difference"
+        "text": "Jobs orchestrate many tasks with dependencies and notifications"
       },
       {
         "letter": "B",
-        "text": "Workflows support multi-task orchestration with dependencies and notifications"
+        "text": "No difference"
       },
       {
         "letter": "C",
-        "text": "Workflows are slower"
+        "text": "Jobs are slower"
       },
       {
         "letter": "D",
-        "text": "Workflows cannot handle errors"
+        "text": "Jobs cannot handle errors"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Workflows (Jobs 2.0) provide multi-task DAGs, task dependencies, per-task retries, and rich notifications."
+    "correctAnswer": "A",
+    "explanation": "Lakeflow Jobs (formerly Databricks Workflows) run task graphs with retries, conditions, loops and notifications.",
+    "objective": "4.2"
   },
   {
     "id": 103,
@@ -2669,11 +2753,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Slows down execution"
+        "text": "Define execution order and data flow, ensuring tasks run in proper sequence"
       },
       {
         "letter": "B",
-        "text": "Define execution order and data flow, ensuring tasks run in proper sequence"
+        "text": "Slows down execution"
       },
       {
         "letter": "C",
@@ -2684,8 +2768,9 @@ export const questions: Question[] = [
         "text": "For documentation only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Task dependencies ensure pipelines execute in correct order, with downstream tasks receiving outputs from upstream tasks."
+    "correctAnswer": "A",
+    "explanation": "Task dependencies ensure pipelines execute in correct order, with downstream tasks receiving outputs from upstream tasks.",
+    "objective": "4.2"
   },
   {
     "id": 104,
@@ -2699,19 +2784,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Use job clusters with cluster pools for faster provisioning"
+        "text": "Manual cluster management"
       },
       {
         "letter": "C",
-        "text": "Manual cluster management"
+        "text": "Use job clusters with cluster pools for faster provisioning"
       },
       {
         "letter": "D",
         "text": "Not possible"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Cluster pools maintain idle clusters for quick reuse, reducing startup time from minutes to seconds for production jobs."
+    "correctAnswer": "C",
+    "explanation": "Pools keep idle instances ready for job clusters. Serverless jobs avoid cluster startup altogether.",
+    "objective": "1.2"
   },
   {
     "id": 105,
@@ -2721,11 +2807,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Ignore new columns"
+        "text": "Enable mergeSchema=true and validate against expectations"
       },
       {
         "letter": "B",
-        "text": "Enable mergeSchema=true and validate against expectations"
+        "text": "Ignore new columns"
       },
       {
         "letter": "C",
@@ -2736,8 +2822,9 @@ export const questions: Question[] = [
         "text": "Fail without handling"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Production pipelines should enable schema evolution with validation, logging changes for auditing and downstream impact analysis."
+    "correctAnswer": "A",
+    "explanation": "Production pipelines should enable schema evolution with validation, logging changes for auditing and downstream impact analysis.",
+    "objective": "2.3"
   },
   {
     "id": 106,
@@ -2773,11 +2860,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "No alerting needed"
+        "text": "Multi-channel alerts (email, Slack) on failure/timeout with severity levels"
       },
       {
         "letter": "B",
-        "text": "Multi-channel alerts (email, Slack) on failure/timeout with severity levels"
+        "text": "No alerting needed"
       },
       {
         "letter": "C",
@@ -2788,8 +2875,9 @@ export const questions: Question[] = [
         "text": "Alerts once per week"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Critical pipeline alerts should be immediate, multi-channel, and severity-based to enable fast incident response."
+    "correctAnswer": "A",
+    "explanation": "Critical pipeline alerts should be immediate, multi-channel, and severity-based to enable fast incident response.",
+    "objective": "6.2"
   },
   {
     "id": 108,
@@ -2815,11 +2903,12 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "C",
-    "explanation": "Databricks Repos support clone and pull, but merging pull requests requires the external Git hosting service (GitHub, GitLab, etc.)."
+    "explanation": "You commit and push from a Git folder, then create and merge the pull request with your Git provider. Git folders can also merge branches directly.",
+    "objective": "5.1"
   },
   {
     "id": 109,
-    "text": "What main benefit does Repos offer for collaborative development?",
+    "text": "What main benefit do Git folders offer for collaborative development?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2829,19 +2918,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Working with multiple development branches and version control"
+        "text": "Automatic testing"
       },
       {
         "letter": "C",
-        "text": "Automatic testing"
+        "text": "Working with multiple development branches and version control"
       },
       {
         "letter": "D",
         "text": "No benefit over shared notebooks"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Repos enables branching, conflict resolution, and versioning, supporting team-based development with rollback capabilities."
+    "correctAnswer": "C",
+    "explanation": "Git folders (formerly Databricks Repos) support branches, conflict resolution and version history.",
+    "objective": "5.1"
   },
   {
     "id": 110,
@@ -2855,23 +2945,24 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "REST API or Databricks CLI with Git-based CI/CD tools"
-      },
-      {
-        "letter": "C",
         "text": "No CI/CD available"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Direct UI changes in production"
+      },
+      {
+        "letter": "D",
+        "text": "REST API or Databricks CLI with Git-based CI/CD tools"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Databricks jobs can be deployed via REST API or CLI, integrating with GitHub Actions, GitLab CI, or other CI/CD platforms."
+    "correctAnswer": "D",
+    "explanation": "Databricks jobs can be deployed via REST API or CLI, integrating with GitHub Actions, GitLab CI, or other CI/CD platforms.",
+    "objective": "5.4"
   },
   {
     "id": 111,
-    "text": "What is the purpose of Asset Bundles (DABs) in Databricks?",
+    "text": "What is the purpose of Declarative Automation Bundles in Databricks?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2881,33 +2972,34 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Define infrastructure-as-code for jobs, pipelines, and resources in YAML"
-      },
-      {
-        "letter": "C",
         "text": "Cluster management only"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Not recommended"
+      },
+      {
+        "letter": "D",
+        "text": "Define infrastructure-as-code for jobs, pipelines, and resources in YAML"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Asset Bundles provide YAML-based IaC for defining Databricks jobs, pipelines, SQL dashboards, and models for reproducible deployments."
+    "correctAnswer": "D",
+    "explanation": "Declarative Automation Bundles (formerly Databricks Asset Bundles) define jobs, pipelines and other resources in YAML for repeatable deployment.",
+    "objective": "5.2"
   },
   {
     "id": 112,
-    "text": "How do you deploy a Databricks Workflow using Asset Bundles?",
+    "text": "How do you deploy a Lakeflow Job with Declarative Automation Bundles?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Manual UI clicks"
+        "text": "Define in YAML and deploy with `databricks bundle deploy`"
       },
       {
         "letter": "B",
-        "text": "Define in YAML and deploy with `databricks bundle deploy`"
+        "text": "Manual UI clicks"
       },
       {
         "letter": "C",
@@ -2915,15 +3007,16 @@ export const questions: Question[] = [
       },
       {
         "letter": "D",
-        "text": "Cannot use bundles for workflows"
+        "text": "Bundles cannot deploy jobs"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Asset Bundles define jobs/pipelines in YAML with the `databricks bundle deploy` command for consistent, version-controlled deployments."
+    "correctAnswer": "A",
+    "explanation": "Define the job in YAML, then run databricks bundle deploy for the chosen target.",
+    "objective": "5.4"
   },
   {
     "id": 113,
-    "text": "What is the benefit of defining environments in Asset Bundles?",
+    "text": "What is the benefit of defining targets in a Declarative Automation Bundle?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2933,19 +3026,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Support different configs (dev/staging/prod) with single YAML source"
-      },
-      {
-        "letter": "C",
         "text": "Slower deployment"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Not supported"
+      },
+      {
+        "letter": "D",
+        "text": "Support different configs (dev/staging/prod) with single YAML source"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Environments in DABs allow parameterized configs for different stages, reducing duplication and enabling safe promotion."
+    "correctAnswer": "D",
+    "explanation": "Each target sets its own workspace and variable values, so one codebase serves dev, staging and prod.",
+    "objective": "5.2"
   },
   {
     "id": 114,
@@ -2959,7 +3053,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Use Repos with branch configuration and auto-sync"
+        "text": "Deploy from Git with a bundle in a CI/CD pipeline"
       },
       {
         "letter": "C",
@@ -2971,7 +3065,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Jobs can reference Databricks Repos with specific branches, automatically picking up the latest committed code."
+    "explanation": "A CI/CD pipeline deploys the reviewed code from Git, so production matches the main branch.",
+    "objective": "5.4"
   },
   {
     "id": 115,
@@ -2997,7 +3092,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Production deployments should include unit tests, integration tests with representative data, and dry-run validations."
+    "explanation": "Production deployments should include unit tests, integration tests with representative data, and dry-run validations.",
+    "objective": "5.4"
   },
   {
     "id": 116,
@@ -3011,19 +3107,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Single source of truth with unified access controls and governance"
+        "text": "Multiple data warehouses"
       },
       {
         "letter": "C",
-        "text": "Multiple data warehouses"
+        "text": "Single source of truth with unified access controls and governance"
       },
       {
         "letter": "D",
         "text": "No solution available"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "The lakehouse provides a single governed source of truth accessed by all teams, eliminating silos and inconsistencies."
+    "correctAnswer": "C",
+    "explanation": "The lakehouse provides a single governed source of truth accessed by all teams, eliminating silos and inconsistencies.",
+    "objective": "1.1"
   },
   {
     "id": 117,
@@ -3037,19 +3134,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "ACID-compliant transactions with schema enforcement"
+        "text": "No data quality improvements"
       },
       {
         "letter": "C",
-        "text": "No data quality improvements"
+        "text": "ACID-compliant transactions with schema enforcement"
       },
       {
         "letter": "D",
         "text": "Requires external validation only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Delta Lake's ACID transactions and schema enforcement prevent data corruption and enforce data contracts compared to raw data lakes."
+    "correctAnswer": "C",
+    "explanation": "Delta Lake's ACID transactions and schema enforcement prevent data corruption and enforce data contracts compared to raw data lakes.",
+    "objective": "1.1"
   },
   {
     "id": 118,
@@ -3059,11 +3157,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Slows down innovation"
+        "text": "Ensure data quality, compliance, privacy, and secure access across the organization"
       },
       {
         "letter": "B",
-        "text": "Ensure data quality, compliance, privacy, and secure access across the organization"
+        "text": "Slows down innovation"
       },
       {
         "letter": "C",
@@ -3074,8 +3172,9 @@ export const questions: Question[] = [
         "text": "Documentation only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Data governance provides frameworks for quality, compliance, and security while enabling innovation through clear policies."
+    "correctAnswer": "A",
+    "explanation": "Data governance provides frameworks for quality, compliance, and security while enabling innovation through clear policies.",
+    "objective": "1.1"
   },
   {
     "id": 119,
@@ -3101,11 +3200,12 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Unity Catalog provides fine-grained access control with dynamic row filters and column masks applied at query time."
+    "explanation": "Unity Catalog provides fine-grained access control with dynamic row filters and column masks applied at query time.",
+    "objective": "7.3"
   },
   {
     "id": 120,
-    "text": "What is a data quality expectation in Databricks Lakehouse Flow?",
+    "text": "What is a data quality expectation in a Lakeflow pipeline?",
     "domain": "Domain 5: Data Governance & Quality",
     "level": "associate",
     "options": [
@@ -3115,7 +3215,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Enforceable rules on columns validated at ingestion, failing pipelines on violations"
+        "text": "A rule checked on each row that can warn, drop the row or fail the update"
       },
       {
         "letter": "C",
@@ -3127,7 +3227,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Lakehouse Flow expectations define quality thresholds (non-null, range, etc.) and fail pipelines if data doesn't meet standards."
+    "explanation": "The default action is warn: the invalid row is kept and counted. Drop and fail must be chosen.",
+    "objective": "3.7"
   },
   {
     "id": 121,
@@ -3141,19 +3242,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Lineage API and workspace UI showing upstream/downstream dependencies"
+        "text": "Not possible"
       },
       {
         "letter": "C",
-        "text": "Not possible"
+        "text": "Lineage API and workspace UI showing upstream/downstream dependencies"
       },
       {
         "letter": "D",
         "text": "Requires external tools only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Databricks provides built-in lineage tracking through the API and UI, visualizing data flow through pipelines."
+    "correctAnswer": "C",
+    "explanation": "Databricks provides built-in lineage tracking through the API and UI, visualizing data flow through pipelines.",
+    "objective": "1.1"
   },
   {
     "id": 122,
@@ -3179,7 +3281,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Bronze holds raw source data with minimal changes, serving as the immutable source of truth for the medallion architecture."
+    "explanation": "Bronze holds raw source data with minimal changes, serving as the immutable source of truth for the medallion architecture.",
+    "objective": "3.1"
   },
   {
     "id": 123,
@@ -3193,19 +3296,20 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Cleansing, validation, deduplication, and joining Bronze data"
+        "text": "Final business logic"
       },
       {
         "letter": "C",
-        "text": "Final business logic"
+        "text": "Cleansing, validation, deduplication, and joining Bronze data"
       },
       {
         "letter": "D",
         "text": "Reporting only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Silver layer cleans and standardizes Bronze data, removing duplicates and preparing for downstream analytics."
+    "correctAnswer": "C",
+    "explanation": "Silver layer cleans and standardizes Bronze data, removing duplicates and preparing for downstream analytics.",
+    "objective": "3.1"
   },
   {
     "id": 124,
@@ -3215,23 +3319,24 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Bronze"
+        "text": "Gold"
       },
       {
         "letter": "B",
-        "text": "Silver"
+        "text": "Bronze"
       },
       {
         "letter": "C",
-        "text": "Gold"
+        "text": "Silver"
       },
       {
         "letter": "D",
         "text": "All layers equally"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Gold contains refined, aggregated data optimized for reporting, BI, and end-user queries."
+    "correctAnswer": "A",
+    "explanation": "Gold contains refined, aggregated data optimized for reporting, BI, and end-user queries.",
+    "objective": "3.6"
   },
   {
     "id": 125,
@@ -3257,7 +3362,8 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "PII requires encryption, access controls, and column-level masking to meet compliance requirements (GDPR, HIPAA, etc.)."
+    "explanation": "PII requires encryption, access controls, and column-level masking to meet compliance requirements (GDPR, HIPAA, etc.).",
+    "objective": "7.3"
   },
   {
     "id": 126,
@@ -3267,11 +3373,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Applies encryption"
+        "text": "Filters rows based on user attributes, restricting view of sensitive data"
       },
       {
         "letter": "B",
-        "text": "Filters rows based on user attributes, restricting view of sensitive data"
+        "text": "Applies encryption"
       },
       {
         "letter": "C",
@@ -3282,8 +3388,9 @@ export const questions: Question[] = [
         "text": "Only for administrators"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Row filters dynamically hide rows based on user attributes (e.g., show only data where region = user_region)."
+    "correctAnswer": "A",
+    "explanation": "Row filters dynamically hide rows based on user attributes (e.g., show only data where region = user_region).",
+    "objective": "7.3"
   },
   {
     "id": 127,
@@ -3293,11 +3400,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Not supported"
+        "text": "Replace sensitive values (SSN, salary) with masked versions for unauthorized users"
       },
       {
         "letter": "B",
-        "text": "Replace sensitive values (SSN, salary) with masked versions for unauthorized users"
+        "text": "Not supported"
       },
       {
         "letter": "C",
@@ -3308,8 +3415,9 @@ export const questions: Question[] = [
         "text": "Prevents all access"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Column masks replace PII values (e.g., XXX-XX-1234 for SSN) for users without specific permissions."
+    "correctAnswer": "A",
+    "explanation": "Column masks replace PII values (e.g., XXX-XX-1234 for SSN) for users without specific permissions.",
+    "objective": "7.3"
   },
   {
     "id": 128,
@@ -3323,18 +3431,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Securely share Delta tables across organizations without copying data"
+        "text": "Internal sharing only"
       },
       {
         "letter": "C",
-        "text": "Internal sharing only"
+        "text": "Securely share Delta tables across organizations without copying data"
       },
       {
         "letter": "D",
         "text": "Not recommended"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Delta Sharing provides a standardized protocol for sharing select tables with external partners, maintaining data control."
   },
   {
@@ -3361,21 +3469,22 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Quality monitoring detects data anomalies, while governance defines policies for access, compliance, and data usage."
+    "explanation": "Quality monitoring detects data anomalies, while governance defines policies for access, compliance, and data usage.",
+    "objective": "3.7"
   },
   {
     "id": 130,
-    "text": "Which Lakehouse Flow feature helps identify data quality issues?",
+    "text": "Which Lakeflow pipelines feature helps identify data quality issues?",
     "domain": "Domain 5: Data Governance & Quality",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Only metadata"
+        "text": "Expectations, with results recorded in the event log and shown in the UI"
       },
       {
         "letter": "B",
-        "text": "Expectations with rule violations logged and visualized in UI"
+        "text": "Only metadata"
       },
       {
         "letter": "C",
@@ -3386,3911 +3495,12 @@ export const questions: Question[] = [
         "text": "Manual inspection only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Lakehouse Flow tracks expectation violations per table version, enabling root cause analysis and data quality trending."
-  },
-  {
-    "id": 131,
-    "text": "An upstream system passes a date variable via the Jobs API. Which code creates the date variable for use in a notebook?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "spark.sql.variable()"
-      },
-      {
-        "letter": "B",
-        "text": "os.environ[\"date\"]"
-      },
-      {
-        "letter": "C",
-        "text": "sys.argv"
-      },
-      {
-        "letter": "D",
-        "text": "databricks.notebook.run()"
-      },
-      {
-        "letter": "E",
-        "text": "dbutils.widgets.get(\"date\")"
-      }
-    ],
-    "correctAnswer": "E",
-    "explanation": "dbutils.widgets.get() retrieves job parameter values passed from the Jobs API for use in notebook code."
-  },
-  {
-    "id": 132,
-    "text": "What is the minimal set of permissions required to start and attach to a configured cluster?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "View privileges"
-      },
-      {
-        "letter": "B",
-        "text": "Read privileges"
-      },
-      {
-        "letter": "C",
-        "text": "Attach privileges"
-      },
-      {
-        "letter": "D",
-        "text": "Can Restart privileges"
-      },
-      {
-        "letter": "E",
-        "text": "Can Manage privileges"
-      }
-    ],
-    "correctAnswer": "D",
-    "explanation": "Can Restart permission allows users to start a cluster and attach to it. Can Manage is broader."
-  },
-  {
-    "id": 133,
-    "text": "For a streaming job requiring auto-recovery and minimal cost, which cluster configuration is optimal?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "All-purpose cluster, Limited retries"
-      },
-      {
-        "letter": "B",
-        "text": "Job cluster, No retries, Max 0"
-      },
-      {
-        "letter": "C",
-        "text": "Driver-only cluster"
-      },
-      {
-        "letter": "D",
-        "text": "New Job Cluster, Unlimited retries, Max 1"
-      },
-      {
-        "letter": "E",
-        "text": "Shared cluster pool"
-      }
-    ],
-    "correctAnswer": "D",
-    "explanation": "Job clusters with unlimited retries and max concurrency of 1 ensure recovery while minimizing costs through auto-shutdown."
-  },
-  {
-    "id": 134,
-    "text": "A sensor sends alerts when temperature exceeds 120°F. What condition must be true if an alert triggers for 3 consecutive minutes?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Temperature exceeded 120 once"
-      },
-      {
-        "letter": "B",
-        "text": "At least one sensor consistently exceeded threshold"
-      },
-      {
-        "letter": "C",
-        "text": "All sensors exceeded threshold"
-      },
-      {
-        "letter": "D",
-        "text": "Average temperature exceeded 120"
-      },
-      {
-        "letter": "E",
-        "text": "Average temp for at least one sensor exceeded 120 continuously"
-      }
-    ],
-    "correctAnswer": "E",
-    "explanation": "For 3 consecutive minutes of alerts, that sensor's average temp must have exceeded threshold throughout that period."
-  },
-  {
-    "id": 135,
-    "text": "A junior developer's Databricks Repos branch is missing code changes. Which approach restores the branch?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Delete and recreate branch"
-      },
-      {
-        "letter": "B",
-        "text": "Pull latest changes and select the branch"
-      },
-      {
-        "letter": "C",
-        "text": "Reset remote"
-      },
-      {
-        "letter": "D",
-        "text": "Commit locally"
-      },
-      {
-        "letter": "E",
-        "text": "Manual file restore"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Pulling from the remote Git repository updates local branches to match the remote state."
-  },
-  {
-    "id": 136,
-    "text": "How does using secrets to pass credentials for external database connections behave in logs?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Credentials displayed in logs"
-      },
-      {
-        "letter": "B",
-        "text": "Errors in logs"
-      },
-      {
-        "letter": "C",
-        "text": "Connection succeeds, password prints as REDACTED"
-      },
-      {
-        "letter": "D",
-        "text": "Connection fails"
-      },
-      {
-        "letter": "E",
-        "text": "Connection succeeds, value printed as REDACTED in logs"
-      }
-    ],
-    "correctAnswer": "E",
-    "explanation": "dbutils.secrets automatically redacts secret values in logs while allowing successful database connections."
-  },
-  {
-    "id": 137,
-    "text": "Incremental MLflow predictions are saved to Delta daily for comparison with production. How to minimize storage costs?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Append mode with saveAsTable"
-      },
-      {
-        "letter": "B",
-        "text": "Overwrite mode"
-      },
-      {
-        "letter": "C",
-        "text": "Parquet format"
-      },
-      {
-        "letter": "D",
-        "text": "CSV format"
-      },
-      {
-        "letter": "E",
-        "text": "Copy to external storage"
-      }
-    ],
     "correctAnswer": "A",
-    "explanation": "Append mode preserves history for comparison while avoiding storage duplication from overwrites."
-  },
-  {
-    "id": 138,
-    "text": "Hourly Parquet batches are loaded into a table with nightly deduplication. Which statement about duplicates is correct?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No duplicates across batches"
-      },
-      {
-        "letter": "B",
-        "text": "Unique within batch; may duplicate in target table until dedup runs"
-      },
-      {
-        "letter": "C",
-        "text": "Dedup prevents all duplicates"
-      },
-      {
-        "letter": "D",
-        "text": "Manual dedup required"
-      },
-      {
-        "letter": "E",
-        "text": "No target table duplicates"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Each hourly batch may have unique rows, but the same row could appear in multiple batches until nightly dedup runs."
-  },
-  {
-    "id": 139,
-    "text": "A notebook uses Python and SQL to analyze African sales. When registering a view of African sales, which is correct?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Pandas DataFrame only"
-      },
-      {
-        "letter": "B",
-        "text": "SQL table only"
-      },
-      {
-        "letter": "C",
-        "text": "SQL registered view only"
-      },
-      {
-        "letter": "D",
-        "text": "Python DataFrame only"
-      },
-      {
-        "letter": "E",
-        "text": "countries_af is a Python list variable, registered as table via createOrReplaceTempView"
-      }
-    ],
-    "correctAnswer": "E",
-    "explanation": "Python variables and DataFrames can be registered as temp views, accessible to SQL within the same notebook session."
-  },
-  {
-    "id": 140,
-    "text": "A Delta table is partitioned by date. To identify files containing latitude > 66.3, which approach is fastest?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Scan all files"
-      },
-      {
-        "letter": "B",
-        "text": "Filter by date only"
-      },
-      {
-        "letter": "C",
-        "text": "Table statistics"
-      },
-      {
-        "letter": "D",
-        "text": "Delta log scanned for min/max"
-      },
-      {
-        "letter": "E",
-        "text": "Parquet file inspection"
-      }
-    ],
-    "correctAnswer": "D",
-    "explanation": "Delta tracks column min/max statistics in transaction logs, enabling file skipping without scanning actual data."
-  },
-  {
-    "id": 141,
-    "text": "SQL queries on a dedicated SQL endpoint show high latency. What is the recommended fix?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Optimize queries only"
-      },
-      {
-        "letter": "B",
-        "text": "Add indexes"
-      },
-      {
-        "letter": "C",
-        "text": "Compression settings"
-      },
-      {
-        "letter": "D",
-        "text": "Increase cluster size"
-      },
-      {
-        "letter": "E",
-        "text": "Reduce data size"
-      }
-    ],
-    "correctAnswer": "D",
-    "explanation": "Latency on SQL endpoints is typically resolved by scaling up compute resources (warehouse size/tier)."
-  },
-  {
-    "id": 142,
-    "text": "External Parquet tables created before migration do not show newly appended rows. What is the solution?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Recreate tables"
-      },
-      {
-        "letter": "B",
-        "text": "Convert to Delta format"
-      },
-      {
-        "letter": "C",
-        "text": "Add partitions"
-      },
-      {
-        "letter": "D",
-        "text": "Reindex"
-      },
-      {
-        "letter": "E",
-        "text": "Increase timeout"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "External Parquet tables require full scan; Delta enables incremental updates and schema evolution without scanning all files."
-  },
-  {
-    "id": 143,
-    "text": "An alert should trigger if an ELT job hasn't run in more than 1 hour. Which condition does this require?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Run time > 1 hour"
-      },
-      {
-        "letter": "B",
-        "text": "Alert on query value > 60 (in minutes)"
-      },
-      {
-        "letter": "C",
-        "text": "Skip alerts"
-      },
-      {
-        "letter": "D",
-        "text": "Monitor error logs only"
-      },
-      {
-        "letter": "E",
-        "text": "No condition available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Query the last_run timestamp and alert if (current_time - last_run) > 60 minutes."
-  },
-  {
-    "id": 144,
-    "text": "Which workload typically uses Bronze tables as the source?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Report generation"
-      },
-      {
-        "letter": "B",
-        "text": "Enrichment jobs parsing timestamps and enhancing data"
-      },
-      {
-        "letter": "C",
-        "text": "BI dashboards"
-      },
-      {
-        "letter": "D",
-        "text": "Final aggregations"
-      },
-      {
-        "letter": "E",
-        "text": "Archive only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Enrichment jobs consume Bronze raw data to add context, validate, and prepare Silver-layer tables."
-  },
-  {
-    "id": 145,
-    "text": "How should stream-stream joins be configured for correctness?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No special configuration"
-      },
-      {
-        "letter": "B",
-        "text": "Watermarks on both streams to handle out-of-order data"
-      },
-      {
-        "letter": "C",
-        "text": "Cartesian product"
-      },
-      {
-        "letter": "D",
-        "text": "State timeout only"
-      },
-      {
-        "letter": "E",
-        "text": "Always append mode"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Watermarks ensure late-arriving data is matched correctly; without them, events may be lost or incorrectly matched."
-  },
-  {
-    "id": 146,
-    "text": "Which scenario requires repartitioning data in Spark?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Always for performance"
-      },
-      {
-        "letter": "B",
-        "text": "Data skew detected in stages causing slow tasks"
-      },
-      {
-        "letter": "C",
-        "text": "Never needed"
-      },
-      {
-        "letter": "D",
-        "text": "Compression optimization only"
-      },
-      {
-        "letter": "E",
-        "text": "Index creation"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Repartitioning addresses data skew where some partitions are much larger, causing slow stages."
-  },
-  {
-    "id": 147,
-    "text": "What does foreachBatch enable in streaming applications?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Batch-level operations"
-      },
-      {
-        "letter": "B",
-        "text": "Micro-batch-level custom processing and external system writes"
-      },
-      {
-        "letter": "C",
-        "text": "Continuous processing only"
-      },
-      {
-        "letter": "D",
-        "text": "In-memory caching"
-      },
-      {
-        "letter": "E",
-        "text": "Compression"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "foreachBatch provides access to each micro-batch as a DataFrame, enabling batch-level deduplication, joins, and external writes."
-  },
-  {
-    "id": 148,
-    "text": "How do you implement stream-static joins to enrich streaming data?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Cartesian join"
-      },
-      {
-        "letter": "B",
-        "text": "JOIN streaming df with static table on key column"
-      },
-      {
-        "letter": "C",
-        "text": "Manual loops"
-      },
-      {
-        "letter": "D",
-        "text": "Not supported"
-      },
-      {
-        "letter": "E",
-        "text": "Append only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Stream-static joins match each streaming record against the static table, broadcasting the latter for efficiency."
-  },
-  {
-    "id": 149,
-    "text": "Which output mode drops older state in streaming applications?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Append mode"
-      },
-      {
-        "letter": "B",
-        "text": "Complete mode"
-      },
-      {
-        "letter": "C",
-        "text": "Update mode"
-      },
-      {
-        "letter": "D",
-        "text": "Append only keeps all"
-      },
-      {
-        "letter": "E",
-        "text": "None support state management"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Complete mode recomputes and writes the entire result set. For stateful operations, state timeout clears old entries."
-  },
-  {
-    "id": 150,
-    "text": "What is the purpose of checkpoint locations in Spark Structured Streaming?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Backup only"
-      },
-      {
-        "letter": "B",
-        "text": "Track state and offsets for recovery without reprocessing"
-      },
-      {
-        "letter": "C",
-        "text": "Archive data"
-      },
-      {
-        "letter": "D",
-        "text": "Not needed"
-      },
-      {
-        "letter": "E",
-        "text": "Logging only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Checkpoints store offsets and state, enabling exactly-once semantics and recovery from failures."
-  },
-  {
-    "id": 151,
-    "text": "How should you configure streaming triggers for low-latency requirements?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No triggers"
-      },
-      {
-        "letter": "B",
-        "text": "trigger(once=True)"
-      },
-      {
-        "letter": "C",
-        "text": "trigger(processingTime=\"1 second\")"
-      },
-      {
-        "letter": "D",
-        "text": "trigger(availableNow=True)"
-      },
-      {
-        "letter": "E",
-        "text": "Default triggers only"
-      }
-    ],
-    "correctAnswer": "C",
-    "explanation": "Low-latency requires aggressive triggers like processingTime=\"1 second\" to micro-batch frequently."
-  },
-  {
-    "id": 152,
-    "text": "Which Spark API should be used for complex row-by-row transformations?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "SQL only"
-      },
-      {
-        "letter": "B",
-        "text": "RDD API for maximum control"
-      },
-      {
-        "letter": "C",
-        "text": "DataFrame API preferred; RDD if needed"
-      },
-      {
-        "letter": "D",
-        "text": "No API available"
-      },
-      {
-        "letter": "E",
-        "text": "Pandas UDFs only"
-      }
-    ],
-    "correctAnswer": "C",
-    "explanation": "DataFrame API is preferred for performance (Catalyst optimization). RDD is used when fine-grained control is necessary."
-  },
-  {
-    "id": 153,
-    "text": "How does the Spark Catalyst optimizer improve query performance?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Adds indexes"
-      },
-      {
-        "letter": "B",
-        "text": "Rewrites queries to push filters early, combine operations"
-      },
-      {
-        "letter": "C",
-        "text": "Manual tuning only"
-      },
-      {
-        "letter": "D",
-        "text": "No optimization"
-      },
-      {
-        "letter": "E",
-        "text": "Partitioning only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Catalyst analyzes and rewrites queries to push predicates down, combine operations, and choose optimal execution plans."
-  },
-  {
-    "id": 154,
-    "text": "When should you use BroadcastHashJoin in Spark?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Always"
-      },
-      {
-        "letter": "B",
-        "text": "When one table is small enough to fit in executor memory"
-      },
-      {
-        "letter": "C",
-        "text": "Never"
-      },
-      {
-        "letter": "D",
-        "text": "Large tables only"
-      },
-      {
-        "letter": "E",
-        "text": "No broadcast"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Broadcasting small tables to executors reduces shuffle overhead, ideal when one side fits in memory."
-  },
-  {
-    "id": 155,
-    "text": "How does Data Skew impact Spark performance?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No impact"
-      },
-      {
-        "letter": "B",
-        "text": "Some tasks get disproportionate data causing slow stages"
-      },
-      {
-        "letter": "C",
-        "text": "Improves speed"
-      },
-      {
-        "letter": "D",
-        "text": "Only affects storage"
-      },
-      {
-        "letter": "E",
-        "text": "No correlation"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Skewed partitions cause stragglers where some executors process much more data, bottlenecking the entire stage."
-  },
-  {
-    "id": 156,
-    "text": "Which technique alleviates data skew in JOIN operations?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Salting keys to distribute skewed values across partitions"
-      },
-      {
-        "letter": "B",
-        "text": "Ignore skew"
-      },
-      {
-        "letter": "C",
-        "text": "Reduce join size only"
-      },
-      {
-        "letter": "D",
-        "text": "No solution"
-      },
-      {
-        "letter": "E",
-        "text": "Manual rebalancing"
-      }
-    ],
-    "correctAnswer": "A",
-    "explanation": "Salting adds random prefixes to skewed keys, spreading them across partitions to balance load."
-  },
-  {
-    "id": 157,
-    "text": "How do you identify GC (Garbage Collection) bottlenecks in Spark jobs?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Monitor driver heap only"
-      },
-      {
-        "letter": "B",
-        "text": "Check Spark UI executor timeline showing long GC pauses"
-      },
-      {
-        "letter": "C",
-        "text": "No GC impact"
-      },
-      {
-        "letter": "D",
-        "text": "Manual inspection"
-      },
-      {
-        "letter": "E",
-        "text": "No Spark UI available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Spark UI displays GC time per executor; excessive GC indicates memory pressure and inefficient caching."
-  },
-  {
-    "id": 158,
-    "text": "Which scenario is best optimized by increasing executor memory?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Slow network"
-      },
-      {
-        "letter": "B",
-        "text": "OOM errors and excessive GC indicating insufficient memory"
-      },
-      {
-        "letter": "C",
-        "text": "Faster disks needed"
-      },
-      {
-        "letter": "D",
-        "text": "No improvement"
-      },
-      {
-        "letter": "E",
-        "text": "CPU limited"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "OOM and high GC indicate insufficient executor memory; increasing it reduces GC and enables larger shuffles."
-  },
-  {
-    "id": 159,
-    "text": "How does bucketing improve performance in Spark SQL?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Reduces storage"
-      },
-      {
-        "letter": "B",
-        "text": "Pre-sorts data by bucket key, avoiding shuffle on subsequent same-key operations"
-      },
-      {
-        "letter": "C",
-        "text": "Network optimization"
-      },
-      {
-        "letter": "D",
-        "text": "No benefit"
-      },
-      {
-        "letter": "E",
-        "text": "Partitioning only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Bucketed tables have data pre-distributed by key, eliminating shuffle for joins and aggregations on that key."
-  },
-  {
-    "id": 160,
-    "text": "Which aggregate function allows custom logic in Spark?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "SUM, COUNT only"
-      },
-      {
-        "letter": "B",
-        "text": "User Defined Aggregate Functions (UDAF)"
-      },
-      {
-        "letter": "C",
-        "text": "No custom aggregates"
-      },
-      {
-        "letter": "D",
-        "text": "Hardcoded functions only"
-      },
-      {
-        "letter": "E",
-        "text": "External tools only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "UDAFs (Typed Aggregate Functions) enable custom aggregation logic with custom buffer and merge operations."
-  },
-  {
-    "id": 242,
-    "text": "How do you handle late-arriving data in streaming pipelines?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Discard it"
-      },
-      {
-        "letter": "B",
-        "text": "Use watermarks and allowed lateness to match data with correct time windows"
-      },
-      {
-        "letter": "C",
-        "text": "Manual processing"
-      },
-      {
-        "letter": "D",
-        "text": "Not possible"
-      },
-      {
-        "letter": "E",
-        "text": "No watermarks"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Watermarks and allowed lateness windows enable correct aggregation of out-of-order events."
-  },
-  {
-    "id": 243,
-    "text": "Which Spark operation provides best parallelism for large-scale aggregations?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Collect all data"
-      },
-      {
-        "letter": "B",
-        "text": "RDD groupByKey"
-      },
-      {
-        "letter": "C",
-        "text": "DataFrame groupBy with distributed shuffle"
-      },
-      {
-        "letter": "D",
-        "text": "No parallelism available"
-      },
-      {
-        "letter": "E",
-        "text": "Serial processing"
-      }
-    ],
-    "correctAnswer": "C",
-    "explanation": "DataFrame groupBy distributes aggregations across executors; RDD groupByKey can cause skew."
-  },
-  {
-    "id": 252,
-    "text": "How does broadcast join improve performance in Spark?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No improvement"
-      },
-      {
-        "letter": "B",
-        "text": "Small table replicated to all executors avoiding network shuffle"
-      },
-      {
-        "letter": "C",
-        "text": "Slower queries"
-      },
-      {
-        "letter": "D",
-        "text": "Not supported"
-      },
-      {
-        "letter": "E",
-        "text": "Manual optimization"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Broadcast join replicates small tables to executors, eliminating shuffle overhead."
-  },
-  {
-    "id": 253,
-    "text": "When should you use coalesce() instead of repartition()?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Never"
-      },
-      {
-        "letter": "B",
-        "text": "Reducing partitions without shuffle (within same node)"
-      },
-      {
-        "letter": "C",
-        "text": "Increasing partitions"
-      },
-      {
-        "letter": "D",
-        "text": "No difference"
-      },
-      {
-        "letter": "E",
-        "text": "Always use repartition"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Coalesce reduces partitions without shuffle; repartition (with shuffle) for increasing or general rebalancing."
-  },
-  {
-    "id": 260,
-    "text": "How should you handle OutOfMemory (OOM) errors in Spark?",
-    "domain": "Domain 1: Data Processing",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Ignore them"
-      },
-      {
-        "letter": "B",
-        "text": "Increase executor memory, reduce shuffle size, optimize caching"
-      },
-      {
-        "letter": "C",
-        "text": "Reduce data"
-      },
-      {
-        "letter": "D",
-        "text": "No solution"
-      },
-      {
-        "letter": "E",
-        "text": "Manual fixing"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "OOM is addressed by increasing executor resources, reducing in-memory operations, and optimizing data flow."
-  },
-  {
-    "id": 161,
-    "text": "Which tasks can be automated using Databricks CLI?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "UI design only"
-      },
-      {
-        "letter": "B",
-        "text": "Submitting and monitoring jobs, managing resources"
-      },
-      {
-        "letter": "C",
-        "text": "Notebooks only"
-      },
-      {
-        "letter": "D",
-        "text": "No automation available"
-      },
-      {
-        "letter": "E",
-        "text": "Manual tasks only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "The Databricks CLI enables job submission, monitoring, workspace resource management, and secrets handling."
-  },
-  {
-    "id": 162,
-    "text": "How does Change Data Feed (CDF) enable tracking downstream changes?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Manual tracking"
-      },
-      {
-        "letter": "B",
-        "text": "Logs INSERT, UPDATE, DELETE operations for incremental sync"
-      },
-      {
-        "letter": "C",
-        "text": "Not supported"
-      },
-      {
-        "letter": "D",
-        "text": "Full reload only"
-      },
-      {
-        "letter": "E",
-        "text": "No tracking"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "CDF captures change type, timestamp, and values, allowing incremental synchronization of downstream systems."
-  },
-  {
-    "id": 163,
-    "text": "What is the mandatory condition for joining two streaming dataframes?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Same schema only"
-      },
-      {
-        "letter": "B",
-        "text": "Watermarks on both streams"
-      },
-      {
-        "letter": "C",
-        "text": "Same source"
-      },
-      {
-        "letter": "D",
-        "text": "No condition"
-      },
-      {
-        "letter": "E",
-        "text": "Append mode only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Watermarks are mandatory for stream-stream joins to match events within time windows and handle out-of-order data."
-  },
-  {
-    "id": 164,
-    "text": "How do you validate a streaming job's health in Databricks?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Manual inspection"
-      },
-      {
-        "letter": "B",
-        "text": "StreamingQueryListener API to monitor query state and exceptions"
-      },
-      {
-        "letter": "C",
-        "text": "No monitoring"
-      },
-      {
-        "letter": "D",
-        "text": "Logs only"
-      },
-      {
-        "letter": "E",
-        "text": "No API available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "StreamingQueryListener programmatically monitors status, exception, and progress for production health checks."
-  },
-  {
-    "id": 165,
-    "text": "What is the purpose of ZORDER with OPTIMIZE in Delta Lake?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Compression"
-      },
-      {
-        "letter": "B",
-        "text": "Reorder files by column values for improved data skipping"
-      },
-      {
-        "letter": "C",
-        "text": "No benefit"
-      },
-      {
-        "letter": "D",
-        "text": "Index creation"
-      },
-      {
-        "letter": "E",
-        "text": "Sorting only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "ZORDER organizes data along a Z-order curve, grouping rows with similar column values for faster range filtering."
-  },
-  {
-    "id": 166,
-    "text": "How does the Databricks SQL Warehouse differ from all-purpose clusters?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No difference"
-      },
-      {
-        "letter": "B",
-        "text": "SQL Warehouse has serverless compute, query execution focus, photon acceleration"
-      },
-      {
-        "letter": "C",
-        "text": "Same price"
-      },
-      {
-        "letter": "D",
-        "text": "Clusters are better"
-      },
-      {
-        "letter": "E",
-        "text": "No query support"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "SQL Warehouses provide serverless compute with automatic scaling, Photon acceleration, and SQL-optimized execution."
-  },
-  {
-    "id": 167,
-    "text": "When should you use Databricks REST API instead of the CLI?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Never"
-      },
-      {
-        "letter": "B",
-        "text": "Programmatic automation, CI/CD pipelines, custom integrations"
-      },
-      {
-        "letter": "C",
-        "text": "CLI always better"
-      },
-      {
-        "letter": "D",
-        "text": "No difference"
-      },
-      {
-        "letter": "E",
-        "text": "Manual only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "REST API integrates into applications and CI/CD pipelines, while CLI is for command-line scripting."
-  },
-  {
-    "id": 168,
-    "text": "How do you query historical Delta table versions?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Cannot query history"
-      },
-      {
-        "letter": "B",
-        "text": "SELECT * FROM table VERSION AS OF version_num or TIMESTAMP AS OF timestamp"
-      },
-      {
-        "letter": "C",
-        "text": "New table required"
-      },
-      {
-        "letter": "D",
-        "text": "Manual restore"
-      },
-      {
-        "letter": "E",
-        "text": "No API available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "AS OF VERSION or AS OF TIMESTAMP syntax retrieves data from specific points in history."
-  },
-  {
-    "id": 169,
-    "text": "What is the Photon engine in Databricks?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Cluster management"
-      },
-      {
-        "letter": "B",
-        "text": "C++ vectorized query engine accelerating SQL on CPU"
-      },
-      {
-        "letter": "C",
-        "text": "Storage format"
-      },
-      {
-        "letter": "D",
-        "text": "Network layer"
-      },
-      {
-        "letter": "E",
-        "text": "Not available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Photon is a native C++ execution engine for SQL queries, providing 2-3x speedup over standard Spark SQL."
-  },
-  {
-    "id": 170,
-    "text": "How do you enable Lakehouse Federation in Databricks?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not available"
-      },
-      {
-        "letter": "B",
-        "text": "Configure Unity Catalog to query external data warehouses directly"
-      },
-      {
-        "letter": "C",
-        "text": "Copy data only"
-      },
-      {
-        "letter": "D",
-        "text": "Manual access"
-      },
-      {
-        "letter": "E",
-        "text": "No federation support"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Lakehouse Federation allows Unity Catalog to reference and query external databases without copying data."
-  },
-  {
-    "id": 171,
-    "text": "What does the Databricks Lineage API provide?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Storage information only"
-      },
-      {
-        "letter": "B",
-        "text": "Upstream and downstream data dependencies with impact analysis"
-      },
-      {
-        "letter": "C",
-        "text": "No lineage"
-      },
-      {
-        "letter": "D",
-        "text": "Manual tracking"
-      },
-      {
-        "letter": "E",
-        "text": "Cluster info only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Lineage API shows how data flows through pipelines, enabling impact analysis and root cause investigation."
-  },
-  {
-    "id": 172,
-    "text": "How do you schedule recurring jobs in Databricks?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Manual execution only"
-      },
-      {
-        "letter": "B",
-        "text": "Cron schedules or timezone-aware timing"
-      },
-      {
-        "letter": "C",
-        "text": "Not supported"
-      },
-      {
-        "letter": "D",
-        "text": "External schedulers only"
-      },
-      {
-        "letter": "E",
-        "text": "One-time only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Jobs support cron expressions and timezone-aware schedules for recurring automated execution."
-  },
-  {
-    "id": 173,
-    "text": "Which Databricks service provides serverless SQL endpoint execution?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "All-purpose clusters"
-      },
-      {
-        "letter": "B",
-        "text": "SQL Warehouses with elastic scaling"
-      },
-      {
-        "letter": "C",
-        "text": "Driver only"
-      },
-      {
-        "letter": "D",
-        "text": "Spot instances"
-      },
-      {
-        "letter": "E",
-        "text": "No serverless option"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks SQL Warehouses are fully serverless, scaling elastically based on query load."
-  },
-  {
-    "id": 174,
-    "text": "How do you connect BI tools like Tableau to Databricks?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Direct file access"
-      },
-      {
-        "letter": "B",
-        "text": "JDBC/ODBC connectors via SQL Warehouse"
-      },
-      {
-        "letter": "C",
-        "text": "Not supported"
-      },
-      {
-        "letter": "D",
-        "text": "Export data only"
-      },
-      {
-        "letter": "E",
-        "text": "Manual queries"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "BI tools connect via JDBC/ODBC drivers provided by SQL Warehouses, enabling live dashboards."
-  },
-  {
-    "id": 175,
-    "text": "What is the advantage of using Databricks SQL endpoints for BI?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No advantage"
-      },
-      {
-        "letter": "B",
-        "text": "Optimized for SQL queries, Photon acceleration, automatic scaling"
-      },
-      {
-        "letter": "C",
-        "text": "Slower queries"
-      },
-      {
-        "letter": "D",
-        "text": "Manual scaling"
-      },
-      {
-        "letter": "E",
-        "text": "CPU limited"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "SQL endpoints provide SQL-optimized compute, Photon acceleration, and automatic scaling for BI workloads."
-  },
-  {
-    "id": 176,
-    "text": "How can you export Databricks job logs for auditing?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not possible"
-      },
-      {
-        "letter": "B",
-        "text": "Export via UI or use Logs API for programmatic access"
-      },
-      {
-        "letter": "C",
-        "text": "Manual copy only"
-      },
-      {
-        "letter": "D",
-        "text": "Logs stored only in workspace"
-      },
-      {
-        "letter": "E",
-        "text": "No audit trail"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks provides job run logs via UI download and Logs API for integration with audit systems."
-  },
-  {
-    "id": 177,
-    "text": "Which Databricks feature enables cross-workspace collaboration?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not supported"
-      },
-      {
-        "letter": "B",
-        "text": "Databricks Shared Queries and Delta Sharing"
-      },
-      {
-        "letter": "C",
-        "text": "File transfer only"
-      },
-      {
-        "letter": "D",
-        "text": "Manual coordination"
-      },
-      {
-        "letter": "E",
-        "text": "No collaboration"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Shared Queries and Delta Sharing enable secure cross-workspace data and query sharing."
-  },
-  {
-    "id": 178,
-    "text": "How does Databricks support machine learning model serving?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not supported"
-      },
-      {
-        "letter": "B",
-        "text": "Model Registry for versioning, serving endpoints for inference"
-      },
-      {
-        "letter": "C",
-        "text": "Manual deployment"
-      },
-      {
-        "letter": "D",
-        "text": "Batch only"
-      },
-      {
-        "letter": "E",
-        "text": "No serving capability"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Model Registry tracks versions; serving endpoints deploy models with automatic scaling and A/B testing."
-  },
-  {
-    "id": 179,
-    "text": "What is the Databricks Marketplace?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Code storage"
-      },
-      {
-        "letter": "B",
-        "text": "Platform for sharing and discovering datasets, models, and applications"
-      },
-      {
-        "letter": "C",
-        "text": "User management"
-      },
-      {
-        "letter": "D",
-        "text": "No marketplace"
-      },
-      {
-        "letter": "E",
-        "text": "File sharing only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Marketplace enables partners and vendors to publish datasets, models, and applications for consumption."
-  },
-  {
-    "id": 180,
-    "text": "How do you debug Spark jobs using the Databricks Spark UI?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not available"
-      },
-      {
-        "letter": "B",
-        "text": "Monitor tasks, stages, shuffle metrics, GC time"
-      },
-      {
-        "letter": "C",
-        "text": "Logs only"
-      },
-      {
-        "letter": "D",
-        "text": "Manual inspection"
-      },
-      {
-        "letter": "E",
-        "text": "No debugging"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Spark UI displays task execution, stage timing, shuffle statistics, and executor metrics for performance debugging."
-  },
-  {
-    "id": 244,
-    "text": "How do you integrate external systems with Databricks using webhooks?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not possible"
-      },
-      {
-        "letter": "B",
-        "text": "Configure webhook endpoints to trigger jobs or receive notifications"
-      },
-      {
-        "letter": "C",
-        "text": "Manual integration"
-      },
-      {
-        "letter": "D",
-        "text": "No webhook support"
-      },
-      {
-        "letter": "E",
-        "text": "File-based only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Jobs can be triggered via webhooks, enabling integration with external event systems."
-  },
-  {
-    "id": 245,
-    "text": "What is the benefit of using a metastore in Databricks?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Storage format"
-      },
-      {
-        "letter": "B",
-        "text": "Centralized metadata management with multi-workspace access"
-      },
-      {
-        "letter": "C",
-        "text": "Data storage"
-      },
-      {
-        "letter": "D",
-        "text": "No metastore"
-      },
-      {
-        "letter": "E",
-        "text": "Cluster config only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks metastore (part of Unity Catalog) provides centralized metadata governance across workspaces."
-  },
-  {
-    "id": 254,
-    "text": "How do you use Databricks Notebooks in production pipelines?",
-    "domain": "Domain 2: Databricks Tooling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not recommended"
-      },
-      {
-        "letter": "B",
-        "text": "Execute via Jobs API with parameters, parameterized cells"
-      },
-      {
-        "letter": "C",
-        "text": "Manual execution"
-      },
-      {
-        "letter": "D",
-        "text": "No production use"
-      },
-      {
-        "letter": "E",
-        "text": "UI clicks only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Notebooks are executed via Jobs with parameters for production automation."
-  },
-  {
-    "id": 181,
-    "text": "Which workload uses Bronze tables as the source for processing?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Reporting only"
-      },
-      {
-        "letter": "B",
-        "text": "Enrichment: parsing, standardizing, joining Bronze data to create Silver"
-      },
-      {
-        "letter": "C",
-        "text": "Final aggregates"
-      },
-      {
-        "letter": "D",
-        "text": "Archives"
-      },
-      {
-        "letter": "E",
-        "text": "No workload"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Enrichment jobs consume raw Bronze data, validate, standardize, and join to create clean Silver tables."
-  },
-  {
-    "id": 182,
-    "text": "How do you horizontally combine data from multiple sources?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "UNION"
-      },
-      {
-        "letter": "B",
-        "text": "INNER JOIN on shared keys"
-      },
-      {
-        "letter": "C",
-        "text": "APPEND"
-      },
-      {
-        "letter": "D",
-        "text": "No combination"
-      },
-      {
-        "letter": "E",
-        "text": "Manual merge"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "JOIN combines columns from multiple tables horizontally by matching rows based on keys."
-  },
-  {
-    "id": 183,
-    "text": "What is the primary purpose of the Silver layer in Medallion Architecture?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Raw storage"
-      },
-      {
-        "letter": "B",
-        "text": "Cleanse, enrich, and join Bronze data for downstream consumption"
-      },
-      {
-        "letter": "C",
-        "text": "Final reporting"
-      },
-      {
-        "letter": "D",
-        "text": "Archival"
-      },
-      {
-        "letter": "E",
-        "text": "No purpose"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Silver tables store cleaned, standardized, deduplicated data ready for analytics and business processes."
-  },
-  {
-    "id": 184,
-    "text": "When should you implement slowly changing dimensions (SCD) Type 2?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Never"
-      },
-      {
-        "letter": "B",
-        "text": "To maintain complete historical record with effective/expiration dates"
-      },
-      {
-        "letter": "C",
-        "text": "Always"
-      },
-      {
-        "letter": "D",
-        "text": "Storage optimization"
-      },
-      {
-        "letter": "E",
-        "text": "No history needed"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "SCD Type 2 preserves all historical changes as new rows with temporal markers for full audit trails."
-  },
-  {
-    "id": 185,
-    "text": "Which fact table design is appropriate for additive measures only?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No design available"
-      },
-      {
-        "letter": "B",
-        "text": "Star schema with shared dimensions"
-      },
-      {
-        "letter": "C",
-        "text": "Snowflake schema"
-      },
-      {
-        "letter": "D",
-        "text": "Denormalized table"
-      },
-      {
-        "letter": "E",
-        "text": "No measures"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Star schema works best for additive facts and shared dimensions, simplifying queries and aggregations."
-  },
-  {
-    "id": 186,
-    "text": "How do semi-additive measures (like account balance) require different handling?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Additive like normal"
-      },
-      {
-        "letter": "B",
-        "text": "Cannot aggregate across time without dimensions"
-      },
-      {
-        "letter": "C",
-        "text": "Divide measures"
-      },
-      {
-        "letter": "D",
-        "text": "No special handling"
-      },
-      {
-        "letter": "E",
-        "text": "Multiply only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Semi-additive measures require dimensional context (e.g., latest balance, not sum of balances over time)."
-  },
-  {
-    "id": 187,
-    "text": "When is a snowflake schema preferred over star schema?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Always"
-      },
-      {
-        "letter": "B",
-        "text": "Complex hierarchies with heavily normalized dimensions"
-      },
-      {
-        "letter": "C",
-        "text": "Simple schemas"
-      },
-      {
-        "letter": "D",
-        "text": "Never"
-      },
-      {
-        "letter": "E",
-        "text": "No preference"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Snowflake schema normalizes dimensions into multiple tables, reducing redundancy in complex hierarchies."
-  },
-  {
-    "id": 188,
-    "text": "How should temporal data be modeled in Delta Lake?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Single timestamp"
-      },
-      {
-        "letter": "B",
-        "text": "Effective_date and expiration_date for time-versioning"
-      },
-      {
-        "letter": "C",
-        "text": "No temporal support"
-      },
-      {
-        "letter": "D",
-        "text": "Manual versioning"
-      },
-      {
-        "letter": "E",
-        "text": "External timestamps"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Temporal modeling uses start/end date columns to track dimension validity periods."
-  },
-  {
-    "id": 189,
-    "text": "What is the benefit of denormalization in data warehouses?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Reduces storage"
-      },
-      {
-        "letter": "B",
-        "text": "Improves query performance by reducing joins"
-      },
-      {
-        "letter": "C",
-        "text": "Slower queries"
-      },
-      {
-        "letter": "D",
-        "text": "Complex updates"
-      },
-      {
-        "letter": "E",
-        "text": "No benefit"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Denormalization combines tables to reduce join complexity and improve BI query speed."
-  },
-  {
-    "id": 190,
-    "text": "How should you handle data relationships in Lakehouse schemas?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No relationships"
-      },
-      {
-        "letter": "B",
-        "text": "Define foreign keys and enforce referential integrity where possible"
-      },
-      {
-        "letter": "C",
-        "text": "Ignore relationships"
-      },
-      {
-        "letter": "D",
-        "text": "Manual enforcement"
-      },
-      {
-        "letter": "E",
-        "text": "Not supported"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Delta Lake supports constraints to enforce relationships and data quality at the table level."
-  },
-  {
-    "id": 191,
-    "text": "What is a bridge table in dimensional modeling?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Temporary storage"
-      },
-      {
-        "letter": "B",
-        "text": "Handles many-to-many relationships between facts and dimensions"
-      },
-      {
-        "letter": "C",
-        "text": "Fact table"
-      },
-      {
-        "letter": "D",
-        "text": "No purpose"
-      },
-      {
-        "letter": "E",
-        "text": "Joins only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Bridge tables enable many-to-many relationships by storing multiple dimension key combinations."
-  },
-  {
-    "id": 192,
-    "text": "When should you implement conformed dimensions?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Never"
-      },
-      {
-        "letter": "B",
-        "text": "To ensure consistency across multiple fact tables and business areas"
-      },
-      {
-        "letter": "C",
-        "text": "Always"
-      },
-      {
-        "letter": "D",
-        "text": "Storage optimization"
-      },
-      {
-        "letter": "E",
-        "text": "No consistency needed"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Conformed dimensions share the same definition across multiple facts, enabling consistent aggregations."
-  },
-  {
-    "id": 193,
-    "text": "How does the junk dimension pattern help data modeling?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Stores actual junk"
-      },
-      {
-        "letter": "B",
-        "text": "Combines low-cardinality flags into single dimension to reduce fact table bloat"
-      },
-      {
-        "letter": "C",
-        "text": "No benefit"
-      },
-      {
-        "letter": "D",
-        "text": "Increases storage"
-      },
-      {
-        "letter": "E",
-        "text": "Complicates queries"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Junk dimensions combine multiple low-cardinality boolean or categorical attributes into a single dimension table."
-  },
-  {
-    "id": 194,
-    "text": "When is a role-playing dimension used in data models?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Always"
-      },
-      {
-        "letter": "B",
-        "text": "When a single dimension serves multiple roles (e.g., order_date, ship_date)"
-      },
-      {
-        "letter": "C",
-        "text": "Never"
-      },
-      {
-        "letter": "D",
-        "text": "Storage purposes"
-      },
-      {
-        "letter": "E",
-        "text": "No roles"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Role-playing dimensions are referenced multiple times in a fact table with different semantic meanings."
-  },
-  {
-    "id": 195,
-    "text": "What is a heterogeneous dimension?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Single type"
-      },
-      {
-        "letter": "B",
-        "text": "Contains attributes from different logical entities"
-      },
-      {
-        "letter": "C",
-        "text": "Homogeneous"
-      },
-      {
-        "letter": "D",
-        "text": "No types"
-      },
-      {
-        "letter": "E",
-        "text": "Same attributes"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Heterogeneous dimensions combine attributes from different entities in a single table for convenience."
-  },
-  {
-    "id": 196,
-    "text": "How do you handle date dimensions for drill-down analysis?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Single date column"
-      },
-      {
-        "letter": "B",
-        "text": "Dimension table with year, month, week, day, holiday flags"
-      },
-      {
-        "letter": "C",
-        "text": "No analysis"
-      },
-      {
-        "letter": "D",
-        "text": "Manual breakdown"
-      },
-      {
-        "letter": "E",
-        "text": "No date support"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Date dimensions provide pre-calculated hierarchies for period comparisons and holiday handling."
-  },
-  {
-    "id": 197,
-    "text": "When should you use a factless fact table?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Never"
-      },
-      {
-        "letter": "B",
-        "text": "To track events or relationships with no numeric measures (e.g., student enrollments)"
-      },
-      {
-        "letter": "C",
-        "text": "Always"
-      },
-      {
-        "letter": "D",
-        "text": "Storage only"
-      },
-      {
-        "letter": "E",
-        "text": "No measures allowed"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Factless facts track events, coverage, or relationships where measures aren't relevant."
-  },
-  {
-    "id": 198,
-    "text": "What is the purpose of a transaction fact table?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Dimension storage"
-      },
-      {
-        "letter": "B",
-        "text": "Stores detailed business transactions at lowest granularity"
-      },
-      {
-        "letter": "C",
-        "text": "Aggregated data"
-      },
-      {
-        "letter": "D",
-        "text": "No transactions"
-      },
-      {
-        "letter": "E",
-        "text": "Summary only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Transaction fact tables capture individual business events (sales, clicks, etc.) at the most granular level."
-  },
-  {
-    "id": 199,
-    "text": "When should you implement periodic snapshots instead of transaction details?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Never"
-      },
-      {
-        "letter": "B",
-        "text": "For performance when detailed history is less important than current state"
-      },
-      {
-        "letter": "C",
-        "text": "Always"
-      },
-      {
-        "letter": "D",
-        "text": "Storage reduction only"
-      },
-      {
-        "letter": "E",
-        "text": "No snapshots"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Periodic snapshots (daily balances) reduce query complexity when detailed transactions aren't needed."
-  },
-  {
-    "id": 200,
-    "text": "How do you handle null dimensions in fact tables?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Store nulls"
-      },
-      {
-        "letter": "B",
-        "text": "Create Unknown/Not Applicable dimension rows"
-      },
-      {
-        "letter": "C",
-        "text": "No handling"
-      },
-      {
-        "letter": "D",
-        "text": "Skip rows"
-      },
-      {
-        "letter": "E",
-        "text": "External references"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Using placeholder dimension rows (e.g., \"Unknown\" with key -1) avoids nulls and maintains referential integrity."
-  },
-  {
-    "id": 246,
-    "text": "When should you implement a data vault approach?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Always"
-      },
-      {
-        "letter": "B",
-        "text": "Complex data lineage with multiple sources requiring full audit trail"
-      },
-      {
-        "letter": "C",
-        "text": "Never"
-      },
-      {
-        "letter": "D",
-        "text": "Not recommended"
-      },
-      {
-        "letter": "E",
-        "text": "Simple schemas only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Data Vault excels at capturing source-agnostic data with full historical lineage."
-  },
-  {
-    "id": 247,
-    "text": "How do you model many-to-many relationships efficiently?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Duplicate data"
-      },
-      {
-        "letter": "B",
-        "text": "Bridge table with surrogate keys"
-      },
-      {
-        "letter": "C",
-        "text": "Denormalize completely"
-      },
-      {
-        "letter": "D",
-        "text": "Cannot model"
-      },
-      {
-        "letter": "E",
-        "text": "Manual tracking"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Bridge tables using surrogate keys enable efficient many-to-many relationships without data duplication."
-  },
-  {
-    "id": 255,
-    "text": "What is the Slowly Changing Dimension (SCD) Type 3 pattern?",
-    "domain": "Domain 3: Data Modeling",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No Type 3"
-      },
-      {
-        "letter": "B",
-        "text": "Preserves current and previous values with flag columns"
-      },
-      {
-        "letter": "C",
-        "text": "Only current values"
-      },
-      {
-        "letter": "D",
-        "text": "No previous values"
-      },
-      {
-        "letter": "E",
-        "text": "No variations"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "SCD Type 3 stores previous and current values in separate columns for limited history."
-  },
-  {
-    "id": 201,
-    "text": "What is the primary purpose of Unity Catalog in security and governance?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Cluster management"
-      },
-      {
-        "letter": "B",
-        "text": "Row and column-level access control with fine-grained permissions"
-      },
-      {
-        "letter": "C",
-        "text": "Performance only"
-      },
-      {
-        "letter": "D",
-        "text": "No security"
-      },
-      {
-        "letter": "E",
-        "text": "Storage only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Unity Catalog provides centralized governance with row/column masks, row filters, and role-based access controls."
-  },
-  {
-    "id": 202,
-    "text": "How does Delta Sharing enable secure external data sharing?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Copies all data"
-      },
-      {
-        "letter": "B",
-        "text": "Standardized protocol for sharing selected tables without copying"
-      },
-      {
-        "letter": "C",
-        "text": "No sharing"
-      },
-      {
-        "letter": "D",
-        "text": "Manual transfers"
-      },
-      {
-        "letter": "E",
-        "text": "Full access grants"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Delta Sharing uses a REST protocol to grant time-limited, table-level access without moving data."
-  },
-  {
-    "id": 203,
-    "text": "What is a column-level masking policy in Unity Catalog?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No masking"
-      },
-      {
-        "letter": "B",
-        "text": "Replaces sensitive values with masked versions based on user permissions"
-      },
-      {
-        "letter": "C",
-        "text": "Encrypts columns"
-      },
-      {
-        "letter": "D",
-        "text": "No masking support"
-      },
-      {
-        "letter": "E",
-        "text": "Hides columns completely"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Column masks (e.g., \"XXX-XX-1234\" for SSN) dynamically replace values for users without unmasking privilege."
-  },
-  {
-    "id": 204,
-    "text": "How should PII be handled in compliance with GDPR?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Store plaintext"
-      },
-      {
-        "letter": "B",
-        "text": "Encrypt, minimize retention, enable deletion/masking, use DPA"
-      },
-      {
-        "letter": "C",
-        "text": "No protection"
-      },
-      {
-        "letter": "D",
-        "text": "Manual controls"
-      },
-      {
-        "letter": "E",
-        "text": "External systems only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "GDPR compliance requires encryption, minimal retention, right to deletion (via Unified Stats API), and masking."
-  },
-  {
-    "id": 205,
-    "text": "Which authentication method is recommended for service-to-service communication?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Passwords"
-      },
-      {
-        "letter": "B",
-        "text": "Service principals with OAuth 2.0 or mutual TLS"
-      },
-      {
-        "letter": "C",
-        "text": "No authentication"
-      },
-      {
-        "letter": "D",
-        "text": "Manual keys"
-      },
-      {
-        "letter": "E",
-        "text": "Hardcoded credentials"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Service principals with OAuth or mutual TLS provide secure, non-interactive authentication for automation."
-  },
-  {
-    "id": 206,
-    "text": "How do you implement least privilege access in Databricks?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Grant all permissions"
-      },
-      {
-        "letter": "B",
-        "text": "Start with no permissions, add only necessary permissions per role"
-      },
-      {
-        "letter": "C",
-        "text": "No privileges"
-      },
-      {
-        "letter": "D",
-        "text": "Manual verification"
-      },
-      {
-        "letter": "E",
-        "text": "One permission set for all"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Least privilege starts minimal and grants only necessary permissions, reducing attack surface."
-  },
-  {
-    "id": 207,
-    "text": "What is a row-level filter in Unity Catalog?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No filtering"
-      },
-      {
-        "letter": "B",
-        "text": "SQL predicate that restricts visible rows based on user attributes"
-      },
-      {
-        "letter": "C",
-        "text": "Encryption only"
-      },
-      {
-        "letter": "D",
-        "text": "Manual filtering"
-      },
-      {
-        "letter": "E",
-        "text": "Table-level only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Row filters dynamically filter query results based on user attributes (e.g., show only user_department = current_department)."
-  },
-  {
-    "id": 208,
-    "text": "How should secrets be managed for external API connections?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Hardcoded in notebooks"
-      },
-      {
-        "letter": "B",
-        "text": "Use Databricks Secrets API with backing secret scope"
-      },
-      {
-        "letter": "C",
-        "text": "Plain text files"
-      },
-      {
-        "letter": "D",
-        "text": "No secrets management"
-      },
-      {
-        "letter": "E",
-        "text": "Email distribution"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Secrets API stores credentials in backing scopes (Azure KV, AWS Secrets Manager), redacting from logs."
-  },
-  {
-    "id": 209,
-    "text": "What encryption methods does Databricks support at rest?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No encryption"
-      },
-      {
-        "letter": "B",
-        "text": "ADLS encryption, S3 SSE, GCS encryption via cloud provider"
-      },
-      {
-        "letter": "C",
-        "text": "Custom encryption only"
-      },
-      {
-        "letter": "D",
-        "text": "Unencrypted"
-      },
-      {
-        "letter": "E",
-        "text": "Manual encryption"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks leverages cloud provider encryption (ADLS, S3 SSE, GCS) for data at rest."
-  },
-  {
-    "id": 210,
-    "text": "How should you audit data access in a governance framework?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No auditing"
-      },
-      {
-        "letter": "B",
-        "text": "Enable logging, use ABAC/RBAC, track access in audit logs"
-      },
-      {
-        "letter": "C",
-        "text": "Manual tracking"
-      },
-      {
-        "letter": "D",
-        "text": "Not possible"
-      },
-      {
-        "letter": "E",
-        "text": "No logs available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Audit logs capture who accessed what data, when, and how for compliance and forensics."
-  },
-  {
-    "id": 211,
-    "text": "What is the role of Data Lineage in governance?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Performance only"
-      },
-      {
-        "letter": "B",
-        "text": "Track data sources, transformations, and consumers for impact analysis"
-      },
-      {
-        "letter": "C",
-        "text": "No governance role"
-      },
-      {
-        "letter": "D",
-        "text": "Storage"
-      },
-      {
-        "letter": "E",
-        "text": "No lineage tracking"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Lineage enables understanding of data dependencies and impact of changes across pipelines."
-  },
-  {
-    "id": 212,
-    "text": "How do you handle secrets rotation in production Databricks environments?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Manual rotation"
-      },
-      {
-        "letter": "B",
-        "text": "Automate with cloud provider secret management and version tracking"
-      },
-      {
-        "letter": "C",
-        "text": "No rotation"
-      },
-      {
-        "letter": "D",
-        "text": "Hardcode new secrets"
-      },
-      {
-        "letter": "E",
-        "text": "Manual updates only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Automated secret rotation via AWS Secrets Manager or Azure Key Vault ensures fresh credentials without downtime."
-  },
-  {
-    "id": 213,
-    "text": "Which Databricks feature enables compliance with data residency requirements?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No compliance"
-      },
-      {
-        "letter": "B",
-        "text": "Workspace region selection and UC-enabled multi-region isolation"
-      },
-      {
-        "letter": "C",
-        "text": "Global access"
-      },
-      {
-        "letter": "D",
-        "text": "No regions"
-      },
-      {
-        "letter": "E",
-        "text": "Manual enforcement"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks workspace regions and UC enable compliance with data residency regulations."
-  },
-  {
-    "id": 248,
-    "text": "How do you implement compliance monitoring in Databricks?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No monitoring"
-      },
-      {
-        "letter": "B",
-        "text": "Audit logs, access tracking, policy enforcement"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "Not possible"
-      },
-      {
-        "letter": "E",
-        "text": "No logging"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Compliance monitoring uses audit logs, access controls, and policies to track usage and enforce regulations."
-  },
-  {
-    "id": 249,
-    "text": "What is table ACLs and when should they be used?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No ACLs"
-      },
-      {
-        "letter": "B",
-        "text": "Legacy access control; replaced by Unity Catalog for modern deployments"
-      },
-      {
-        "letter": "C",
-        "text": "Always use"
-      },
-      {
-        "letter": "D",
-        "text": "No replacement"
-      },
-      {
-        "letter": "E",
-        "text": "Not supported"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Table ACLs are deprecated; Unity Catalog provides superior fine-grained access control."
-  },
-  {
-    "id": 256,
-    "text": "How does tokenization help protect sensitive data in Databricks?",
-    "domain": "Domain 4: Security & Governance",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No protection"
-      },
-      {
-        "letter": "B",
-        "text": "Replace sensitive values with non-sensitive tokens for display"
-      },
-      {
-        "letter": "C",
-        "text": "Encryption only"
-      },
-      {
-        "letter": "D",
-        "text": "Not available"
-      },
-      {
-        "letter": "E",
-        "text": "No alternative"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Tokenization replaces PII with non-reversible tokens, enabling safe analysis without exposing data."
-  },
-  {
-    "id": 214,
-    "text": "How do you monitor a streaming query's state programmatically?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not possible"
-      },
-      {
-        "letter": "B",
-        "text": "StreamingQueryListener API for status and exception handling"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "Logs only"
-      },
-      {
-        "letter": "E",
-        "text": "No API available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "StreamingQueryListener provides callbacks for query state changes, exceptions, and progress updates."
-  },
-  {
-    "id": 215,
-    "text": "What information does the Spark UI provide for debugging?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Job names only"
-      },
-      {
-        "letter": "B",
-        "text": "Task execution times, shuffle metrics, executor GC, data distribution"
-      },
-      {
-        "letter": "C",
-        "text": "No debugging"
-      },
-      {
-        "letter": "D",
-        "text": "Logs only"
-      },
-      {
-        "letter": "E",
-        "text": "Storage size"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Spark UI displays detailed stage, task, shuffle, and executor metrics for performance analysis."
-  },
-  {
-    "id": 216,
-    "text": "How should you track pipeline SLAs in production?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No tracking"
-      },
-      {
-        "letter": "B",
-        "text": "Monitor execution time, set alerts on timeout, log results"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "Not possible"
-      },
-      {
-        "letter": "E",
-        "text": "No SLAs"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "SLA tracking requires monitoring duration, setting threshold alerts, and logging for historical trending."
-  },
-  {
-    "id": 217,
-    "text": "What does the Databricks Metrics API enable?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Only job names"
-      },
-      {
-        "letter": "B",
-        "text": "Programmatic monitoring of job execution, failures, and custom metrics"
-      },
-      {
-        "letter": "C",
-        "text": "No metrics"
-      },
-      {
-        "letter": "D",
-        "text": "Manual tracking"
-      },
-      {
-        "letter": "E",
-        "text": "No API available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Metrics API provides job runs, task status, execution times, and error information for integration."
-  },
-  {
-    "id": 218,
-    "text": "How should data quality metrics be monitored in pipelines?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not monitored"
-      },
-      {
-        "letter": "B",
-        "text": "Track null %, duplicates, row count anomalies, schema changes"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "No monitoring"
-      },
-      {
-        "letter": "E",
-        "text": "No metrics available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Production pipelines should continuously monitor data quality metrics with alerts on anomalies."
-  },
-  {
-    "id": 219,
-    "text": "What is the purpose of structured logging in data pipelines?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not necessary"
-      },
-      {
-        "letter": "B",
-        "text": "Enable machine-readable logs for alerting, filtering, and correlation"
-      },
-      {
-        "letter": "C",
-        "text": "Manual analysis"
-      },
-      {
-        "letter": "D",
-        "text": "No logging"
-      },
-      {
-        "letter": "E",
-        "text": "Text logs only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Structured logging (JSON/key-value) enables automatic parsing for alerts, dashboards, and root cause analysis."
-  },
-  {
-    "id": 220,
-    "text": "How do you correlate logs across distributed pipeline components?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Impossible"
-      },
-      {
-        "letter": "B",
-        "text": "Use trace IDs or correlation IDs in all log entries"
-      },
-      {
-        "letter": "C",
-        "text": "Manual matching"
-      },
-      {
-        "letter": "D",
-        "text": "No correlation"
-      },
-      {
-        "letter": "E",
-        "text": "Separate logs"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Trace IDs propagated across components enable following requests through entire pipeline."
-  },
-  {
-    "id": 221,
-    "text": "What metrics indicate resource exhaustion in Spark jobs?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Only CPU"
-      },
-      {
-        "letter": "B",
-        "text": "High GC, OOM errors, executor lost, task failures, slow stages"
-      },
-      {
-        "letter": "C",
-        "text": "No metrics"
-      },
-      {
-        "letter": "D",
-        "text": "Storage only"
-      },
-      {
-        "letter": "E",
-        "text": "Network only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "GC pauses, OOM, executor loss, and stage slowdown indicate resource pressure."
-  },
-  {
-    "id": 222,
-    "text": "How should you monitor data freshness SLAs?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Not tracked"
-      },
-      {
-        "letter": "B",
-        "text": "Query last update timestamp, alert if older than SLA threshold"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "No SLA"
-      },
-      {
-        "letter": "E",
-        "text": "No freshness metric"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Freshness SLAs require querying table last update times and alerting on stale data."
-  },
-  {
-    "id": 223,
-    "text": "What is end-to-end latency monitoring in streaming pipelines?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No monitoring"
-      },
-      {
-        "letter": "B",
-        "text": "Measure delay from source event to output, track P50/P95/P99"
-      },
-      {
-        "letter": "C",
-        "text": "Throughput only"
-      },
-      {
-        "letter": "D",
-        "text": "No latency metric"
-      },
-      {
-        "letter": "E",
-        "text": "Manual measurement"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Latency monitoring tracks event delay through pipeline using watermarks and timestamps."
-  },
-  {
-    "id": 224,
-    "text": "How do you detect anomalies in pipeline execution?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No detection"
-      },
-      {
-        "letter": "B",
-        "text": "Compare metrics against historical baselines, alert on deviations"
-      },
-      {
-        "letter": "C",
-        "text": "Manual inspection"
-      },
-      {
-        "letter": "D",
-        "text": "Not possible"
-      },
-      {
-        "letter": "E",
-        "text": "No anomalies"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Anomaly detection compares current execution to historical patterns, identifying unusual behavior."
-  },
-  {
-    "id": 250,
-    "text": "How do you track data quality degradation over time?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No tracking"
-      },
-      {
-        "letter": "B",
-        "text": "Store metrics with timestamps, visualize trends, alert on significant changes"
-      },
-      {
-        "letter": "C",
-        "text": "Manual inspection"
-      },
-      {
-        "letter": "D",
-        "text": "Not possible"
-      },
-      {
-        "letter": "E",
-        "text": "No metrics"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Quality metric trending enables detecting slow degradation and predictive alerting."
-  },
-  {
-    "id": 251,
-    "text": "What is a service level indicator (SLI) in data pipelines?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No indicators"
-      },
-      {
-        "letter": "B",
-        "text": "Measurable metric like latency, throughput, or accuracy"
-      },
-      {
-        "letter": "C",
-        "text": "Goals only"
-      },
-      {
-        "letter": "D",
-        "text": "Not defined"
-      },
-      {
-        "letter": "E",
-        "text": "No measurement"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "SLIs are measurable metrics; SLOs set targets for those metrics."
-  },
-  {
-    "id": 257,
-    "text": "What does a distributed tracing system provide for data pipelines?",
-    "domain": "Domain 5: Monitoring & Logging",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No tracing"
-      },
-      {
-        "letter": "B",
-        "text": "End-to-end visibility of requests across services with timing"
-      },
-      {
-        "letter": "C",
-        "text": "Single service"
-      },
-      {
-        "letter": "D",
-        "text": "No visibility"
-      },
-      {
-        "letter": "E",
-        "text": "Logs only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Distributed tracing shows request flow across microservices with latency attribution."
-  },
-  {
-    "id": 225,
-    "text": "Why should job clusters be preferred over interactive clusters in production?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No difference"
-      },
-      {
-        "letter": "B",
-        "text": "Spin up for specific workload, terminate automatically, reduce costs"
-      },
-      {
-        "letter": "C",
-        "text": "Slower execution"
-      },
-      {
-        "letter": "D",
-        "text": "No termination"
-      },
-      {
-        "letter": "E",
-        "text": "Manual cleanup"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Job clusters provide isolation and automatic resource cleanup, improving cost efficiency and reliability."
-  },
-  {
-    "id": 226,
-    "text": "What is the best practice for validating ETL pipelines before production?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No validation"
-      },
-      {
-        "letter": "B",
-        "text": "Unit tests with test data, integration tests, dry-runs with actual data"
-      },
-      {
-        "letter": "C",
-        "text": "Manual testing"
-      },
-      {
-        "letter": "D",
-        "text": "Skip testing"
-      },
-      {
-        "letter": "E",
-        "text": "Live testing only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Comprehensive testing includes unit tests, integration tests, and safe dry-runs before production deployment."
-  },
-  {
-    "id": 227,
-    "text": "What is the best method for implementing CI/CD for Databricks jobs?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No CI/CD"
-      },
-      {
-        "letter": "B",
-        "text": "REST API and CI/CD tools (GitHub Actions, GitLab CI) with Repos integration"
-      },
-      {
-        "letter": "C",
-        "text": "Manual deployment"
-      },
-      {
-        "letter": "D",
-        "text": "No automation"
-      },
-      {
-        "letter": "E",
-        "text": "UI deployment only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Jobs API and Repos integration enable automated CI/CD pipelines for safe deployments."
-  },
-  {
-    "id": 228,
-    "text": "How should you handle rolling deployments in Databricks?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "All-at-once"
-      },
-      {
-        "letter": "B",
-        "text": "Update code in Repos, run A/B tests, gradually shift traffic between versions"
-      },
-      {
-        "letter": "C",
-        "text": "Manual processes"
-      },
-      {
-        "letter": "D",
-        "text": "Instant switch"
-      },
-      {
-        "letter": "E",
-        "text": "No gradual deployment"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Repos branches enable parallel version testing before full cutover, reducing production risk."
-  },
-  {
-    "id": 229,
-    "text": "What is an idempotent pipeline and why is it important?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No idempotency"
-      },
-      {
-        "letter": "B",
-        "text": "Produces same result on retries without duplication, essential for reliability"
-      },
-      {
-        "letter": "C",
-        "text": "Unreliable"
-      },
-      {
-        "letter": "D",
-        "text": "No retries"
-      },
-      {
-        "letter": "E",
-        "text": "Always fails"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Idempotency ensures safe retries; operations produce identical results regardless of execution count."
-  },
-  {
-    "id": 230,
-    "text": "How do you rollback a failed production deployment?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No rollback"
-      },
-      {
-        "letter": "B",
-        "text": "Revert Repos branch, restart jobs with previous code version"
-      },
-      {
-        "letter": "C",
-        "text": "Manual recovery"
-      },
-      {
-        "letter": "D",
-        "text": "Data reset only"
-      },
-      {
-        "letter": "E",
-        "text": "No versioning"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Git versioning via Repos enables quick rollback to previous code by switching branches."
-  },
-  {
-    "id": 231,
-    "text": "What testing strategy is recommended for data transformation logic?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No testing"
-      },
-      {
-        "letter": "B",
-        "text": "Unit tests on SQL/transformations, integration tests with realistic data"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "Skip tests"
-      },
-      {
-        "letter": "E",
-        "text": "Random testing"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "SQL unit tests validate logic; integration tests with production-like data catch real-world issues."
-  },
-  {
-    "id": 232,
-    "text": "How should you test pipeline error handling?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No error testing"
-      },
-      {
-        "letter": "B",
-        "text": "Inject failures, verify recovery, test alerts and logging"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "Hope for best"
-      },
-      {
-        "letter": "E",
-        "text": "Ignore errors"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Chaos testing validates that pipelines fail gracefully with proper alerts and recovery."
-  },
-  {
-    "id": 233,
-    "text": "What is the purpose of canary deployments?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No purpose"
-      },
-      {
-        "letter": "B",
-        "text": "Deploy to small subset first, validate, then full rollout"
-      },
-      {
-        "letter": "C",
-        "text": "Direct production"
-      },
-      {
-        "letter": "D",
-        "text": "No gradual rollout"
-      },
-      {
-        "letter": "E",
-        "text": "Immediate deployment"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Canary deployments reduce risk by validating changes on a subset before full production rollout."
-  },
-  {
-    "id": 234,
-    "text": "How do you ensure reproducibility in data pipelines?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No reproducibility"
-      },
-      {
-        "letter": "B",
-        "text": "Version code, data, dependencies, and use deterministic logic"
-      },
-      {
-        "letter": "C",
-        "text": "Random seeds"
-      },
-      {
-        "letter": "D",
-        "text": "No versioning"
-      },
-      {
-        "letter": "E",
-        "text": "Manual tracking"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Reproducibility requires versioned code, fixed dependencies, and deterministic algorithms."
-  },
-  {
-    "id": 235,
-    "text": "When should you use feature flags in production pipelines?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Never"
-      },
-      {
-        "letter": "B",
-        "text": "Toggle features on/off without deployment for safe A/B testing"
-      },
-      {
-        "letter": "C",
-        "text": "Always"
-      },
-      {
-        "letter": "D",
-        "text": "Testing only"
-      },
-      {
-        "letter": "E",
-        "text": "No flags available"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Feature flags decouple deployment from release, enabling safe rollout and quick rollback."
-  },
-  {
-    "id": 236,
-    "text": "How should you validate data schema compatibility in deployments?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No validation"
-      },
-      {
-        "letter": "B",
-        "text": "Test schema evolution, backwards compatibility, downstream impact"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "Skip validation"
-      },
-      {
-        "letter": "E",
-        "text": "No testing"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Schema tests ensure new columns don't break downstream consumers and migrations work safely."
-  },
-  {
-    "id": 237,
-    "text": "What is a dry-run and when should it be used?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No dry-run"
-      },
-      {
-        "letter": "B",
-        "text": "Execute pipeline with test data to validate before production"
-      },
-      {
-        "letter": "C",
-        "text": "No testing"
-      },
-      {
-        "letter": "D",
-        "text": "Not useful"
-      },
-      {
-        "letter": "E",
-        "text": "Production only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Dry-runs execute pipelines against test data, validating without affecting production."
-  },
-  {
-    "id": 238,
-    "text": "How do you handle breaking changes in production pipelines?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Deploy immediately"
-      },
-      {
-        "letter": "B",
-        "text": "Plan migration, version API, deprecate gradually, test thoroughly"
-      },
-      {
-        "letter": "C",
-        "text": "Manual fixes"
-      },
-      {
-        "letter": "D",
-        "text": "Ignore impacts"
-      },
-      {
-        "letter": "E",
-        "text": "No versioning"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Breaking changes require planned migrations, versioning, deprecation periods, and extensive testing."
-  },
-  {
-    "id": 239,
-    "text": "What metrics should you track during deployment?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No metrics"
-      },
-      {
-        "letter": "B",
-        "text": "Error rates, latency, throughput, data quality before/after"
-      },
-      {
-        "letter": "C",
-        "text": "Manual observation"
-      },
-      {
-        "letter": "D",
-        "text": "Not important"
-      },
-      {
-        "letter": "E",
-        "text": "No tracking"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Deployment monitoring compares pre/post metrics to validate successful changeover."
-  },
-  {
-    "id": 240,
-    "text": "How should environment parity be maintained across dev/staging/prod?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Different everywhere"
-      },
-      {
-        "letter": "B",
-        "text": "Use identical infrastructure, versions, and data patterns across stages"
-      },
-      {
-        "letter": "C",
-        "text": "Manual alignment"
-      },
-      {
-        "letter": "D",
-        "text": "No parity"
-      },
-      {
-        "letter": "E",
-        "text": "One environment only"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Environment parity reduces \"works in dev, fails in prod\" issues by mirroring production setup in earlier stages."
-  },
-  {
-    "id": 241,
-    "text": "What is a blue-green deployment strategy in Databricks?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No strategy"
-      },
-      {
-        "letter": "B",
-        "text": "Two identical production environments, switch traffic when new version ready"
-      },
-      {
-        "letter": "C",
-        "text": "Single environment"
-      },
-      {
-        "letter": "D",
-        "text": "Manual switching"
-      },
-      {
-        "letter": "E",
-        "text": "No zero-downtime"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Blue-green deployments run two parallel environments, enabling instant rollback if issues occur."
-  },
-  {
-    "id": 258,
-    "text": "How do you perform load testing on Databricks pipelines?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No testing"
-      },
-      {
-        "letter": "B",
-        "text": "Test with representative data volume, measure scaling behavior"
-      },
-      {
-        "letter": "C",
-        "text": "Manual checks"
-      },
-      {
-        "letter": "D",
-        "text": "Not possible"
-      },
-      {
-        "letter": "E",
-        "text": "Ignore load"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Load testing validates that pipelines scale correctly and maintain SLAs under peak load."
-  },
-  {
-    "id": 259,
-    "text": "What is a regression test in the context of data pipelines?",
-    "domain": "Domain 6: Testing & Deployment",
-    "level": "professional",
-    "options": [
-      {
-        "letter": "A",
-        "text": "No regressions"
-      },
-      {
-        "letter": "B",
-        "text": "Verify that changes do not break existing functionality or outputs"
-      },
-      {
-        "letter": "C",
-        "text": "New features only"
-      },
-      {
-        "letter": "D",
-        "text": "Not applicable"
-      },
-      {
-        "letter": "E",
-        "text": "No testing"
-      }
-    ],
-    "correctAnswer": "B",
-    "explanation": "Regression testing ensures that updates don't negatively impact existing functionality."
+    "explanation": "Expectation metrics are written to the pipeline event log, so you can follow quality over time.",
+    "objective": "3.7"
   }
 ];
 
 export const questionsById: Record<number, Question> = Object.fromEntries(
-  questions.map(q => [q.id, q])
+  [...questions, ...questionsAug2026].map(q => [q.id, q])
 );

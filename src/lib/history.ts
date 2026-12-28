@@ -1,18 +1,22 @@
+import { getTestById } from "../data/tests";
+
 export type ExamAttempt = {
   id: string;
   testId: string;
   testName: string;
-  level: "associate" | "professional";
+  level: string;
   score: number;
   correctCount: number;
   totalQuestions: number;
   passed: boolean;
   date: string; // ISO string
+  questionIds?: number[]; // the questions drawn for a shuffled exam
+  answers?: Record<number, string>; // not saved by older attempts
 };
 
 const HISTORY_KEY = "exam-history";
 
-export function getHistory(): ExamAttempt[] {
+function readAll(): ExamAttempt[] {
   if (typeof window === "undefined") return [];
   try {
     const raw = localStorage.getItem(HISTORY_KEY);
@@ -22,10 +26,17 @@ export function getHistory(): ExamAttempt[] {
   }
 }
 
+// Attempts at tests that were removed from the app stay stored but are not listed.
+export function getHistory(): ExamAttempt[] {
+  return readAll().filter((a) => getTestById(a.testId));
+}
+
+export function getAttempt(id: string): ExamAttempt | undefined {
+  return readAll().find((a) => a.id === id);
+}
+
 export function saveAttempt(attempt: ExamAttempt): void {
-  const history = getHistory();
-  history.unshift(attempt);
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(history));
+  localStorage.setItem(HISTORY_KEY, JSON.stringify([attempt, ...readAll()]));
 }
 
 export function clearHistory(): void {

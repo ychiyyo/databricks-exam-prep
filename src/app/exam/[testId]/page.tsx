@@ -2,7 +2,8 @@
 
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
-import { getTestById, getTestQuestions } from "../../../data/tests";
+import { SHUFFLED_ID, getTestById, getTestQuestions } from "../../../data/tests";
+import { clearShuffledIds, currentShuffledIds, drawShuffledIds } from "../../../lib/shuffle";
 import type { Question } from "../../../data/questions";
 import { saveAttempt } from "../../../lib/history";
 
@@ -10,7 +11,9 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
   const { testId } = use(params);
   const router = useRouter();
   const test = getTestById(testId);
-  const questions = test ? getTestQuestions(test) : [];
+  const isShuffled = testId === SHUFFLED_ID;
+  const [shuffledIds, setShuffledIds] = useState<number[]>([]);
+  const questions = test ? getTestQuestions(test, isShuffled ? shuffledIds : undefined) : [];
 
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -18,13 +21,14 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
 
   // Load saved answers from sessionStorage
   useEffect(() => {
+    if (isShuffled) setShuffledIds(currentShuffledIds());
     const saved = sessionStorage.getItem(`exam-${testId}`);
     if (saved) {
       try {
         setAnswers(JSON.parse(saved));
       } catch {}
     }
-  }, [testId]);
+  }, [testId, isShuffled]);
 
   // Save answers to sessionStorage
   useEffect(() => {
@@ -36,7 +40,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
   if (!test || questions.length === 0) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <p className="text-gray-500">Test not found.</p>
+        <p className="text-gray-500">{test ? "Loading..." : "Test not found."}</p>
       </div>
     );
   }
@@ -47,6 +51,14 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
 
   function selectAnswer(questionId: number, letter: string) {
     setAnswers((prev) => ({ ...prev, [questionId]: letter }));
+  }
+
+  function reshuffle() {
+    if (answeredCount > 0 && !window.confirm("Draw new questions? Your current answers will be cleared.")) return;
+    sessionStorage.removeItem(`exam-${testId}`);
+    setAnswers({});
+    setCurrentIndex(0);
+    setShuffledIds(drawShuffledIds());
   }
 
   function handleSubmit() {
@@ -68,11 +80,14 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
       totalQuestions,
       passed: score >= test!.passingRate,
       date: new Date().toISOString(),
+      answers,
+      ...(isShuffled ? { questionIds: shuffledIds } : {}),
     });
 
     sessionStorage.setItem(`exam-${testId}-answers`, JSON.stringify(answers));
     sessionStorage.removeItem(`exam-${testId}`);
-    router.push(`/review/${testId}`);
+    if (isShuffled) clearShuffledIds();
+    router.push(`/review/${testId}?attemptId=${attemptId}`);
   }
 
   return (
@@ -86,12 +101,22 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
               {answeredCount}/{totalQuestions} answered
             </p>
           </div>
-          <button
-            onClick={() => setShowConfirm(true)}
-            className="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
-          >
-            Submit Exam
-          </button>
+          <div className="flex flex-wrap justify-end gap-2">
+            {isShuffled && (
+              <button
+                onClick={reshuffle}
+                className="bg-white text-gray-900 border border-gray-300 px-4 py-2 rounded-lg font-medium hover:bg-gray-50 transition-colors"
+              >
+                Reshuffle
+              </button>
+            )}
+            <button
+              onClick={() => setShowConfirm(true)}
+              className="bg-blue-600 text-white px-5 py-2 rounded-lg font-medium hover:bg-blue-700 transition-colors"
+            >
+              Submit Exam
+            </button>
+          </div>
         </div>
       </div>
 
@@ -135,7 +160,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
         </aside>
 
         {/* Question Area */}
-        <main className="flex-1 p-6 md:p-10">
+        <main className="flex-1 min-w-0 p-4 md:p-10">
           <div className="max-w-3xl">
             {/* Mobile question selector */}
             <div className="md:hidden mb-4 flex items-center justify-between">
@@ -165,7 +190,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
                 </span>
               </div>
 
-              <h2 className="text-lg font-medium text-gray-900 mb-6 leading-relaxed">
+              <h2 className="text-lg font-medium text-gray-900 mb-6 leading-relaxed [overflow-wrap:anywhere]">
                 {currentQuestion.text}
               </h2>
 
@@ -187,7 +212,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
                       onChange={() => selectAnswer(currentQuestion.id, opt.letter)}
                       className="mt-0.5 w-4 h-4 text-blue-600"
                     />
-                    <span className="text-gray-800">
+                    <span className="min-w-0 text-gray-800 [overflow-wrap:anywhere]">
                       <span className="font-medium">{opt.letter})</span> {opt.text}
                     </span>
                   </label>

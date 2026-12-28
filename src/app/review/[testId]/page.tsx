@@ -2,17 +2,37 @@
 
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
+import WeakAreas from "../../../components/WeakAreas";
+import { getAttempt } from "../../../lib/history";
 import { getTestById, getTestQuestions } from "../../../data/tests";
 
-export default function ReviewPage({ params }: { params: Promise<{ testId: string }> }) {
+export default function ReviewPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ testId: string }>;
+  searchParams: Promise<{ attemptId?: string }>;
+}) {
   const { testId } = use(params);
+  const { attemptId } = use(searchParams);
   const test = getTestById(testId);
-  const questions = test ? getTestQuestions(test) : [];
+  const [drawnIds, setDrawnIds] = useState<number[] | undefined>();
+  const questions = test ? getTestQuestions(test, drawnIds) : [];
 
   const [answers, setAnswers] = useState<Record<number, string>>({});
+  const [date, setDate] = useState(() => new Date());
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
+    const attempt = attemptId ? getAttempt(attemptId) : undefined;
+    if (attempt) {
+      // Older attempts did not save answers, so there is nothing to review for them.
+      setAnswers(attempt.answers ?? {});
+      setDrawnIds(attempt.questionIds);
+      setDate(new Date(attempt.date));
+      setLoaded(true);
+      return;
+    }
     const saved = sessionStorage.getItem(`exam-${testId}-answers`);
     if (saved) {
       try {
@@ -20,7 +40,7 @@ export default function ReviewPage({ params }: { params: Promise<{ testId: strin
       } catch {}
     }
     setLoaded(true);
-  }, [testId]);
+  }, [testId, attemptId]);
 
   if (!test || !loaded) {
     return (
@@ -30,10 +50,10 @@ export default function ReviewPage({ params }: { params: Promise<{ testId: strin
     );
   }
 
-  if (loaded && Object.keys(answers).length === 0) {
+  if (questions.length === 0 || Object.keys(answers).length === 0) {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center gap-4">
-        <p className="text-gray-500">No exam results found. Take an exam first.</p>
+        <p className="text-gray-500">No saved answers for this attempt. Take the exam again to see results.</p>
         <Link href="/" className="text-blue-600 hover:underline">
           Back to Home
         </Link>
@@ -89,6 +109,8 @@ export default function ReviewPage({ params }: { params: Promise<{ testId: strin
 
       {/* Question Review */}
       <main className="max-w-4xl mx-auto px-6 py-8">
+        <WeakAreas results={results} testName={test.name} date={date} />
+
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-lg font-semibold text-gray-900">Question Review</h2>
           <div className="flex gap-4 text-sm text-gray-500">
@@ -163,6 +185,16 @@ export default function ReviewPage({ params }: { params: Promise<{ testId: strin
                 <p className="text-sm text-blue-800">
                   <span className="font-semibold">Explanation:</span> {question.explanation}
                 </p>
+                {question.source && (
+                  <a
+                    href={question.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-2 text-sm font-medium text-blue-700 underline"
+                  >
+                    Read the official docs
+                  </a>
+                )}
               </div>
             </div>
           ))}
