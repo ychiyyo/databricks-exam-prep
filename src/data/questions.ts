@@ -1,3 +1,5 @@
+import { questionsAug2026 } from "./questions-aug-2026";
+
 export type Question = {
   id: number;
   text: string;
@@ -6,6 +8,7 @@ export type Question = {
   options: { letter: string; text: string }[];
   correctAnswer: string;
   explanation: string;
+  source?: string; // official docs page
 };
 
 export const questions: Question[] = [
@@ -17,22 +20,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Improved cluster performance"
+        "text": "Support for working with complex nested data from JSON files"
       },
       {
         "letter": "B",
-        "text": "Enhanced network throughput"
+        "text": "Improved cluster performance"
       },
       {
         "letter": "C",
-        "text": "Reduced memory footprint"
+        "text": "Enhanced network throughput"
       },
       {
         "letter": "D",
-        "text": "Support for working with complex nested data from JSON files"
+        "text": "Reduced memory footprint"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "A",
     "explanation": "Array functions in Spark SQL (like explode, map_keys, etc.) are specifically designed to handle complex nested data structures common in JSON and other semi-structured data formats."
   },
   {
@@ -51,14 +54,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Databricks web application and workspace"
+        "text": "Worker node operating systems"
       },
       {
         "letter": "D",
-        "text": "Worker node operating systems"
+        "text": "Databricks web application and workspace"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "explanation": "The Databricks web application, workspace UI, and control plane services are all hosted in the control plane managed by Databricks. Data and compute remain in the customer's cloud account."
   },
   {
@@ -77,14 +80,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Integrated machine learning feature store"
+        "text": "Support for both batch and streaming workloads"
       },
       {
         "letter": "D",
-        "text": "Support for both batch and streaming workloads"
+        "text": "Integrated machine learning feature store"
       }
     ],
-    "correctAnswer": "D",
+    "correctAnswer": "C",
     "explanation": "Delta Lake provides ACID-compliant transactions, schema enforcement, and the ability to handle both batch and streaming data in the same table, bridging data lake and data warehouse capabilities."
   },
   {
@@ -103,14 +106,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "By providing a unified platform with shared governance and data access"
+        "text": "By requiring all teams to use the same notebook format"
       },
       {
         "letter": "D",
-        "text": "By requiring all teams to use the same notebook format"
+        "text": "By providing a unified platform with shared governance and data access"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "explanation": "Databricks provides unified governance, shared metastores, and collaborative notebooks that enable teams to work together while maintaining security through access controls."
   },
   {
@@ -151,23 +154,23 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Provide centralized governance and fine-grained access control"
+        "text": "Replace Apache Spark"
       },
       {
         "letter": "C",
-        "text": "Replace Apache Spark"
+        "text": "Provide centralized governance and fine-grained access control"
       },
       {
         "letter": "D",
         "text": "Simplify cluster management"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Unity Catalog offers a three-level namespace (catalog.schema.object), role-based access, row/column-level masking, and centralized metadata governance."
   },
   {
     "id": 7,
-    "text": "Which Databricks Repos feature enables version control and collaborative development?",
+    "text": "Which Databricks Git folders feature enables version control and collaborative development?",
     "domain": "Domain 1: Databricks Intelligence Platform",
     "level": "associate",
     "options": [
@@ -189,7 +192,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Databricks Repos integrates with Git platforms to support branching, merging (via external Git), and collaborative notebook development."
+    "explanation": "Git folders (formerly Databricks Repos) connect to a Git provider and support branching, merging, committing and pushing."
   },
   {
     "id": 8,
@@ -199,22 +202,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Only data warehousing"
+        "text": "Data lakes and data warehouses in a single platform"
       },
       {
         "letter": "B",
-        "text": "Only data lakes"
+        "text": "Only data warehousing"
       },
       {
         "letter": "C",
-        "text": "Data lakes and data warehouses in a single platform"
+        "text": "Only data lakes"
       },
       {
         "letter": "D",
         "text": "File storage systems only"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "explanation": "The lakehouse combines the scalability and flexibility of data lakes with the governance and performance of data warehouses using Delta Lake as the storage layer."
   },
   {
@@ -233,14 +236,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Hosts workspace UI, orchestration, and metadata services"
+        "text": "Executes user queries"
       },
       {
         "letter": "D",
-        "text": "Executes user queries"
+        "text": "Hosts workspace UI, orchestration, and metadata services"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "explanation": "The control plane provides the web interface, job orchestration, metadata management, and security services while customer data remains in the data plane."
   },
   {
@@ -255,18 +258,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "They use serverless compute with automatic scaling"
-      },
-      {
-        "letter": "C",
         "text": "They cannot support BI tools"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "They eliminate the need for data modeling"
+      },
+      {
+        "letter": "D",
+        "text": "They use serverless compute with automatic scaling"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Databricks SQL Warehouses provide serverless compute with automatic scaling, separation of compute and storage, and built-in optimization without manual management."
   },
   {
@@ -281,18 +284,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Parquet with Delta Lake transaction log"
-      },
-      {
-        "letter": "C",
         "text": "JSON without schema"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Uncompressed text files"
+      },
+      {
+        "letter": "D",
+        "text": "Parquet with Delta Lake transaction log"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Delta Lake on top of Parquet provides ACID transactions, schema enforcement, time travel, and optimized performance for lakehouse workloads."
   },
   {
@@ -307,18 +310,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Delta Sharing protocol for secure, controlled data sharing"
-      },
-      {
-        "letter": "C",
         "text": "Copying entire datasets"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Using external FTP servers"
+      },
+      {
+        "letter": "D",
+        "text": "Delta Sharing protocol for secure, controlled data sharing"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Delta Sharing provides a secure, standardized protocol for sharing Delta tables with external organizations without moving data or managing credentials."
   },
   {
@@ -337,14 +340,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "Unity Catalog with dynamic access rules"
+        "text": "Cluster manager"
       },
       {
         "letter": "D",
-        "text": "Cluster manager"
+        "text": "Unity Catalog with dynamic access rules"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "explanation": "Unity Catalog provides fine-grained access control including row filters and column masks to restrict data visibility at query time."
   },
   {
@@ -385,18 +388,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "TRUNCATE TABLE my_table WHERE age > 25"
+        "text": "DELETE FROM my_table WHERE age > 25"
       },
       {
         "letter": "C",
-        "text": "DELETE FROM my_table WHERE age > 25"
+        "text": "TRUNCATE TABLE my_table WHERE age > 25"
       },
       {
         "letter": "D",
         "text": "REMOVE my_table ROWS WHERE age > 25"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "explanation": "The DELETE FROM statement is used to remove specific rows from a Delta table based on a WHERE condition."
   },
   {
@@ -463,45 +466,45 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "schemaEvolution=true with cloudFiles.schemaLocation"
+        "text": "autoInfer=false"
       },
       {
         "letter": "C",
-        "text": "autoInfer=false"
+        "text": "cloudFiles.schemaLocation, with cloudFiles.schemaEvolutionMode"
       },
       {
         "letter": "D",
         "text": "schemaMode=STRICT"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Auto Loader tracks schema evolution by storing schema history at cloudFiles.schemaLocation, allowing automatic inference of new columns."
+    "correctAnswer": "C",
+    "explanation": "Setting cloudFiles.schemaLocation enables schema inference and evolution. cloudFiles.schemaEvolutionMode controls what happens when a new column appears."
   },
   {
     "id": 19,
-    "text": "How can you configure Auto Loader to handle corrupt records?",
+    "text": "How does Auto Loader keep values that do not match the expected schema?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Skip processing entirely"
+        "text": "It deletes them"
       },
       {
         "letter": "B",
-        "text": "Use cloudFiles.validateOptions to fail fast"
+        "text": "It converts them to null and records nothing"
       },
       {
         "letter": "C",
-        "text": "Use cloudFiles.rescuePath to quarantine problematic records"
+        "text": "It moves the source file to an archive folder"
       },
       {
         "letter": "D",
-        "text": "Manually delete corrupt files"
+        "text": "It stores them in the rescued data column, _rescued_data"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "The cloudFiles.rescuePath option allows Auto Loader to save records that don't match the schema to a separate location for later analysis."
+    "correctAnswer": "D",
+    "explanation": "The rescued data column holds values with a missing column, a type mismatch or a case mismatch, along with the source file path."
   },
   {
     "id": 20,
@@ -519,15 +522,15 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "MERGE (SCD Type 2)"
+        "text": "UPDATE"
       },
       {
         "letter": "D",
-        "text": "UPDATE"
+        "text": "MERGE INTO"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "The MERGE operation (similar to SQL UPSERT) matches rows based on a condition and updates, inserts, or deletes records atomically."
+    "correctAnswer": "D",
+    "explanation": "MERGE INTO matches rows on a condition, then updates, inserts or deletes them in one transaction."
   },
   {
     "id": 21,
@@ -537,11 +540,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Faster execution always"
+        "text": "Atomic operation with no intermediate inconsistent state"
       },
       {
         "letter": "B",
-        "text": "Atomic operation with no intermediate inconsistent state"
+        "text": "Faster execution always"
       },
       {
         "letter": "C",
@@ -552,7 +555,7 @@ export const questions: Question[] = [
         "text": "Automatic index creation"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "MERGE provides atomicity—all matching rows are updated, inserted, or deleted in a single transaction, preventing inconsistencies."
   },
   {
@@ -583,7 +586,7 @@ export const questions: Question[] = [
   },
   {
     "id": 23,
-    "text": "What is the benefit of using SQS/SNS notification mode in Auto Loader over directory listing?",
+    "text": "What is the benefit of file notification mode in Auto Loader over directory listing?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
@@ -593,19 +596,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Faster detection of new files with fewer API calls"
+        "text": "No schema inference needed"
       },
       {
         "letter": "C",
-        "text": "No schema inference needed"
+        "text": "Faster detection of new files with fewer API calls"
       },
       {
         "letter": "D",
         "text": "Automatic deduplication"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Event notifications are pushed to SQS/SNS as files arrive, enabling faster detection with minimal polling overhead compared to directory listing."
+    "correctAnswer": "C",
+    "explanation": "Notifications avoid repeated list calls. Databricks now recommends file events, which need less setup than classic file notification."
   },
   {
     "id": 24,
@@ -615,11 +618,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "It rejects all new columns automatically"
+        "text": "With mergeSchema=true to incorporate new columns"
       },
       {
         "letter": "B",
-        "text": "With mergeSchema=true to incorporate new columns"
+        "text": "It rejects all new columns automatically"
       },
       {
         "letter": "C",
@@ -630,7 +633,7 @@ export const questions: Question[] = [
         "text": "It requires recreating the table"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "The mergeSchema=true option allows Delta Lake to accept new columns from incoming data and add them to the table schema automatically."
   },
   {
@@ -645,45 +648,45 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Loading data from cloud object storage into tables"
+        "text": "Reading messages from Kafka"
       },
       {
         "letter": "C",
-        "text": "Incremental file detection"
+        "text": "Loading data from cloud object storage into tables"
       },
       {
         "letter": "D",
         "text": "Schema inference only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "COPY INTO efficiently loads data from external locations (S3, Azure Blob, GCS) into Delta tables with support for transformations and deduplication."
+    "correctAnswer": "C",
+    "explanation": "COPY INTO loads files from cloud storage into Delta tables. It is idempotent, so loaded files are skipped on later runs."
   },
   {
     "id": 26,
-    "text": "What does the cloudFiles.validateOptions parameter do in Auto Loader?",
+    "text": "What does the Auto Loader schema evolution mode failOnNewColumns do when a new column appears?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Enables schema validation only"
+        "text": "Adds the column and continues"
       },
       {
         "letter": "B",
-        "text": "Fails the entire batch if any record has validation errors"
+        "text": "Fails the stream until the schema is updated or the file is removed"
       },
       {
         "letter": "C",
-        "text": "Skips validation checks"
+        "text": "Ignores the column"
       },
       {
         "letter": "D",
-        "text": "Automatically fixes schema mismatches"
+        "text": "Stores the column in _rescued_data"
       }
     ],
     "correctAnswer": "B",
-    "explanation": "When set, validateOptions causes Auto Loader to fail the entire batch if validation errors are encountered, ensuring data quality."
+    "explanation": "failOnNewColumns enforces a strict schema contract. The schema is not updated automatically."
   },
   {
     "id": 27,
@@ -697,45 +700,45 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Data Lineage and Lineage API"
+        "text": "Spark UI metrics"
       },
       {
         "letter": "C",
-        "text": "Spark UI metrics"
+        "text": "Unity Catalog data lineage"
       },
       {
         "letter": "D",
         "text": "Auto Loader only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Lineage API provides visibility into how data flows through your pipelines, showing upstream and downstream dependencies."
+    "correctAnswer": "C",
+    "explanation": "Unity Catalog captures lineage and shows upstream and downstream dependencies."
   },
   {
     "id": 28,
-    "text": "When configuring Auto Loader for production use, which parameter ensures exactly-once semantics?",
+    "text": "When configuring Auto Loader for production, which setting lets the stream resume without reprocessing files?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "checkpointLocation for stateful processing"
+        "text": "checkpointLocation"
       },
       {
         "letter": "B",
-        "text": "deduplicateOnFileNames only"
+        "text": "cloudFiles.schemaHints"
       },
       {
         "letter": "C",
-        "text": "Both checkpointLocation and Structured Streaming checkpoints"
+        "text": "cloudFiles.format"
       },
       {
         "letter": "D",
-        "text": "Auto Loader has no exactly-once guarantee"
+        "text": "spark.driver.memory"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Exactly-once semantics require checkpoints to track processed files and Structured Streaming's built-in deduplication and state management."
+    "correctAnswer": "A",
+    "explanation": "The checkpoint stores stream progress and file state. Use a separate checkpoint for each stream."
   },
   {
     "id": 29,
@@ -745,11 +748,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Window functions only"
+        "text": "Column selection, type casting, and filtering"
       },
       {
         "letter": "B",
-        "text": "Column selection, type casting, and filtering"
+        "text": "Window functions only"
       },
       {
         "letter": "C",
@@ -760,7 +763,7 @@ export const questions: Question[] = [
         "text": "Nested JSON parsing only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "COPY INTO supports SELECT transformations allowing column selection, casting, and WHERE filtering during the load."
   },
   {
@@ -801,18 +804,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Configure schemaLocation for schema tracking and evolution"
-      },
-      {
-        "letter": "C",
         "text": "Disable schema inference"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Manually validate schema before loading"
+      },
+      {
+        "letter": "D",
+        "text": "Configure schemaLocation for schema tracking and evolution"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Setting cloudFiles.schemaLocation enables Auto Loader to track and evolve schemas automatically as files with new columns arrive."
   },
   {
@@ -827,18 +830,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Bulk COPY INTO from cloud storage"
+        "text": "MERGE statements only"
       },
       {
         "letter": "C",
-        "text": "MERGE statements only"
+        "text": "Bulk COPY INTO from cloud storage"
       },
       {
         "letter": "D",
         "text": "Manual file uploads"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "COPY INTO is optimized for bulk loading from cloud storage and provides the highest throughput for large data volumes."
   },
   {
@@ -849,11 +852,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Data is not persisted"
+        "text": "Error is thrown requiring checkpoint specification"
       },
       {
         "letter": "B",
-        "text": "Error is thrown requiring checkpoint specification"
+        "text": "Data is not persisted"
       },
       {
         "letter": "C",
@@ -864,7 +867,7 @@ export const questions: Question[] = [
         "text": "Stream runs without recovery capability"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Checkpoint location is mandatory for streaming writes to enable recovery and exactly-once semantics. Omitting it causes an error."
   },
   {
@@ -895,29 +898,29 @@ export const questions: Question[] = [
   },
   {
     "id": 35,
-    "text": "How long are Delta table transactions retained by default before VACUUM removes them?",
+    "text": "By default, how long are unreferenced Delta data files kept before VACUUM can remove them?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "7 days"
+        "text": "30 days"
       },
       {
         "letter": "B",
-        "text": "30 days (configurable)"
-      },
-      {
-        "letter": "C",
         "text": "1 day"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Indefinitely"
+      },
+      {
+        "letter": "D",
+        "text": "7 days"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "By default, Delta retains 30 days of history for Time Travel and recovery. This can be configured via delta.logRetentionDuration."
+    "correctAnswer": "D",
+    "explanation": "The default for deletedFileRetentionDuration is 7 days. Transaction log files are kept 30 days by default, and VACUUM does not remove them."
   },
   {
     "id": 36,
@@ -931,23 +934,23 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Coalesce small files into fewer, larger files for better query performance"
-      },
-      {
-        "letter": "C",
         "text": "Shrink table size automatically"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Enable time travel"
+      },
+      {
+        "letter": "D",
+        "text": "Coalesce small files into fewer, larger files for better query performance"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "OPTIMIZE consolidates small files into larger ones, reducing the number of files scanned during queries and improving performance."
   },
   {
     "id": 37,
-    "text": "Which command removes old transaction logs and unreferenced files from Delta Lake storage?",
+    "text": "Which command removes data files that a Delta table no longer references?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
@@ -961,93 +964,93 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "VACUUM"
+        "text": "TRUNCATE"
       },
       {
         "letter": "D",
-        "text": "TRUNCATE"
+        "text": "VACUUM"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "VACUUM deletes unreferenced data files and old transaction logs to reduce storage costs, though it removes time travel history."
+    "correctAnswer": "D",
+    "explanation": "VACUUM deletes unreferenced data files older than the retention period. Log files are cleaned up separately. Older versions can no longer be queried."
   },
   {
     "id": 38,
-    "text": "When using VACUUM on a Delta table, what is the minimum retention period to preserve time travel?",
+    "text": "You run VACUUM with default settings. What happens to time travel?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Must always be at least 7 days to preserve time travel"
+        "text": "Nothing changes for 30 days"
       },
       {
         "letter": "B",
-        "text": "Configurable but minimum 1 hour if retention is needed"
+        "text": "Retention has no effect on time travel"
       },
       {
         "letter": "C",
-        "text": "No retention period affects time travel"
+        "text": "Versions older than the 7-day retention period can no longer be queried"
       },
       {
         "letter": "D",
-        "text": "Time travel is always lost after VACUUM"
-      }
-    ],
-    "correctAnswer": "A",
-    "explanation": "By default, VACUUM retains files from the last 7 days even with aggressive settings, though delta.deletedFileRetentionDuration controls this."
-  },
-  {
-    "id": 39,
-    "text": "Which scenario requires using the COPY INTO command instead of Auto Loader?",
-    "domain": "Domain 2: Development & Ingestion",
-    "level": "associate",
-    "options": [
-      {
-        "letter": "A",
-        "text": "One-time bulk load of static data files"
-      },
-      {
-        "letter": "B",
-        "text": "Continuous incremental ingestion"
-      },
-      {
-        "letter": "C",
-        "text": "Streaming from message queues"
-      },
-      {
-        "letter": "D",
-        "text": "All scenarios require Auto Loader"
-      }
-    ],
-    "correctAnswer": "A",
-    "explanation": "COPY INTO is ideal for one-time or infrequent bulk loads, while Auto Loader is designed for continuous incremental ingestion."
-  },
-  {
-    "id": 40,
-    "text": "What does the inferSchema parameter do in Auto Loader?",
-    "domain": "Domain 2: Development & Ingestion",
-    "level": "associate",
-    "options": [
-      {
-        "letter": "A",
-        "text": "Disables schema inference entirely"
-      },
-      {
-        "letter": "B",
-        "text": "Forces strict schema validation"
-      },
-      {
-        "letter": "C",
-        "text": "Allows Auto Loader to sample files and infer schema automatically"
-      },
-      {
-        "letter": "D",
-        "text": "Requires manual schema specification"
+        "text": "All earlier versions are lost at once"
       }
     ],
     "correctAnswer": "C",
-    "explanation": "When enabled (default), inferSchema examines sample files to automatically detect and apply the appropriate schema."
+    "explanation": "Time travel needs both the log and the data files. VACUUM removes data files past the 7-day default."
+  },
+  {
+    "id": 39,
+    "text": "Which scenario best suits COPY INTO rather than Auto Loader?",
+    "domain": "Domain 2: Development & Ingestion",
+    "level": "associate",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Continuous incremental ingestion"
+      },
+      {
+        "letter": "B",
+        "text": "Streaming from message queues"
+      },
+      {
+        "letter": "C",
+        "text": "One-time bulk load of static data files"
+      },
+      {
+        "letter": "D",
+        "text": "Millions of files with frequent schema changes"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "COPY INTO suits occasional loads of thousands of files in SQL. Auto Loader suits continuous loads, millions of files and changing schemas."
+  },
+  {
+    "id": 40,
+    "text": "What does cloudFiles.inferColumnTypes do in Auto Loader?",
+    "domain": "Domain 2: Development & Ingestion",
+    "level": "associate",
+    "options": [
+      {
+        "letter": "A",
+        "text": "Disables schema inference"
+      },
+      {
+        "letter": "B",
+        "text": "Rejects files with new columns"
+      },
+      {
+        "letter": "C",
+        "text": "Infers exact types for JSON, CSV and XML instead of treating every column as a string"
+      },
+      {
+        "letter": "D",
+        "text": "Requires a manual schema"
+      }
+    ],
+    "correctAnswer": "C",
+    "explanation": "By default, JSON, CSV and XML columns are inferred as strings. This option infers types from sample data."
   },
   {
     "id": 41,
@@ -1057,22 +1060,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "schemaCatalog"
+        "text": "cloudFiles.schemaLocation"
       },
       {
         "letter": "B",
-        "text": "schemaMetadata"
+        "text": "schemaCatalog"
       },
       {
         "letter": "C",
-        "text": "cloudFiles.schemaLocation"
+        "text": "schemaMetadata"
       },
       {
         "letter": "D",
         "text": "schemaPath"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "explanation": "cloudFiles.schemaLocation defines the directory where Auto Loader stores schema history to track and apply schema evolution."
   },
   {
@@ -1113,23 +1116,23 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Reduce storage overhead of DELETE operations on large tables"
+        "text": "Replace UPDATE operations"
       },
       {
         "letter": "C",
-        "text": "Replace UPDATE operations"
+        "text": "Reduce storage overhead of DELETE operations on large tables"
       },
       {
         "letter": "D",
         "text": "Enable data compression only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Deletion Vectors mark rows as deleted in metadata without rewriting entire files, reducing I/O and storage overhead for DELETE operations."
   },
   {
     "id": 44,
-    "text": "When should you use partitioning in Delta tables?",
+    "text": "When does traditional partitioning help a Delta table?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
@@ -1143,15 +1146,15 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "When frequent filters are applied on specific columns to improve query performance"
+        "text": "Only for streaming tables"
       },
       {
         "letter": "D",
-        "text": "Only for streaming tables"
+        "text": "When frequent filters are applied on specific columns to improve query performance"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "Partitioning improves performance when queries frequently filter on specific columns, reducing files scanned via predicate pushdown."
+    "correctAnswer": "D",
+    "explanation": "Partitioning can help filters on a low-cardinality column. Databricks recommends liquid clustering instead for most tables."
   },
   {
     "id": 45,
@@ -1165,18 +1168,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Change Data Feed (CDF)"
+        "text": "OPTIMIZE"
       },
       {
         "letter": "C",
-        "text": "OPTIMIZE"
+        "text": "Change Data Feed (CDF)"
       },
       {
         "letter": "D",
         "text": "Time Travel alone"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Change Data Feed enables tracking INSERT, UPDATE, and DELETE operations on tables, allowing downstream systems to sync changes incrementally."
   },
   {
@@ -1243,19 +1246,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Dynamic, continuous clustering without manual optimization"
+        "text": "Requires partitioning setup"
       },
       {
         "letter": "C",
-        "text": "Requires partitioning setup"
+        "text": "Clustering keys can change without rewriting existing data at once"
       },
       {
         "letter": "D",
         "text": "Prevents all updates"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Liquid clustering automatically organizes data during writes without requiring explicit partitioning, improving query performance dynamically."
+    "correctAnswer": "C",
+    "explanation": "Liquid clustering replaces partitioning and ZORDER. New data uses the new keys, and OPTIMIZE FULL reclusters the rest."
   },
   {
     "id": 49,
@@ -1265,11 +1268,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "For high-cardinality columns"
+        "text": "When multiple columns are frequently used in range filters together"
       },
       {
         "letter": "B",
-        "text": "When multiple columns are frequently used in range filters together"
+        "text": "For columns that queries never filter on"
       },
       {
         "letter": "C",
@@ -1280,34 +1283,34 @@ export const questions: Question[] = [
         "text": "Never in production"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "ZORDER optimizes filter performance for queries that use multiple columns by reordering files based on Z-order curve to group related data."
+    "correctAnswer": "A",
+    "explanation": "ZORDER groups related data so filters read fewer files. For new tables, Databricks recommends liquid clustering, which cannot be combined with ZORDER."
   },
   {
     "id": 50,
-    "text": "Which parameter ensures Auto Loader deduplicates files by name during ingestion?",
+    "text": "How does Auto Loader avoid loading the same file twice?",
     "domain": "Domain 2: Development & Ingestion",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "deduplicateOnFileNames=true"
+        "text": "It deletes each file after reading it"
       },
       {
         "letter": "B",
-        "text": "dedup=true"
+        "text": "It records processed files in the stream checkpoint"
       },
       {
         "letter": "C",
-        "text": "cloudFiles.dedup"
+        "text": "It compares every row with the target table"
       },
       {
         "letter": "D",
-        "text": "Auto Loader never deduplicates"
+        "text": "It cannot avoid it"
       }
     ],
-    "correctAnswer": "A",
-    "explanation": "The deduplicateOnFileNames parameter enables Auto Loader to skip files already processed by comparing filenames against the checkpoint."
+    "correctAnswer": "B",
+    "explanation": "File state is kept in the checkpoint, so a restarted stream continues where it stopped."
   },
   {
     "id": 51,
@@ -1321,18 +1324,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Supports complex ON conditions including multiple columns and functions"
+        "text": "Requires table joins first"
       },
       {
         "letter": "C",
-        "text": "Requires table joins first"
+        "text": "Supports complex ON conditions including multiple columns and functions"
       },
       {
         "letter": "D",
         "text": "Cannot handle conditionals"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "MERGE's ON clause supports complex conditions with multiple columns, expressions, and functions for flexible matching logic."
   },
   {
@@ -1373,18 +1376,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "SUM(NULL)"
+        "text": "COUNT_IF(member_id IS NULL)"
       },
       {
         "letter": "C",
-        "text": "COUNT_IF(member_id IS NULL)"
+        "text": "SUM(NULL)"
       },
       {
         "letter": "D",
         "text": "COUNT_MISSING(member_id)"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "explanation": "COUNT_IF with the IS NULL predicate counts rows where member_id is null, returning the total count of missing values."
   },
   {
@@ -1399,18 +1402,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Flattens arrays into separate rows"
+        "text": "Compresses data"
       },
       {
         "letter": "C",
-        "text": "Compresses data"
+        "text": "Flattens arrays into separate rows"
       },
       {
         "letter": "D",
         "text": "Encrypts columns"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "The explode function transforms an array column into separate rows, one element per row, useful for unnesting complex data structures."
   },
   {
@@ -1429,14 +1432,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "DENSE_RANK()"
+        "text": "NTILE()"
       },
       {
         "letter": "D",
-        "text": "NTILE()"
+        "text": "DENSE_RANK()"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "explanation": "DENSE_RANK() assigns ranks without gaps, so if two rows tie for rank 1, the next rank is 2. ROW_NUMBER() always increments."
   },
   {
@@ -1477,19 +1480,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "array[index] with getitem(array, index)"
+        "text": "ARRAY_FETCH(array, index)"
       },
       {
         "letter": "C",
-        "text": "ELEMENT_AT(array, index)"
+        "text": "FETCH_ARRAY()"
       },
       {
         "letter": "D",
-        "text": "FETCH_ARRAY()"
+        "text": "ELEMENT_AT(array, index)"
       }
     ],
-    "correctAnswer": "C",
-    "explanation": "ELEMENT_AT extracts values from arrays or maps at specified indices or keys, returning the element or null if index is out of bounds."
+    "correctAnswer": "D",
+    "explanation": "element_at uses 1-based positions for arrays, and keys for maps. With ANSI mode on, an array index out of range raises an error. try_element_at returns null."
   },
   {
     "id": 58,
@@ -1507,14 +1510,14 @@ export const questions: Question[] = [
       },
       {
         "letter": "C",
-        "text": "No rows produced"
+        "text": "Error is thrown"
       },
       {
         "letter": "D",
-        "text": "Error is thrown"
+        "text": "No rows produced"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "D",
     "explanation": "Explode produces no rows for empty arrays, effectively filtering them out during unnesting operations."
   },
   {
@@ -1525,22 +1528,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "TRANSFORM()"
-      },
-      {
-        "letter": "B",
         "text": "MAP()"
       },
       {
-        "letter": "C",
+        "letter": "B",
         "text": "APPLY()"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "FOREACH()"
+      },
+      {
+        "letter": "D",
+        "text": "TRANSFORM()"
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "D",
     "explanation": "The TRANSFORM() function applies a given expression to each element in an array, returning a new array with transformed values."
   },
   {
@@ -1581,18 +1584,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "WITH"
+        "text": "CREATE TEMP"
       },
       {
         "letter": "C",
-        "text": "CREATE TEMP"
+        "text": "WITH"
       },
       {
         "letter": "D",
         "text": "DECLARE"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "The WITH clause defines CTEs, allowing you to define reusable subqueries within a query for better readability and reusability."
   },
   {
@@ -1603,11 +1606,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Improves query execution speed always"
+        "text": "Improves readability and allows reusing subqueries without duplication"
       },
       {
         "letter": "B",
-        "text": "Improves readability and allows reusing subqueries without duplication"
+        "text": "Improves query execution speed always"
       },
       {
         "letter": "C",
@@ -1618,7 +1621,7 @@ export const questions: Question[] = [
         "text": "Eliminates joins"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "CTEs improve code clarity by giving names to subqueries and enabling their reuse multiple times in the same query."
   },
   {
@@ -1629,22 +1632,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "ARRAY_JOIN()"
+        "text": "CONCAT(array1, array2)"
       },
       {
         "letter": "B",
-        "text": "CONCAT_WS()"
+        "text": "ARRAY_JOIN()"
       },
       {
         "letter": "C",
-        "text": "CONCAT(array1, array2)"
+        "text": "CONCAT_WS()"
       },
       {
         "letter": "D",
         "text": "APPEND()"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "explanation": "The CONCAT() function merges arrays together, combining all elements into a single array."
   },
   {
@@ -1659,18 +1662,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "JOIN"
+        "text": "MERGE"
       },
       {
         "letter": "C",
-        "text": "MERGE"
+        "text": "JOIN"
       },
       {
         "letter": "D",
         "text": "APPEND"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "JOIN combines rows from multiple tables based on matching conditions, while UNION stacks results vertically."
   },
   {
@@ -1685,18 +1688,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "INNER returns only matching rows; LEFT returns all from left table plus matches from right"
+        "text": "No functional difference"
       },
       {
         "letter": "C",
-        "text": "No functional difference"
+        "text": "INNER returns only matching rows; LEFT returns all from left table plus matches from right"
       },
       {
         "letter": "D",
         "text": "LEFT is deprecated"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "INNER JOIN returns rows where both tables match. LEFT JOIN returns all left table rows plus matching right rows (nulls for non-matches)."
   },
   {
@@ -1737,18 +1740,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "UPDATE to overwrite old values with new"
+        "text": "MERGE with matched update clause"
       },
       {
         "letter": "C",
-        "text": "MERGE with matched update clause"
+        "text": "UPDATE to overwrite old values with new"
       },
       {
         "letter": "D",
         "text": "REPLACE entire table"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "B",
     "explanation": "MERGE with an UPDATE clause in the MATCHED condition allows SCD Type 1 implementation, overwriting old values with new ones."
   },
   {
@@ -1789,18 +1792,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "MATCHED UPDATE old rows with is_current=false and INSERT new row with is_current=true"
-      },
-      {
-        "letter": "C",
         "text": "DELETE and INSERT"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "REPLACE table"
+      },
+      {
+        "letter": "D",
+        "text": "MATCHED UPDATE old rows with is_current=false and INSERT new row with is_current=true"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "SCD Type 2 MERGE logic marks existing rows as historical (is_current=false) and inserts new rows, creating a full audit trail."
   },
   {
@@ -1815,18 +1818,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "PARTITION BY within OVER clause"
-      },
-      {
-        "letter": "C",
         "text": "ORDER BY"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "ROWS BETWEEN"
+      },
+      {
+        "letter": "D",
+        "text": "PARTITION BY within OVER clause"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "PARTITION BY in the OVER clause defines logical groups for window calculations, while ORDER BY sorts within the window."
   },
   {
@@ -1841,18 +1844,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "The physical range of rows to include in the window calculation"
-      },
-      {
-        "letter": "C",
         "text": "Sort order only"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Partition boundaries"
+      },
+      {
+        "letter": "D",
+        "text": "The physical range of rows to include in the window calculation"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "ROWS BETWEEN specifies the frame size, determining which rows are included relative to the current row (e.g., UNBOUNDED PRECEDING to CURRENT ROW)."
   },
   {
@@ -1867,7 +1870,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "AGGREGATE()"
+        "text": "EXPLODE()"
       },
       {
         "letter": "C",
@@ -1875,11 +1878,11 @@ export const questions: Question[] = [
       },
       {
         "letter": "D",
-        "text": "All of the above"
+        "text": "SPLIT()"
       }
     ],
     "correctAnswer": "A",
-    "explanation": "The REDUCE() function in Spark SQL applies an aggregation function across array elements to produce a single result."
+    "explanation": "reduce combines the elements of an array into one value. aggregate is a synonym for it."
   },
   {
     "id": 73,
@@ -1889,11 +1892,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "STRING_TO_ARRAY()"
+        "text": "SPLIT(string, delimiter)"
       },
       {
         "letter": "B",
-        "text": "SPLIT(string, delimiter)"
+        "text": "STRING_TO_ARRAY()"
       },
       {
         "letter": "C",
@@ -1904,7 +1907,7 @@ export const questions: Question[] = [
         "text": "TOKENIZE()"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "The SPLIT() function separates a string by a delimiter (regex), returning an array of substrings."
   },
   {
@@ -1945,19 +1948,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "COALESCE() or ISNULL()"
+        "text": "DROP_NULL"
       },
       {
         "letter": "C",
-        "text": "DROP_NULL"
+        "text": "COALESCE() or IFNULL()"
       },
       {
         "letter": "D",
         "text": "NULLIFY()"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "COALESCE returns the first non-null value from a list, and ISNULL/IFNULL provide replacements for nulls."
+    "correctAnswer": "C",
+    "explanation": "COALESCE returns the first non-null value. IFNULL replaces a null with a second value."
   },
   {
     "id": 76,
@@ -1971,18 +1974,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Provides organized hierarchy for related fields and enables easy access"
-      },
-      {
-        "letter": "C",
         "text": "Speeds up all queries"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Replaces joins"
+      },
+      {
+        "letter": "D",
+        "text": "Provides organized hierarchy for related fields and enables easy access"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Struct columns group related fields together, improving code organization and enabling dot-notation access (e.g., address.city)."
   },
   {
@@ -1997,7 +2000,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "struct_name.field_name or GET_JSON_OBJECT()"
+        "text": "struct_name.field_name"
       },
       {
         "letter": "C",
@@ -2009,7 +2012,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Struct fields are accessed using dot notation (e.g., address.city) or functions like GET_JSON_OBJECT()."
+    "explanation": "Struct fields use dot notation, such as address.city. For a JSON string column, use the colon syntax or get_json_object."
   },
   {
     "id": 78,
@@ -2023,18 +2026,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "CONCAT_WS(separator, col1, col2, ...)"
+        "text": "MERGE_STRINGS()"
       },
       {
         "letter": "C",
-        "text": "MERGE_STRINGS()"
+        "text": "CONCAT_WS(separator, col1, col2, ...)"
       },
       {
         "letter": "D",
         "text": "CONCAT()"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "CONCAT_WS (concatenate with separator) joins strings with a specified delimiter, skipping nulls by default."
   },
   {
@@ -2049,18 +2052,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "UNION removes duplicates; UNION ALL keeps all rows including duplicates"
-      },
-      {
-        "letter": "C",
         "text": "UNION ALL is faster always"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "UNION handles nulls differently"
+      },
+      {
+        "letter": "D",
+        "text": "UNION removes duplicates; UNION ALL keeps all rows including duplicates"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "UNION applies DISTINCT to remove duplicate rows, while UNION ALL keeps all rows including exact duplicates."
   },
   {
@@ -2071,11 +2074,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "SELECT * FROM table"
+        "text": "JOIN a table to itself using aliases and matching conditions"
       },
       {
         "letter": "B",
-        "text": "JOIN a table to itself using aliases and matching conditions"
+        "text": "SELECT * FROM table"
       },
       {
         "letter": "C",
@@ -2086,7 +2089,7 @@ export const questions: Question[] = [
         "text": "CROSS JOIN only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "A self-join uses aliases (e.g., t1, t2) for the same table with conditions to relate rows within that table."
   },
   {
@@ -2127,18 +2130,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Filters groups after aggregation"
-      },
-      {
-        "letter": "C",
         "text": "Replaces WHERE"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Sorts results"
+      },
+      {
+        "letter": "D",
+        "text": "Filters groups after aggregation"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "HAVING filters aggregated results (groups), while WHERE filters individual rows before aggregation."
   },
   {
@@ -2149,11 +2152,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "SUM() with window function and ROWS BETWEEN"
+        "text": "Multiple self-joins"
       },
       {
         "letter": "B",
-        "text": "Multiple self-joins"
+        "text": "SUM() with window function and ROWS BETWEEN"
       },
       {
         "letter": "C",
@@ -2164,7 +2167,7 @@ export const questions: Question[] = [
         "text": "Cannot calculate running totals"
       }
     ],
-    "correctAnswer": "A",
+    "correctAnswer": "B",
     "explanation": "Window functions with SUM() and ROWS BETWEEN (e.g., UNBOUNDED PRECEDING TO CURRENT ROW) compute running totals efficiently."
   },
   {
@@ -2205,33 +2208,33 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Divides rows into n buckets and assigns bucket numbers"
+        "text": "Calculates percentiles"
       },
       {
         "letter": "C",
-        "text": "Calculates percentiles"
+        "text": "Divides rows into n buckets and assigns bucket numbers"
       },
       {
         "letter": "D",
         "text": "Removes nulls"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "NTILE(n) distributes rows into n equal-sized buckets (or as close as possible), useful for quartiles or percentiles."
   },
   {
     "id": 86,
-    "text": "How would you calculate the median value using window functions?",
+    "text": "How would you calculate the median value in Spark SQL?",
     "domain": "Domain 3: Data Processing & Transformations",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "MEDIAN() window function"
+        "text": "MODE()"
       },
       {
         "letter": "B",
-        "text": "PERCENTILE_CONT(0.5) or PERCENTILE_DISC(0.5)"
+        "text": "MEDIAN() or PERCENTILE_CONT(0.5)"
       },
       {
         "letter": "C",
@@ -2243,7 +2246,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "PERCENTILE_CONT(0.5) returns the exact 50th percentile (median), while PERCENTILE_DISC uses discrete values."
+    "explanation": "MEDIAN is equivalent to the 50th percentile and interpolates between the two middle values when needed."
   },
   {
     "id": 87,
@@ -2253,11 +2256,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "FLATTEN() only"
+        "text": "explode() function on array or map columns"
       },
       {
         "letter": "B",
-        "text": "explode() function on array or map columns"
+        "text": "FLATTEN() only"
       },
       {
         "letter": "C",
@@ -2268,7 +2271,7 @@ export const questions: Question[] = [
         "text": "No transformation possible"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "The explode() function unnests arrays and maps into separate rows, flattening nested JSON structures."
   },
   {
@@ -2279,11 +2282,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "EXPLODE()"
+        "text": "EXPLODE(map_column)"
       },
       {
         "letter": "B",
-        "text": "EXPLODE(map_column) or EXPLODE(struct_column)"
+        "text": "ELEMENT_AT()"
       },
       {
         "letter": "C",
@@ -2294,8 +2297,8 @@ export const questions: Question[] = [
         "text": "UNNEST()"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Exploding a map column produces one row per key-value pair with separate columns for key and value."
+    "correctAnswer": "A",
+    "explanation": "Exploding a map gives one row per entry, with a key column and a value column. Structs cannot be exploded."
   },
   {
     "id": 89,
@@ -2335,18 +2338,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "To create Cartesian product of all row combinations"
-      },
-      {
-        "letter": "C",
         "text": "For most queries"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Never in production"
+      },
+      {
+        "letter": "D",
+        "text": "To create Cartesian product of all row combinations"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "CROSS JOIN produces a Cartesian product, matching every row from the left table with every row from the right, typically used for generating combinations."
   },
   {
@@ -2387,18 +2390,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Cleansing and normalization (lowercase, trim, date formatting)"
-      },
-      {
-        "letter": "C",
         "text": "Sampling"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Compression"
+      },
+      {
+        "letter": "D",
+        "text": "Cleansing and normalization (lowercase, trim, date formatting)"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Standardization transformations ensure consistent formatting across data sources for comparison and joins."
   },
   {
@@ -2451,7 +2454,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "A",
-    "explanation": "Cluster pools pre-provision clusters for faster attachment, ideal for recurring automated jobs that need low latency."
+    "explanation": "Pools keep idle instances ready, so clusters start faster. Serverless compute is now the usual choice when fast startup matters."
   },
   {
     "id": 95,
@@ -2461,7 +2464,7 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "VACUUM was run, removing old transaction logs"
+        "text": "VACUUM removed the old data files"
       },
       {
         "letter": "B",
@@ -2477,7 +2480,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "A",
-    "explanation": "VACUUM removes unreferenced files and old transaction logs, making historical data inaccessible for time travel queries."
+    "explanation": "Time travel needs the data files for a version. VACUUM removes files past the retention period, 7 days by default."
   },
   {
     "id": 96,
@@ -2491,23 +2494,23 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Try-catch blocks with logging, alerting, and graceful failure modes"
-      },
-      {
-        "letter": "C",
         "text": "Fail fast without notification"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Manual intervention always"
+      },
+      {
+        "letter": "D",
+        "text": "Try-catch blocks with logging, alerting, and graceful failure modes"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Production pipelines require comprehensive error handling with logging, monitoring, and alerts to enable quick resolution."
   },
   {
     "id": 97,
-    "text": "Which Databricks Jobs feature enables automated retry on failure?",
+    "text": "Which Lakeflow Jobs feature reruns a task automatically when it fails?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2517,19 +2520,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Max retries configuration with exponential backoff"
-      },
-      {
-        "letter": "C",
         "text": "Cluster pools"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "No retry capability"
+      },
+      {
+        "letter": "D",
+        "text": "Retries configured on the task"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Jobs support configurable max retries with exponential backoff, automatically re-running failed tasks until success or max attempts."
+    "correctAnswer": "D",
+    "explanation": "You set how many times a task is retried. Many errors are temporary and clear on a retry."
   },
   {
     "id": 98,
@@ -2565,11 +2568,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Manual checks only"
+        "text": "Metrics API, alerts on failure/timeout, and execution logs"
       },
       {
         "letter": "B",
-        "text": "Metrics API, alerts on failure/timeout, and execution logs"
+        "text": "Manual checks only"
       },
       {
         "letter": "C",
@@ -2580,7 +2583,7 @@ export const questions: Question[] = [
         "text": "Email notifications only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Production monitoring uses Databricks Metrics API, configured alerts for failures and timeouts, and detailed execution logs."
   },
   {
@@ -2595,7 +2598,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Cron schedule (0 9 * * * for 9 AM daily)"
+        "text": "A scheduled trigger, such as Quartz cron 0 0 9 * * ? for 9 AM daily"
       },
       {
         "letter": "C",
@@ -2607,7 +2610,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Cron schedules specify recurrence patterns; \"0 9 * * *\" runs every day at 9 AM in the workspace timezone."
+    "explanation": "Databricks schedules use Quartz cron syntax, which starts with a seconds field. A five-field Unix expression is not valid."
   },
   {
     "id": 101,
@@ -2617,11 +2620,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "File size only"
+        "text": "Row counts, null percentages, schema validation, and outlier detection"
       },
       {
         "letter": "B",
-        "text": "Row counts, null percentages, schema validation, and outlier detection"
+        "text": "File size only"
       },
       {
         "letter": "C",
@@ -2632,34 +2635,34 @@ export const questions: Question[] = [
         "text": "File naming only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Production data quality gates validate schema, row counts, nulls, and outliers to catch issues before downstream consumption."
   },
   {
     "id": 102,
-    "text": "How are Databricks Workflows different from standard SQL jobs?",
+    "text": "How do Lakeflow Jobs differ from running a single SQL query on a schedule?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "No difference"
+        "text": "Jobs orchestrate many tasks with dependencies and notifications"
       },
       {
         "letter": "B",
-        "text": "Workflows support multi-task orchestration with dependencies and notifications"
+        "text": "No difference"
       },
       {
         "letter": "C",
-        "text": "Workflows are slower"
+        "text": "Jobs are slower"
       },
       {
         "letter": "D",
-        "text": "Workflows cannot handle errors"
+        "text": "Jobs cannot handle errors"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Databricks Workflows (Jobs 2.0) provide multi-task DAGs, task dependencies, per-task retries, and rich notifications."
+    "correctAnswer": "A",
+    "explanation": "Lakeflow Jobs (formerly Databricks Workflows) run task graphs with retries, conditions, loops and notifications."
   },
   {
     "id": 103,
@@ -2669,11 +2672,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Slows down execution"
+        "text": "Define execution order and data flow, ensuring tasks run in proper sequence"
       },
       {
         "letter": "B",
-        "text": "Define execution order and data flow, ensuring tasks run in proper sequence"
+        "text": "Slows down execution"
       },
       {
         "letter": "C",
@@ -2684,7 +2687,7 @@ export const questions: Question[] = [
         "text": "For documentation only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Task dependencies ensure pipelines execute in correct order, with downstream tasks receiving outputs from upstream tasks."
   },
   {
@@ -2699,19 +2702,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Use job clusters with cluster pools for faster provisioning"
+        "text": "Manual cluster management"
       },
       {
         "letter": "C",
-        "text": "Manual cluster management"
+        "text": "Use job clusters with cluster pools for faster provisioning"
       },
       {
         "letter": "D",
         "text": "Not possible"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Cluster pools maintain idle clusters for quick reuse, reducing startup time from minutes to seconds for production jobs."
+    "correctAnswer": "C",
+    "explanation": "Pools keep idle instances ready for job clusters. Serverless jobs avoid cluster startup altogether."
   },
   {
     "id": 105,
@@ -2721,11 +2724,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Ignore new columns"
+        "text": "Enable mergeSchema=true and validate against expectations"
       },
       {
         "letter": "B",
-        "text": "Enable mergeSchema=true and validate against expectations"
+        "text": "Ignore new columns"
       },
       {
         "letter": "C",
@@ -2736,7 +2739,7 @@ export const questions: Question[] = [
         "text": "Fail without handling"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Production pipelines should enable schema evolution with validation, logging changes for auditing and downstream impact analysis."
   },
   {
@@ -2773,11 +2776,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "No alerting needed"
+        "text": "Multi-channel alerts (email, Slack) on failure/timeout with severity levels"
       },
       {
         "letter": "B",
-        "text": "Multi-channel alerts (email, Slack) on failure/timeout with severity levels"
+        "text": "No alerting needed"
       },
       {
         "letter": "C",
@@ -2788,7 +2791,7 @@ export const questions: Question[] = [
         "text": "Alerts once per week"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Critical pipeline alerts should be immediate, multi-channel, and severity-based to enable fast incident response."
   },
   {
@@ -2815,11 +2818,11 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "C",
-    "explanation": "Databricks Repos support clone and pull, but merging pull requests requires the external Git hosting service (GitHub, GitLab, etc.)."
+    "explanation": "You commit and push from a Git folder, then create and merge the pull request with your Git provider. Git folders can also merge branches directly."
   },
   {
     "id": 109,
-    "text": "What main benefit does Repos offer for collaborative development?",
+    "text": "What main benefit do Git folders offer for collaborative development?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2829,19 +2832,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Working with multiple development branches and version control"
+        "text": "Automatic testing"
       },
       {
         "letter": "C",
-        "text": "Automatic testing"
+        "text": "Working with multiple development branches and version control"
       },
       {
         "letter": "D",
         "text": "No benefit over shared notebooks"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Repos enables branching, conflict resolution, and versioning, supporting team-based development with rollback capabilities."
+    "correctAnswer": "C",
+    "explanation": "Git folders (formerly Databricks Repos) support branches, conflict resolution and version history."
   },
   {
     "id": 110,
@@ -2855,23 +2858,23 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "REST API or Databricks CLI with Git-based CI/CD tools"
-      },
-      {
-        "letter": "C",
         "text": "No CI/CD available"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Direct UI changes in production"
+      },
+      {
+        "letter": "D",
+        "text": "REST API or Databricks CLI with Git-based CI/CD tools"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "D",
     "explanation": "Databricks jobs can be deployed via REST API or CLI, integrating with GitHub Actions, GitLab CI, or other CI/CD platforms."
   },
   {
     "id": 111,
-    "text": "What is the purpose of Asset Bundles (DABs) in Databricks?",
+    "text": "What is the purpose of Declarative Automation Bundles in Databricks?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2881,33 +2884,33 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Define infrastructure-as-code for jobs, pipelines, and resources in YAML"
-      },
-      {
-        "letter": "C",
         "text": "Cluster management only"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Not recommended"
+      },
+      {
+        "letter": "D",
+        "text": "Define infrastructure-as-code for jobs, pipelines, and resources in YAML"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Asset Bundles provide YAML-based IaC for defining Databricks jobs, pipelines, SQL dashboards, and models for reproducible deployments."
+    "correctAnswer": "D",
+    "explanation": "Declarative Automation Bundles (formerly Databricks Asset Bundles) define jobs, pipelines and other resources in YAML for repeatable deployment."
   },
   {
     "id": 112,
-    "text": "How do you deploy a Databricks Workflow using Asset Bundles?",
+    "text": "How do you deploy a Lakeflow Job with Declarative Automation Bundles?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Manual UI clicks"
+        "text": "Define in YAML and deploy with `databricks bundle deploy`"
       },
       {
         "letter": "B",
-        "text": "Define in YAML and deploy with `databricks bundle deploy`"
+        "text": "Manual UI clicks"
       },
       {
         "letter": "C",
@@ -2915,15 +2918,15 @@ export const questions: Question[] = [
       },
       {
         "letter": "D",
-        "text": "Cannot use bundles for workflows"
+        "text": "Bundles cannot deploy jobs"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Asset Bundles define jobs/pipelines in YAML with the `databricks bundle deploy` command for consistent, version-controlled deployments."
+    "correctAnswer": "A",
+    "explanation": "Define the job in YAML, then run databricks bundle deploy for the chosen target."
   },
   {
     "id": 113,
-    "text": "What is the benefit of defining environments in Asset Bundles?",
+    "text": "What is the benefit of defining targets in a Declarative Automation Bundle?",
     "domain": "Domain 4: Productionizing Pipelines",
     "level": "associate",
     "options": [
@@ -2933,19 +2936,19 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Support different configs (dev/staging/prod) with single YAML source"
-      },
-      {
-        "letter": "C",
         "text": "Slower deployment"
       },
       {
-        "letter": "D",
+        "letter": "C",
         "text": "Not supported"
+      },
+      {
+        "letter": "D",
+        "text": "Support different configs (dev/staging/prod) with single YAML source"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Environments in DABs allow parameterized configs for different stages, reducing duplication and enabling safe promotion."
+    "correctAnswer": "D",
+    "explanation": "Each target sets its own workspace and variable values, so one codebase serves dev, staging and prod."
   },
   {
     "id": 114,
@@ -2959,7 +2962,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Use Repos with branch configuration and auto-sync"
+        "text": "Deploy from Git with a bundle in a CI/CD pipeline"
       },
       {
         "letter": "C",
@@ -2971,7 +2974,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Jobs can reference Databricks Repos with specific branches, automatically picking up the latest committed code."
+    "explanation": "A CI/CD pipeline deploys the reviewed code from Git, so production matches the main branch."
   },
   {
     "id": 115,
@@ -3011,18 +3014,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Single source of truth with unified access controls and governance"
+        "text": "Multiple data warehouses"
       },
       {
         "letter": "C",
-        "text": "Multiple data warehouses"
+        "text": "Single source of truth with unified access controls and governance"
       },
       {
         "letter": "D",
         "text": "No solution available"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "The lakehouse provides a single governed source of truth accessed by all teams, eliminating silos and inconsistencies."
   },
   {
@@ -3037,18 +3040,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "ACID-compliant transactions with schema enforcement"
+        "text": "No data quality improvements"
       },
       {
         "letter": "C",
-        "text": "No data quality improvements"
+        "text": "ACID-compliant transactions with schema enforcement"
       },
       {
         "letter": "D",
         "text": "Requires external validation only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Delta Lake's ACID transactions and schema enforcement prevent data corruption and enforce data contracts compared to raw data lakes."
   },
   {
@@ -3059,11 +3062,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Slows down innovation"
+        "text": "Ensure data quality, compliance, privacy, and secure access across the organization"
       },
       {
         "letter": "B",
-        "text": "Ensure data quality, compliance, privacy, and secure access across the organization"
+        "text": "Slows down innovation"
       },
       {
         "letter": "C",
@@ -3074,7 +3077,7 @@ export const questions: Question[] = [
         "text": "Documentation only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Data governance provides frameworks for quality, compliance, and security while enabling innovation through clear policies."
   },
   {
@@ -3105,7 +3108,7 @@ export const questions: Question[] = [
   },
   {
     "id": 120,
-    "text": "What is a data quality expectation in Databricks Lakehouse Flow?",
+    "text": "What is a data quality expectation in a Lakeflow pipeline?",
     "domain": "Domain 5: Data Governance & Quality",
     "level": "associate",
     "options": [
@@ -3115,7 +3118,7 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Enforceable rules on columns validated at ingestion, failing pipelines on violations"
+        "text": "A rule checked on each row that can warn, drop the row or fail the update"
       },
       {
         "letter": "C",
@@ -3127,7 +3130,7 @@ export const questions: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "Lakehouse Flow expectations define quality thresholds (non-null, range, etc.) and fail pipelines if data doesn't meet standards."
+    "explanation": "The default action is warn: the invalid row is kept and counted. Drop and fail must be chosen."
   },
   {
     "id": 121,
@@ -3141,18 +3144,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Lineage API and workspace UI showing upstream/downstream dependencies"
+        "text": "Not possible"
       },
       {
         "letter": "C",
-        "text": "Not possible"
+        "text": "Lineage API and workspace UI showing upstream/downstream dependencies"
       },
       {
         "letter": "D",
         "text": "Requires external tools only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Databricks provides built-in lineage tracking through the API and UI, visualizing data flow through pipelines."
   },
   {
@@ -3193,18 +3196,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Cleansing, validation, deduplication, and joining Bronze data"
+        "text": "Final business logic"
       },
       {
         "letter": "C",
-        "text": "Final business logic"
+        "text": "Cleansing, validation, deduplication, and joining Bronze data"
       },
       {
         "letter": "D",
         "text": "Reporting only"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Silver layer cleans and standardizes Bronze data, removing duplicates and preparing for downstream analytics."
   },
   {
@@ -3215,22 +3218,22 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Bronze"
+        "text": "Gold"
       },
       {
         "letter": "B",
-        "text": "Silver"
+        "text": "Bronze"
       },
       {
         "letter": "C",
-        "text": "Gold"
+        "text": "Silver"
       },
       {
         "letter": "D",
         "text": "All layers equally"
       }
     ],
-    "correctAnswer": "C",
+    "correctAnswer": "A",
     "explanation": "Gold contains refined, aggregated data optimized for reporting, BI, and end-user queries."
   },
   {
@@ -3267,11 +3270,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Applies encryption"
+        "text": "Filters rows based on user attributes, restricting view of sensitive data"
       },
       {
         "letter": "B",
-        "text": "Filters rows based on user attributes, restricting view of sensitive data"
+        "text": "Applies encryption"
       },
       {
         "letter": "C",
@@ -3282,7 +3285,7 @@ export const questions: Question[] = [
         "text": "Only for administrators"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Row filters dynamically hide rows based on user attributes (e.g., show only data where region = user_region)."
   },
   {
@@ -3293,11 +3296,11 @@ export const questions: Question[] = [
     "options": [
       {
         "letter": "A",
-        "text": "Not supported"
+        "text": "Replace sensitive values (SSN, salary) with masked versions for unauthorized users"
       },
       {
         "letter": "B",
-        "text": "Replace sensitive values (SSN, salary) with masked versions for unauthorized users"
+        "text": "Not supported"
       },
       {
         "letter": "C",
@@ -3308,7 +3311,7 @@ export const questions: Question[] = [
         "text": "Prevents all access"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "A",
     "explanation": "Column masks replace PII values (e.g., XXX-XX-1234 for SSN) for users without specific permissions."
   },
   {
@@ -3323,18 +3326,18 @@ export const questions: Question[] = [
       },
       {
         "letter": "B",
-        "text": "Securely share Delta tables across organizations without copying data"
+        "text": "Internal sharing only"
       },
       {
         "letter": "C",
-        "text": "Internal sharing only"
+        "text": "Securely share Delta tables across organizations without copying data"
       },
       {
         "letter": "D",
         "text": "Not recommended"
       }
     ],
-    "correctAnswer": "B",
+    "correctAnswer": "C",
     "explanation": "Delta Sharing provides a standardized protocol for sharing select tables with external partners, maintaining data control."
   },
   {
@@ -3365,17 +3368,17 @@ export const questions: Question[] = [
   },
   {
     "id": 130,
-    "text": "Which Lakehouse Flow feature helps identify data quality issues?",
+    "text": "Which Lakeflow pipelines feature helps identify data quality issues?",
     "domain": "Domain 5: Data Governance & Quality",
     "level": "associate",
     "options": [
       {
         "letter": "A",
-        "text": "Only metadata"
+        "text": "Expectations, with results recorded in the event log and shown in the UI"
       },
       {
         "letter": "B",
-        "text": "Expectations with rule violations logged and visualized in UI"
+        "text": "Only metadata"
       },
       {
         "letter": "C",
@@ -3386,8 +3389,8 @@ export const questions: Question[] = [
         "text": "Manual inspection only"
       }
     ],
-    "correctAnswer": "B",
-    "explanation": "Lakehouse Flow tracks expectation violations per table version, enabling root cause analysis and data quality trending."
+    "correctAnswer": "A",
+    "explanation": "Expectation metrics are written to the pipeline event log, so you can follow quality over time."
   },
   {
     "id": 131,
@@ -7292,5 +7295,5 @@ export const questions: Question[] = [
 ];
 
 export const questionsById: Record<number, Question> = Object.fromEntries(
-  questions.map(q => [q.id, q])
+  [...questions, ...questionsAug2026].map(q => [q.id, q])
 );

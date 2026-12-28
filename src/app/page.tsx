@@ -9,6 +9,14 @@ export default function Home() {
           Practice mock exams for Data Engineer Associate &amp; Professional certifications
         </p>
 
+        <Link
+          href="/study"
+          className="block bg-blue-600 text-white rounded-xl shadow-sm hover:bg-blue-700 transition-colors p-6 mb-8"
+        >
+          <span className="block text-lg font-semibold">Associate study guide and cheat sheets</span>
+          <span className="block text-sm mt-1">All 7 sections of the guide updated August 6, 2026 →</span>
+        </Link>
+
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {mockTests.map((test) => (
             <Link
@@ -28,6 +36,7 @@ export default function Home() {
                 </span>
               </div>
               <h2 className="text-lg font-semibold text-gray-900 mb-2">{test.name}</h2>
+              {test.note && <p className="text-sm text-gray-700 mb-2">{test.note}</p>}
               <div className="space-y-1 text-sm text-gray-500">
                 <p>{test.totalQuestions} questions</p>
                 <p>Pass rate: {Math.round(test.passingRate * 100)}%</p>

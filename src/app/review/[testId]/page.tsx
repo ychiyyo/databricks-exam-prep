@@ -163,6 +163,16 @@ export default function ReviewPage({ params }: { params: Promise<{ testId: strin
                 <p className="text-sm text-blue-800">
                   <span className="font-semibold">Explanation:</span> {question.explanation}
                 </p>
+                {question.source && (
+                  <a
+                    href={question.source}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-block mt-2 text-sm font-medium text-blue-700 underline"
+                  >
+                    Read the official docs
+                  </a>
+                )}
               </div>
             </div>
           ))}

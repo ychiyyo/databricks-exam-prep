@@ -135,7 +135,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
         </aside>
 
         {/* Question Area */}
-        <main className="flex-1 p-6 md:p-10">
+        <main className="flex-1 min-w-0 p-4 md:p-10">
           <div className="max-w-3xl">
             {/* Mobile question selector */}
             <div className="md:hidden mb-4 flex items-center justify-between">
@@ -165,7 +165,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
                 </span>
               </div>
 
-              <h2 className="text-lg font-medium text-gray-900 mb-6 leading-relaxed">
+              <h2 className="text-lg font-medium text-gray-900 mb-6 leading-relaxed [overflow-wrap:anywhere]">
                 {currentQuestion.text}
               </h2>
 
@@ -187,7 +187,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
                       onChange={() => selectAnswer(currentQuestion.id, opt.letter)}
                       className="mt-0.5 w-4 h-4 text-blue-600"
                     />
-                    <span className="text-gray-800">
+                    <span className="min-w-0 text-gray-800 [overflow-wrap:anywhere]">
                       <span className="font-medium">{opt.letter})</span> {opt.text}
                     </span>
                   </label>
