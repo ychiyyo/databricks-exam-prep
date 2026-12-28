@@ -2,8 +2,8 @@
 
 import { useEffect, useState, use } from "react";
 import { useRouter } from "next/navigation";
-import { SHUFFLED_ID, getTestById, getTestQuestions } from "../../../data/tests";
-import { clearShuffledIds, currentShuffledIds, drawShuffledIds } from "../../../lib/shuffle";
+import { getTestById, getTestQuestions } from "../../../data/tests";
+import { clearIds, currentIds, drawIds, isDrawn } from "../../../lib/shuffle";
 import type { Question } from "../../../data/questions";
 import { saveAttempt } from "../../../lib/history";
 
@@ -11,7 +11,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
   const { testId } = use(params);
   const router = useRouter();
   const test = getTestById(testId);
-  const isShuffled = testId === SHUFFLED_ID;
+  const isShuffled = isDrawn(testId);
   const [shuffledIds, setShuffledIds] = useState<number[]>([]);
   const questions = test ? getTestQuestions(test, isShuffled ? shuffledIds : undefined) : [];
 
@@ -21,7 +21,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
 
   // Load saved answers from sessionStorage
   useEffect(() => {
-    if (isShuffled) setShuffledIds(currentShuffledIds());
+    if (isShuffled) setShuffledIds(currentIds(testId));
     const saved = sessionStorage.getItem(`exam-${testId}`);
     if (saved) {
       try {
@@ -54,11 +54,11 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
   }
 
   function reshuffle() {
-    if (answeredCount > 0 && !window.confirm("Draw new questions? Your current answers will be cleared.")) return;
+    if (answeredCount > 0 && !window.confirm("Shuffle the questions? Your current answers will be cleared.")) return;
     sessionStorage.removeItem(`exam-${testId}`);
     setAnswers({});
     setCurrentIndex(0);
-    setShuffledIds(drawShuffledIds());
+    setShuffledIds(drawIds(testId));
   }
 
   function handleSubmit() {
@@ -86,7 +86,7 @@ export default function ExamPage({ params }: { params: Promise<{ testId: string 
 
     sessionStorage.setItem(`exam-${testId}-answers`, JSON.stringify(answers));
     sessionStorage.removeItem(`exam-${testId}`);
-    if (isShuffled) clearShuffledIds();
+    if (isShuffled) clearIds(testId);
     router.push(`/review/${testId}?attemptId=${attemptId}`);
   }
 

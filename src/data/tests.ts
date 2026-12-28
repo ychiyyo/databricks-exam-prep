@@ -1,5 +1,6 @@
 import { questionsById } from "./questions";
 import { aug2026Order } from "./questions-aug-2026";
+import { studySections } from "./study";
 
 export type MockTest = {
   id: string;
@@ -27,7 +28,7 @@ export const mockTests: MockTest[] = [
     id: SHUFFLED_ID,
     name: "Shuffled Mock Exam",
     level: "associate",
-    questionIds: [], // drawn for each attempt by drawShuffledIds
+    questionIds: [], // drawn for each attempt, see lib/shuffle.ts
     passingRate: 0.75,
     totalQuestions: 45,
     note: "A new random mix from all the tests, weighted to the current exam sections",
@@ -61,8 +62,24 @@ export const mockTests: MockTest[] = [
   },
 ];
 
+export const SECTION_EXAM_SIZE = 50;
+
+// One practice exam per exam guide section. They are linked from the study guide, not the home page.
+export const sectionTests: MockTest[] = studySections.map((s) => ({
+  id: `section-${s.number}`,
+  name: `Section ${s.number} Practice: ${s.title}`,
+  level: "associate",
+  questionIds: [], // drawn for each attempt, see lib/shuffle.ts
+  passingRate: 0.75,
+  totalQuestions: SECTION_EXAM_SIZE,
+}));
+
+export function sectionOfTest(testId: string): string | undefined {
+  return sectionTests.some((t) => t.id === testId) ? testId.slice("section-".length) : undefined;
+}
+
 export function getTestById(id: string): MockTest | undefined {
-  return mockTests.find(t => t.id === id);
+  return [...mockTests, ...sectionTests].find(t => t.id === id);
 }
 
 export function getTestQuestions(test: MockTest, ids: number[] = test.questionIds) {

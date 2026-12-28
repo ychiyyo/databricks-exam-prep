@@ -17,7 +17,7 @@ export default function StudyPage() {
           All cheat sheets
         </Link>
         <Link href="/exam/associate-aug-2026" className="px-5 py-2 bg-white text-gray-900 border border-gray-300 rounded-lg font-medium hover:bg-gray-50">
-          Take the matching mock exam
+          Take the full mock exam (45 questions, all sections)
         </Link>
       </div>
 
