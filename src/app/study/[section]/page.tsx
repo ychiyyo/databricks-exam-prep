@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Markdown from "../../../components/Markdown";
 import { getStudySection, studySections } from "../../../data/study";
+import { SECTION_EXAM_SIZE } from "../../../data/tests";
 
 export const dynamicParams = false;
 
@@ -24,6 +25,12 @@ export default async function StudySectionPage({ params }: { params: Promise<{ s
       <Link href="/study" className="text-sm text-blue-600 hover:underline">← Study guide</Link>
       <h1 className="text-2xl font-bold text-gray-900 mt-2">{s.title}</h1>
       <p className="text-gray-600 mb-4">Section {s.number} · {s.weight}% of the exam</p>
+      <Link
+        href={`/exam/section-${s.number}`}
+        className="inline-block px-5 py-2 mb-5 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700"
+      >
+        Take a {SECTION_EXAM_SIZE}-question exam on this section
+      </Link>
       <nav className="flex gap-4 text-sm font-medium text-blue-600 mb-6">
         <a href="#notes" className="hover:underline">Notes</a>
         <a href="#cheat-sheet" className="hover:underline">Cheat sheet</a>
@@ -48,10 +55,18 @@ export default async function StudySectionPage({ params }: { params: Promise<{ s
           ))}
         </div>
       </section>
+      <Link
+        href={`/exam/section-${s.number}`}
+        className="inline-block px-5 py-2 mb-8 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700"
+      >
+        Take a {SECTION_EXAM_SIZE}-question exam on this section
+      </Link>
       {next && (
+        <div>
         <Link href={`/study/${next.number}`} className="font-medium text-blue-600 hover:underline">
           Next: {next.title} →
         </Link>
+        </div>
       )}
     </main>
   );

@@ -1,4 +1,5 @@
 import { questionsAug2026 } from "./questions-aug-2026";
+import { sectionQuestions } from "./questions-sections";
 
 export type Question = {
   id: number;
@@ -3502,5 +3503,5 @@ export const questions: Question[] = [
 ];
 
 export const questionsById: Record<number, Question> = Object.fromEntries(
-  [...questions, ...questionsAug2026].map(q => [q.id, q])
+  [...questions, ...questionsAug2026, ...sectionQuestions].map(q => [q.id, q])
 );
