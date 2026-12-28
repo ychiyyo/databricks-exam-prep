@@ -27,7 +27,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "Serverless SQL warehouses start fastest and autoscale quickly when queries queue.",
-    "source": "https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-types"
+    "source": "https://docs.databricks.com/aws/en/compute/sql-warehouse/warehouse-types",
+    "objective": "1.2"
   },
   {
     "id": 302,
@@ -54,7 +55,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "The control plane hosts backend services and the web app. Classic compute runs in your cloud account.",
-    "source": "https://docs.databricks.com/aws/en/getting-started/high-level-architecture"
+    "source": "https://docs.databricks.com/aws/en/getting-started/high-level-architecture",
+    "objective": "1.1"
   },
   {
     "id": 303,
@@ -81,7 +83,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "Automated workloads cost significantly less on jobs compute than on all-purpose compute.",
-    "source": "https://docs.databricks.com/aws/en/lakehouse-architecture/cost-optimization/best-practices"
+    "source": "https://docs.databricks.com/aws/en/lakehouse-architecture/cost-optimization/best-practices",
+    "objective": "1.2"
   },
   {
     "id": 304,
@@ -108,7 +111,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "COPY INTO is idempotent. Loaded files are skipped even if they were modified. Set the force copy option to reload them.",
-    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into"
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/delta-copy-into",
+    "objective": "2.2"
   },
   {
     "id": 305,
@@ -135,7 +139,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "The default mode without a schema is addNewColumns. Run the stream as a job with retries so it restarts by itself.",
-    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema"
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+    "objective": "2.3"
   },
   {
     "id": 306,
@@ -162,7 +167,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "rescue keeps the schema fixed and writes new columns to the rescued data column. none also keeps running, but it ignores new columns.",
-    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema"
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+    "objective": "2.3"
   },
   {
     "id": 307,
@@ -189,7 +195,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "When you provide a schema, the default mode is none. New columns are not rescued unless rescuedDataColumn is set.",
-    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema"
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema",
+    "objective": "2.3"
   },
   {
     "id": 308,
@@ -216,7 +223,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "AvailableNow processes everything that arrived before the query started, then stops. The checkpoint tracks which files are done.",
-    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production"
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/production",
+    "objective": "2.3"
   },
   {
     "id": 309,
@@ -243,7 +251,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "File events need a one-time permission setup and have the lowest cost for most workloads.",
-    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/best-practices"
+    "source": "https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/best-practices",
+    "objective": "2.3"
   },
   {
     "id": 310,
@@ -270,7 +279,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "Managed connectors are configured, not coded. They handle incremental reads and are governed by Unity Catalog.",
-    "source": "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/"
+    "source": "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/",
+    "objective": "2.4"
   },
   {
     "id": 311,
@@ -297,7 +307,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "Managed connectors let you choose objects, destination and schedule, but not the ingestion process.",
-    "source": "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/faq"
+    "source": "https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/faq",
+    "objective": "2.4"
   },
   {
     "id": 312,
@@ -324,7 +335,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "JDBC reads use a single thread by default. These four options split the read into parallel queries.",
-    "source": "https://docs.databricks.com/aws/en/connect/jdbc-connection"
+    "source": "https://docs.databricks.com/aws/en/connect/jdbc-connection",
+    "objective": "2.5"
   },
   {
     "id": 313,
@@ -351,7 +363,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "Under ANSI mode a plain CAST raises an error on malformed input, even inside COALESCE. TRY_CAST returns null.",
-    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-ansi-compliance"
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-ansi-compliance",
+    "objective": "3.1"
   },
   {
     "id": 314,
@@ -377,7 +390,8 @@ export const questionsAug2026: Question[] = [
       }
     ],
     "correctAnswer": "D",
-    "explanation": "union matches columns by position, and unionAll behaves the same way. unionByName matches by name."
+    "explanation": "union matches columns by position, and unionAll behaves the same way. unionByName matches by name.",
+    "objective": "3.2"
   },
   {
     "id": 315,
@@ -404,7 +418,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "explode drops rows whose array is null or empty. explode_outer keeps them with a null item.",
-    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/explode"
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/functions/explode",
+    "objective": "3.3"
   },
   {
     "id": 316,
@@ -430,7 +445,8 @@ export const questionsAug2026: Question[] = [
       }
     ],
     "correctAnswer": "B",
-    "explanation": "dropDuplicates keeps an arbitrary row per key. A window function makes the choice explicit."
+    "explanation": "dropDuplicates keeps an arbitrary row per key. A window function makes the choice explicit.",
+    "objective": "3.4"
   },
   {
     "id": 317,
@@ -456,7 +472,8 @@ export const questionsAug2026: Question[] = [
       }
     ],
     "correctAnswer": "A",
-    "explanation": "An approximate count uses far less memory and time than an exact distinct count."
+    "explanation": "An approximate count uses far less memory and time than an exact distinct count.",
+    "objective": "3.4"
   },
   {
     "id": 318,
@@ -483,7 +500,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "This setting controls partitions after DataFrame and SQL shuffles. It can be set to auto. spark.default.parallelism applies to RDD operations.",
-    "source": "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page"
+    "source": "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+    "objective": "3.5"
   },
   {
     "id": 319,
@@ -510,7 +528,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "The hinted side is broadcast regardless of the threshold. Setting the threshold to -1 turns automatic broadcast off.",
-    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints"
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-hints",
+    "objective": "3.5"
   },
   {
     "id": 320,
@@ -537,7 +556,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "Materialized views store results and reflect source changes on refresh. Streaming tables process each row once.",
-    "source": "https://docs.databricks.com/aws/en/data-engineering/tables-views"
+    "source": "https://docs.databricks.com/aws/en/data-engineering/tables-views",
+    "objective": "3.6"
   },
   {
     "id": 321,
@@ -564,7 +584,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "expect keeps bad rows, expect_or_fail stops the update, and a CHECK constraint rejects the write.",
-    "source": "https://docs.databricks.com/aws/en/ldp/expectations"
+    "source": "https://docs.databricks.com/aws/en/ldp/expectations",
+    "objective": "3.7"
   },
   {
     "id": 322,
@@ -590,7 +611,8 @@ export const questionsAug2026: Question[] = [
       }
     ],
     "correctAnswer": "C",
-    "explanation": "fillna applies only to columns whose type matches the value. Pass a dictionary to fill different types."
+    "explanation": "fillna applies only to columns whose type matches the value. Pass a dictionary to fill different types.",
+    "objective": "3.1"
   },
   {
     "id": 323,
@@ -617,7 +639,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "All done runs the task after its dependencies have run, regardless of their status.",
-    "source": "https://docs.databricks.com/aws/en/jobs/run-if"
+    "source": "https://docs.databricks.com/aws/en/jobs/run-if",
+    "objective": "4.1"
   },
   {
     "id": 324,
@@ -644,7 +667,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "A For each task runs a nested task in a loop with different parameters each time.",
-    "source": "https://docs.databricks.com/aws/en/jobs/control-flow"
+    "source": "https://docs.databricks.com/aws/en/jobs/control-flow",
+    "objective": "4.1"
   },
   {
     "id": 325,
@@ -671,7 +695,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "If/else compares values. Run if only looks at the status of upstream tasks.",
-    "source": "https://docs.databricks.com/aws/en/jobs/control-flow"
+    "source": "https://docs.databricks.com/aws/en/jobs/control-flow",
+    "objective": "4.1"
   },
   {
     "id": 326,
@@ -698,7 +723,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "File arrival triggers monitor a Unity Catalog external location or volume and start a run when new files land.",
-    "source": "https://docs.databricks.com/aws/en/jobs/triggers"
+    "source": "https://docs.databricks.com/aws/en/jobs/triggers",
+    "objective": "4.4"
   },
   {
     "id": 327,
@@ -725,7 +751,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "A table update trigger starts the job when the source table changes.",
-    "source": "https://docs.databricks.com/aws/en/jobs/triggers"
+    "source": "https://docs.databricks.com/aws/en/jobs/triggers",
+    "objective": "4.4"
   },
   {
     "id": 328,
@@ -752,7 +779,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "The trigger waits until no new files have arrived for the set time before it starts a run.",
-    "source": "https://docs.databricks.com/aws/en/jobs/triggers"
+    "source": "https://docs.databricks.com/aws/en/jobs/triggers",
+    "objective": "4.3"
   },
   {
     "id": 329,
@@ -779,7 +807,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "Tasks without a dependency between them can run in parallel. The default Run if condition is All succeeded.",
-    "source": "https://docs.databricks.com/aws/en/jobs/run-if"
+    "source": "https://docs.databricks.com/aws/en/jobs/run-if",
+    "objective": "4.2"
   },
   {
     "id": 330,
@@ -806,7 +835,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "Targets define environments, and each target can override top-level variables.",
-    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/variables"
+    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/variables",
+    "objective": "5.2"
   },
   {
     "id": 331,
@@ -833,7 +863,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "Order: --var, BUNDLE_VAR_ environment variables, variable-overrides.json, target values, then the default.",
-    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/variables"
+    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/variables",
+    "objective": "5.2"
   },
   {
     "id": 332,
@@ -860,7 +891,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "Development mode prefixes resource names and pauses schedules. Production mode does neither.",
-    "source": "https://docs.databricks.com/aws/en/ldp/convert-to-dab"
+    "source": "https://docs.databricks.com/aws/en/ldp/convert-to-dab",
+    "objective": "5.3"
   },
   {
     "id": 333,
@@ -887,7 +919,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "A",
     "explanation": "validate checks the configuration. deploy creates or updates resources, and run starts a job or pipeline.",
-    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/faqs"
+    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/faqs",
+    "objective": "5.4"
   },
   {
     "id": 334,
@@ -914,7 +947,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "Bundle variables resolve at deployment. Job parameters resolve when the job runs.",
-    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/job-parameters"
+    "source": "https://docs.databricks.com/aws/en/dev-tools/bundles/job-parameters",
+    "objective": "5.2"
   },
   {
     "id": 335,
@@ -941,7 +975,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "A maximum far above the 75th percentile points to skew. Databricks suggests looking when the gap is 50% or more.",
-    "source": "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page"
+    "source": "https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page",
+    "objective": "6.3"
   },
   {
     "id": 336,
@@ -968,7 +1003,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "Clustering keys can be changed with ALTER TABLE, and existing data is not rewritten at that point. Clustering cannot be combined with partitioning or ZORDER.",
-    "source": "https://docs.databricks.com/aws/en/tables/clustering"
+    "source": "https://docs.databricks.com/aws/en/tables/clustering",
+    "objective": "6.4"
   },
   {
     "id": 337,
@@ -995,7 +1031,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "Predictive optimization covers Unity Catalog managed tables. You maintain external tables yourself.",
-    "source": "https://docs.databricks.com/aws/en/optimizations/predictive-optimization"
+    "source": "https://docs.databricks.com/aws/en/optimizations/predictive-optimization",
+    "objective": "6.4"
   },
   {
     "id": 338,
@@ -1022,7 +1059,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "Notebook-scoped libraries do not affect other notebooks on the same compute.",
-    "source": "https://docs.databricks.com/aws/en/libraries/"
+    "source": "https://docs.databricks.com/aws/en/libraries/",
+    "objective": "6.5"
   },
   {
     "id": 339,
@@ -1049,7 +1087,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "Reading a table needs USE CATALOG, USE SCHEMA and SELECT.",
-    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts"
+    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+    "objective": "7.2"
   },
   {
     "id": 340,
@@ -1076,7 +1115,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "SET MANAGED keeps history, settings and permissions, and handles concurrent writes. Databricks recommends it over CTAS.",
-    "source": "https://docs.databricks.com/aws/en/tables/convert-to-managed"
+    "source": "https://docs.databricks.com/aws/en/tables/convert-to-managed",
+    "objective": "7.1"
   },
   {
     "id": 341,
@@ -1103,7 +1143,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "UNSET MANAGED rolls the conversion back within 14 days by pointing the table at its original location.",
-    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table"
+    "source": "https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-ddl-alter-table",
+    "objective": "7.1"
   },
   {
     "id": 342,
@@ -1130,7 +1171,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "Dropping an external table removes only its metadata.",
-    "source": "https://docs.databricks.com/aws/en/tables/external"
+    "source": "https://docs.databricks.com/aws/en/tables/external",
+    "objective": "7.1"
   },
   {
     "id": 343,
@@ -1157,7 +1199,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "D",
     "explanation": "A column mask returns the real or masked value for each user. A row filter hides whole rows.",
-    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply"
+    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/filters-and-masks/manually-apply",
+    "objective": "7.3"
   },
   {
     "id": 344,
@@ -1184,7 +1227,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "B",
     "explanation": "One ABAC policy covers every tagged column in its scope, including those in new tables.",
-    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts"
+    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/core-concepts",
+    "objective": "7.4"
   },
   {
     "id": 345,
@@ -1211,7 +1255,8 @@ export const questionsAug2026: Question[] = [
     ],
     "correctAnswer": "C",
     "explanation": "Privileges granted on a schema apply to all current and future objects in it.",
-    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts"
+    "source": "https://docs.databricks.com/aws/en/data-governance/unity-catalog/access-control/permissions-concepts",
+    "objective": "7.2"
   }
 ];
 

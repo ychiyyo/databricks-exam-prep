@@ -6,7 +6,7 @@ export default function Home() {
     <div className="flex-1">
       <div className="max-w-5xl mx-auto px-6 py-10">
         <p className="text-gray-600 mb-8">
-          Practice mock exams for Data Engineer Associate &amp; Professional certifications
+          Practice mock exams for the Data Engineer Associate certification
         </p>
 
         <Link
@@ -25,13 +25,7 @@ export default function Home() {
               className="block bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-md hover:border-gray-300 transition-all p-6"
             >
               <div className="flex items-center gap-3 mb-4">
-                <span
-                  className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide ${
-                    test.level === "associate"
-                      ? "bg-blue-100 text-blue-800"
-                      : "bg-purple-100 text-purple-800"
-                  }`}
-                >
+                <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wide bg-blue-100 text-blue-800">
                   {test.level}
                 </span>
               </div>
